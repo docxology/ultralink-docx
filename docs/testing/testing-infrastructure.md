@@ -199,39 +199,18 @@ UltraLink employs a centralized test runner infrastructure to manage test execut
 
 ### Main Test Runner
 
-The main test runner (`run-all-tests.js`) orchestrates the execution of all test categories:
+Prepare the [locked development checkout](../contributing/development-setup.md).
+The package uses [`tests/utils/run-tests.js`](../../tests/utils/run-tests.js).
+Run the help command from the repository root to list the supported options.
 
-```javascript
-/**
- * Main test runner for UltraLink
- * Executes all test categories in sequence and generates reports
- */
-const TEST_SEQUENCE = [
-  { name: 'Unit Tests', command: 'npm', args: ['run', 'test:unit'], required: true },
-  { name: 'Integration Tests', command: 'npm', args: ['run', 'test:integration'], required: true },
-  { name: 'System Export Tests', command: 'npm', args: ['run', 'test:exports'], required: true },
-  { name: 'End-to-End Tests', command: 'npm', args: ['run', 'test:e2e'], required: true },
-  { name: 'Performance Tests', command: 'npm', args: ['run', 'test:performance'], required: false }
-];
-
-async function runAllTests() {
-  // Test sequence execution
-  for (const test of TEST_SEQUENCE) {
-    try {
-      await runTest(test);
-    } catch (error) {
-      // Handle test failures
-      if (test.required) {
-        throw error; // Fail the entire suite for required tests
-      }
-    }
-  }
-  
-  // Generate and save test report
-  const reportPath = path.join(__dirname, '../../output/test-report.json');
-  fs.writeFileSync(reportPath, JSON.stringify(results, null, 2));
-}
+```bash
+npm run test:help
 ```
+
+`npm test` selects the required suites. `npm run test:performance` includes the
+optional performance suite alongside the required suites, and `npm run test:all`
+selects every suite declared by the runner. For a single file, use the direct
+Jest command in [Debugging Tests](#debugging-tests).
 
 ### System Render Tests
 
