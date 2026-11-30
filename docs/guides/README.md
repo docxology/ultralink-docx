@@ -41,7 +41,7 @@ flowchart TD
 ### [API User Guide](./api-user-guide.md)
 A comprehensive guide to using the UltraLink API, with examples and best practices for creating and managing knowledge graphs.
 
-### [Export Formats Guide](./export-formats.md)
+### [Export Formats Guide](../formats/README.md)
 Learn about the various export formats supported by UltraLink and how to use them effectively.
 
 ### [Choosing the Right Format](./choosing-format.md)
@@ -77,7 +77,7 @@ Instructions for creating custom exporters to support new formats or specialized
 
 ## Getting Started
 
-If you're new to UltraLink, we recommend starting with the [API User Guide](./api-user-guide.md) to learn the basics of creating and managing knowledge graphs. Then, explore the [Export Formats Guide](./export-formats.md) to understand how to share your knowledge in different formats.
+If you're new to UltraLink, we recommend starting with the [API User Guide](./api-user-guide.md) to learn the basics of creating and managing knowledge graphs. Then, explore the [Export Formats Guide](../formats/README.md) to understand how to share your knowledge in different formats.
 
 For AI-enhanced knowledge graphs, check out the [LLM Integration Guide](./llm-integration.md) to learn how to leverage language models with UltraLink.
 
