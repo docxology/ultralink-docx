@@ -8,5 +8,5 @@ additional format integrations.
 - [Documentation](docs/README.md)
 - [Install from source](docs/getting-started/installation-guide.md)
 - [Build and export your first graph](docs/getting-started/quick-start.md)
-- [Software manuscript](docs/manuscript/00_abstract.md)
+- [Software manuscript](docs/manuscript/README.md)
 - [Changelog](CHANGELOG.md) · [Citation](CITATION.cff) · [License](License.md)
