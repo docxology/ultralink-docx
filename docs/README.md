@@ -9,7 +9,7 @@
 | [Examples](examples/README.md) | Repository examples and fixture datasets. |
 | [Contributing](contributing/README.md) | Development and review guidelines. |
 | [Testing](contributing/development-setup.md) | Native verification and the scoped data test selection. |
-| [Software manuscript](manuscript/00_abstract.md) | Export design and measured fixture fidelity. |
+| [Software manuscript](manuscript/README.md) | Export design and measured fixture fidelity. |
 | [Manuscript build](manuscript-build.md) | Reproduce the pinned PDF and HTML. |
 
 Early guides and examples are available in [the archive](archive/guides/).
