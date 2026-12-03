@@ -6,6 +6,8 @@
 | [First graph](getting-started/quick-start.md) | Create entities and one edge, then verify JSON, GraphML and CSV. |
 | [Graph concepts](concepts/README.md) | Directed relationships, graph attributes, and design directions. |
 | [API reference](api/README.md) | Graph types, queries and exported interfaces. |
+| [Integration notes](for-agents/README.md) | Graph integration patterns and links to verified examples. |
+| [Methodology dossier](catechisms/README.md) | Project proposal and evaluation questions. |
 | [Static HTML exports](deployment/README.md) | Check a generated graph site and its assets. |
 | [Export formats](formats/README.md) | Data, documentation, interactive and visualization outputs. |
 | [Tutorials](tutorials/README.md) | Follow the first graph and find format examples. |
