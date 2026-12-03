@@ -144,6 +144,6 @@ The test results and example outputs can be found in the `output/` directory aft
 
 ## Related Resources
 
-- [UltraLink Core API](../api/core.md) - Core API for creating and managing knowledge graphs
+- [UltraLink Core API](../API_USAGE.md#getting-started) - Core API for creating and managing knowledge graphs
 - [Semantic Foundations](../core-features/syntax-and-semantics.md) - Understanding UltraLink's semantic model
 - [Rendering Flexibility](../core-features/rendering-flexibility.md) - Overview of UltraLink's format-agnostic approach 
