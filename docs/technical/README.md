@@ -32,7 +32,7 @@ The architecture diagrams and linked design sections describe the system design,
    - [Profiling and Performance Tests](./testing-documentation.md#performance-tests)
 
 5. [Development](#development)
-   - [Development Setup](../../INSTALLATION.md#development-setup)
+   - [Development Setup](../contributing/development-setup.md#development-and-verification)
    - [Testing Strategy](./testing-documentation.md#testing-philosophy)
    - [Contributing Guidelines](../../CONTRIBUTING.md)
    - [Code Style](../../CONTRIBUTING.md#code-style)
@@ -139,7 +139,7 @@ Key performance considerations include:
 
 ## Development
 
-Contributing to UltraLink development requires an understanding of the codebase, development workflow, and coding standards. The [Development Setup](../../INSTALLATION.md#development-setup) section provides instructions for setting up a development environment, while the [Contributing Guidelines](../../CONTRIBUTING.md) outline the process for submitting changes.
+Contributing to UltraLink development requires an understanding of the codebase, development workflow, and coding standards. The [Development Setup](../contributing/development-setup.md#development-and-verification) guide provides instructions for setting up a development environment, while the [Contributing Guidelines](../../CONTRIBUTING.md) outline the process for submitting changes.
 
 ```mermaid
 graph LR
