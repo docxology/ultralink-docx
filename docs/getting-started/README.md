@@ -31,11 +31,9 @@ This guide introduces the fundamental concepts of UltraLink, its core features, 
 
 Follow our step-by-step instructions to install UltraLink in your project:
 
-- Installation via npm/yarn
-- CDN usage
-- Browser and Node.js environments
-- Verifying your installation
-- Configuration options
+- Cloning this repository and installing the npm lockfile
+- Preparing the optional native graphics toolchain for visualization tests
+- Running the data-focused checks from a locked checkout
 
 ### [Quick Start Guide](./quick-start.md)
 
@@ -43,9 +41,7 @@ A fast-paced guide to get up and running with UltraLink:
 
 - Creating your first knowledge graph
 - Adding entities and relationships
-- Basic vector embeddings
-- Exporting to different formats
-- Simple visualization example
+- Verifying the same directed edge in JSON, GraphML, and CSV
 
 ## Next Steps
 
@@ -60,6 +56,6 @@ After getting started with UltraLink, you may want to explore:
 
 If you encounter any issues during setup or have questions, check out:
 
-- [Troubleshooting Guide](../troubleshooting/troubleshooting.md)
+- [Development and verification](../contributing/development-setup.md)
 - [FAQ](../faq.md)
 - [Community Support](../contributing/community-support.md) 

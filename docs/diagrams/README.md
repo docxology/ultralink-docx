@@ -2,7 +2,9 @@
 
 ## Overview
 
-UltraLink's architecture is designed around several key principles:
+These diagrams depict the design, including proposed services. Use the [architecture index](../architecture/README.md) for the shipped module map.
+
+The architecture is designed around several key principles.
 - 🔄 Plain text first, with rich metadata
 - 🎯 Vector-based semantic understanding
 - ⏱️ Temporal awareness and evolution
