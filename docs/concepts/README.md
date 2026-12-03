@@ -1,6 +1,6 @@
 # UltraLink Core Concepts 🧠
 
-This document provides an overview of the core concepts that form the foundation of UltraLink. Understanding these concepts is essential for effectively using and extending the UltraLink framework.
+These concepts describe UltraLink's graph model and its design directions. The [first graph](../getting-started/quick-start.md) exercises the shipped entity, relationship, and export methods.
 
 ## Conceptual Overview
 
@@ -36,7 +36,7 @@ mindmap
 
 ## Core Concept Areas
 
-UltraLink is built around five core concept areas that work together to provide a comprehensive framework for managing and visualizing relational content:
+The diagrams connect five areas of graph design.
 
 ### 1. Relational Paradigm
 
@@ -60,7 +60,7 @@ Key concepts:
 
 ### 2. Vector Space Model
 
-UltraLink uses vector embeddings to represent semantic meaning and enable advanced operations like similarity search and clustering.
+The vector-space design describes how embeddings can represent meaning for similarity search and clustering.
 
 [**Learn more about the Vector Space Model →**](./vector-space.md)
 
@@ -88,7 +88,7 @@ Key concepts:
 
 ### 3. Temporal Evolution
 
-UltraLink tracks how entities, relationships, and knowledge evolve over time, enabling historical analysis and temporal visualization.
+The temporal design describes how entity and relationship history could support time-based analysis and visualization.
 
 [**Learn more about Temporal Evolution →**](./temporal-evolution.md)
 
@@ -114,7 +114,7 @@ Key concepts:
 
 ### 4. Network Analysis
 
-UltraLink provides tools for analyzing the structure and dynamics of the knowledge graph as a network.
+Network analysis describes ways to examine graph structure, paths, and communities.
 
 [**Learn more about Network Analysis →**](./network-analysis.md)
 
