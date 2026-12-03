@@ -73,7 +73,7 @@ This modeling overview sketches a vector space explorer:
 
 ## Getting Started with Examples
 
-Follow [Development Setup](../../INSTALLATION.md#development-setup) to clone
+Follow the [installation guide](../getting-started/installation-guide.md#install-from-source) to clone
 this repository and install its dependencies. From the repository root, use
 [Rendering Examples](../../examples/README.md#rendering-examples) to run the
 bundled renderer for the Desert Ecosystem, Active Inference Lab, Research Team,
