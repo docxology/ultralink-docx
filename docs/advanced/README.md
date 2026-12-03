@@ -1,18 +1,18 @@
 # Advanced UltraLink Features
 
-This directory contains documentation for advanced UltraLink features and capabilities that extend beyond the core functionality. These documents are intended for users who are already familiar with UltraLink's basic concepts and are looking to leverage its more sophisticated capabilities.
+These guides describe extension designs and performance considerations for readers familiar with the graph model. Use the [maintained API guide](../API_USAGE.md) for methods available in this checkout.
 
 ## Contents
 
 ### [Extending UltraLink](./extending-ultralink.md)
-Learn how to extend UltraLink's functionality through custom modules, plugins, and integrations. This guide covers:
+This design guide explores extension points for custom modules and integrations.
 - Creating custom entity types and relationship types
 - Developing custom storage adapters
 - Building extensions for specific use cases
 - Integration with external systems and services
 
 ### [Plugin Development](./plugin-development.md)
-A comprehensive guide to developing plugins for UltraLink, including:
+This proposal describes a plugin architecture and example lifecycle hooks.
 - Plugin architecture and lifecycle
 - API hooks and extension points
 - Best practices for plugin development
@@ -29,7 +29,7 @@ Techniques and strategies for optimizing UltraLink's performance in production e
 
 ## Advanced Query Patterns
 
-While not yet documented in this directory, UltraLink supports sophisticated query patterns that combine multiple features:
+The following query patterns combine ideas from the conceptual guides.
 
 - Temporal-aware semantic queries
 - Multi-hop relationship traversals with vector similarity
