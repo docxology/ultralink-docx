@@ -1,10 +1,11 @@
-# reference
+# Graph reference notes
 
-Auto-expanded 2026-08-29 from on-disk inspection (File_Types doc-fleet pass).
+Use the [API reference](../api/README.md) and [API usage guide](../API_USAGE.md)
+for the methods available in the current checkout. The [first graph](../getting-started/quick-start.md)
+shows graph construction and data export with those methods.
 
-Part of the UltraLink project; see the root `AGENTS.md` for project conventions.
-
-## Files
-
-7 Markdown.
-
+The [semantic model](semantic-model.md) describes terminology and design
+ideas for entities, relationships, attributes, and richer representations.
+The other notes in this directory describe proposed syntax, configuration,
+and model interfaces. Consult the [API design notes](../api/README.md#design-notes)
+when a reference example uses a proposed interface.

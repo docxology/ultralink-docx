@@ -6,11 +6,16 @@
 | [First graph](getting-started/quick-start.md) | Create entities and one edge, then verify JSON, GraphML and CSV. |
 | [Graph concepts](concepts/README.md) | Directed relationships, graph attributes, and design directions. |
 | [API reference](api/README.md) | Graph types, queries and exported interfaces. |
+| [Static HTML exports](deployment/README.md) | Check a generated graph site and its assets. |
 | [Export formats](formats/README.md) | Data, documentation, interactive and visualization outputs. |
+| [Tutorials](tutorials/README.md) | Follow the first graph and find format examples. |
 | [Examples](examples/README.md) | Repository examples and fixture datasets. |
 | [Extension designs](advanced/README.md) | Proposals for plugins, adapters, and advanced graph work. |
 | [System diagrams](diagrams/README.md) | Conceptual views and the route to the implemented architecture. |
-| [Development and testing](contributing/development-setup.md) | Locked checkout, scoped data tests, and graphics prerequisites. |
+| [Technical documentation](technical/README.md) | Architecture, exporters, and design notes. |
+| [Reference notes](reference/README.md) | Graph terminology and proposed interfaces. |
+| [Development and testing](testing/README.md) | Locked setup, data checks, and graphics prerequisites. |
+| [Troubleshooting](troubleshooting/README.md) | Diagnose setup and export problems. |
 | [Software manuscript](manuscript/README.md) | Export design and measured fixture fidelity. |
 | [Manuscript build](manuscript-build.md) | Reproduce the pinned PDF and HTML. |
 
