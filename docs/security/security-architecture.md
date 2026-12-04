@@ -1,10 +1,13 @@
 # Security Architecture
 
-This document outlines UltraLink's security architecture, including its authentication and authorization systems, data protection mechanisms, and security best practices.
+These design notes explore security controls for a service built around
+UltraLink. The diagrams describe proposed components and interactions.
+For the current library and deployment guidance, see the
+[security policy](security.md#library-behavior).
 
 ## Security Architecture Overview
 
-UltraLink implements a multi-layered security architecture designed to protect knowledge graph data, control access, and prevent unauthorized operations.
+This proposal uses several layers to protect graph data and control access to a service.
 
 ```mermaid
 flowchart TD
@@ -64,7 +67,7 @@ flowchart TD
 
 ## Authentication System
 
-UltraLink's authentication system provides multiple authentication methods and secure token management.
+This diagram illustrates how a service could authenticate clients and manage tokens.
 
 ```mermaid
 sequenceDiagram
@@ -144,7 +147,7 @@ sequenceDiagram
 
 ### Authentication Methods
 
-UltraLink supports multiple authentication methods to meet different security requirements:
+A service could choose authentication methods based on its clients and requirements.
 
 ```mermaid
 graph TD
@@ -193,7 +196,7 @@ graph TD
 
 ## Authorization System
 
-UltraLink implements a flexible and granular authorization system:
+This model illustrates how a service could authorize graph operations.
 
 ```mermaid
 classDiagram
@@ -246,7 +249,7 @@ classDiagram
 
 ### Permission Model
 
-The following diagram shows UltraLink's permission structure:
+This diagram illustrates possible scopes for graph permissions.
 
 ```mermaid
 graph TD
@@ -287,7 +290,7 @@ graph TD
 
 ## Data Protection
 
-UltraLink implements multiple layers of data protection:
+The diagram illustrates data protections a service could apply.
 
 ```mermaid
 flowchart TD
@@ -392,7 +395,7 @@ graph TB
 
 ## Secure Development Practices
 
-UltraLink follows secure development practices throughout its development lifecycle:
+This diagram illustrates security review and testing practices to consider during development.
 
 ```mermaid
 graph TD
@@ -441,7 +444,7 @@ graph TD
 
 ## Threat Modeling
 
-UltraLink's security architecture is designed to address various threats:
+This threat model illustrates risks to consider when designing a service around the library.
 
 ```mermaid
 graph TD
@@ -498,7 +501,7 @@ graph TD
 
 ## Audit Logging
 
-UltraLink's audit logging system captures security-relevant events:
+This diagram illustrates how a service could record security-relevant events.
 
 ```mermaid
 sequenceDiagram
@@ -550,116 +553,23 @@ sequenceDiagram
 
 ## Security Configuration
 
-UltraLink provides comprehensive security configuration options:
+Configure these controls in the surrounding service and its infrastructure.
 
-```typescript
-import { UltraLink } from '@ultralink/core';
-import { JwtAuthProvider } from '@ultralink/auth-jwt';
-import { FieldEncryptionPlugin } from '@ultralink/security';
+| Control | Service configuration |
+| --- | --- |
+| Authentication | Choose an identity provider and configure token lifetime, multi-factor authentication, and rate limits as needed. |
+| Authorization | Set a default policy, then define roles or resource policies for graph operations and export access. |
+| Data protection | Configure TLS, storage encryption, and key management for the data you keep and deliver. |
+| Audit logging | Choose which events to record and where to store and retain them. |
 
-// Initialize UltraLink with security configuration
-const ultralink = new UltraLink({
-  // Authentication configuration
-  auth: {
-    provider: new JwtAuthProvider({
-      secret: process.env.JWT_SECRET,
-      expiresIn: '1h',
-      refreshToken: {
-        enabled: true,
-        expiresIn: '7d'
-      },
-      // Optional MFA configuration
-      mfa: {
-        enabled: true,
-        methods: ['totp']
-      }
-    }),
-    // Rate limiting
-    rateLimit: {
-      enabled: true,
-      windowMs: 15 * 60 * 1000, // 15 minutes
-      max: 100 // limit each IP to 100 requests per windowMs
-    }
-  },
-  
-  // Access control configuration
-  accessControl: {
-    enabled: true,
-    defaultPolicy: 'deny',
-    rbac: {
-      roles: {
-        admin: ['*:*:*'],
-        editor: ['entity:create:*', 'entity:read:*', 'entity:update:*'],
-        viewer: ['entity:read:*']
-      }
-    },
-    abac: {
-      policies: [
-        {
-          id: 'policy-1',
-          effect: 'allow',
-          principal: '${user.id}',
-          resource: 'entity',
-          action: '*',
-          conditions: {
-            'resource.owner': '${user.id}'
-          }
-        }
-      ]
-    }
-  },
-  
-  // Data protection
-  security: {
-    encryption: {
-      enabled: true,
-      keyProvider: 'env',
-      keyEnvVar: 'ENCRYPTION_KEY',
-      algorithms: {
-        symmetric: 'aes-256-gcm',
-        asymmetric: 'rsa-oaep'
-      },
-      fields: {
-        entity: ['attributes.content', 'attributes.privateNotes'],
-        vector: true // Enable vector encryption
-      }
-    }
-  },
-  
-  // Audit logging
-  audit: {
-    enabled: true,
-    level: 'info',
-    events: ['auth.*', 'entity.*', 'relationship.*', 'export.*'],
-    storage: {
-      type: 'file',
-      path: './logs/audit.log',
-      rotation: {
-        enabled: true,
-        size: '10m',
-        files: 5
-      }
-    }
-  }
-});
-
-// Add security plugins
-ultralink.use(new FieldEncryptionPlugin({
-  encryptionKey: process.env.FIELD_ENCRYPTION_KEY,
-  fields: [
-    {
-      path: 'entity.attributes.sensitiveData',
-      algorithm: 'aes-256-gcm'
-    }
-  ]
-}));
-
-await ultralink.initialize();
-```
+Use the [API reference](../api/README.md#configuration-options) for
+`UltraLink` constructor options.
 
 ## Security Best Practices
 
 ### Application Security Checklist
+
+Use this list when designing the application and its deployment.
 
 1. **Authentication**:
    - Use secure authentication mechanisms (JWT, OAuth, etc.)
@@ -677,7 +587,7 @@ await ultralink.initialize();
    - Encrypt sensitive data at rest
    - Always use HTTPS/TLS for data in transit
    - Implement field-level encryption for highly sensitive data
-   - Configure and use vector embedding encryption
+   - Protect sensitive embeddings using the storage layer
 
 4. **Input Validation**:
    - Validate all user input
@@ -704,4 +614,4 @@ await ultralink.initialize();
 - [Encryption Implementation](#encryption-implementation)
 - [Security Best Practices](#security-best-practices)
 - [Audit Logging](#audit-logging)
-- [API and Infrastructure Security for LLM Integrations](../guides/llm-security.md#api-and-infrastructure-security)
+- [Security guidance for LLM integrations](../guides/llm-security.md#api-and-infrastructure-security)

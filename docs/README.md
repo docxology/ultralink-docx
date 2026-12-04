@@ -9,6 +9,7 @@
 | [Integration notes](for-agents/README.md) | Graph integration patterns and links to verified examples. |
 | [Methodology dossier](catechisms/README.md) | Project proposal and evaluation questions. |
 | [Static HTML exports](deployment/README.md) | Check a generated graph site and its assets. |
+| [Security](security/README.md) | Library behavior, deployment controls, and private issue reporting. |
 | [Export formats](formats/README.md) | Data, documentation, interactive and visualization outputs. |
 | [Tutorials](tutorials/README.md) | Follow the first graph and find format examples. |
 | [Examples](examples/README.md) | Repository examples and fixture datasets. |

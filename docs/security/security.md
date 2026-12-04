@@ -10,63 +10,42 @@ UltraLink is currently in early development. We provide security updates for the
 
 ## Reporting a Vulnerability
 
-We take the security of UltraLink seriously. If you believe you've found a security vulnerability, please follow these steps:
+Report suspected vulnerabilities privately by emailing
+[Daniel Ari Friedman](mailto:DanielAriFriedman@gmail.com). Include a
+description, steps to reproduce the issue, its potential impact, and any
+suggested mitigations. Keep the report private while the maintainers work on
+a resolution.
 
-1. **Do not disclose the vulnerability publicly**
-2. **Email us directly at DanielAriFriedman@gmail.com** with:
-   - A description of the vulnerability
-   - Steps to reproduce
-   - Potential impact
-   - Any ideas for mitigation
-3. **Allow time for response and resolution**
-   - We aim to acknowledge receipt within 24 hours
-   - We'll provide an estimated timeline for a fix
-   - We'll keep you updated on our progress
+We aim to acknowledge receipt within 24 hours, provide an estimated timeline,
+and keep you updated.
 
-## Security Measures
+## Library behavior
 
-UltraLink implements several security measures by default:
+The [UltraLink package](../../package.json) exports an in-process graph API.
+Entity creation checks for duplicate IDs by default, and adding a relationship
+checks that both endpoints exist. The application validates incoming data and
+enforces its own access and data policies.
 
-### Input Validation
+[Full Blob](../../src/lib/exporters/full-blob.js) bundles graph data in several
+formats. The `compressed` option on `toFullBlob()` returns the bundle as a JSON
+string. Apply encryption through your application's storage or transport when
+the bundle contains sensitive data.
 
-- All inputs are validated before processing
-- Schema validation for entity and relationship structures
-- Type checking to prevent unexpected behavior
+[HTML Website exports](../deployment/README.md) include graph data in static
+files. Set a Content Security Policy through your static host if needed, and
+verify that it works with the assets in the generated site.
 
-### Dependency Security
+## Deployment practices
 
-- Regular automated vulnerability scanning
-- Dependency updates on a regular schedule
-- Minimal dependency footprint to reduce attack surface
+- Keep UltraLink and its dependencies current. Review dependency advisories for
+  the versions you deploy.
+- If you add an API, authenticate clients, limit exposure, and authorize
+  graph queries, edits, and exports.
+- Use HTTPS for network delivery and protect sensitive export files in storage.
+  Inspect all files and remove sensitive data from the graph before exporting
+  a site for public access.
+- Log security-relevant events in the application or hosting layer and limit
+  access to those logs.
 
-### Runtime Protection
-
-- No arbitrary code execution from data files
-- Restricted file system access in exported formats
-- Content Security Policy (CSP) in HTML Website exports
-
-### Data Privacy
-
-- No automatic data collection or telemetry
-- All data remains local by default
-- Optional encryption for sensitive data in Full Blob exports
-
-## Best Practices
-
-When using UltraLink in your projects, consider these security best practices:
-
-1. **Keep UltraLink updated** to the latest version
-2. **Validate and sanitize** all data before adding to UltraLink
-3. **Use content restrictions** when exporting to HTML Website
-4. **Consider encryption** for Full Blob exports containing sensitive data
-5. **Apply access controls** when serving UltraLink exports over networks
-
-## Security Roadmap
-
-Future security enhancements planned for UltraLink:
-
-- End-to-end encryption for collaborative features
-- Digital signatures for data integrity verification 
-- Role-based access control for multi-user environments
-- Audit logging for security-relevant operations
-- Advanced sandboxing for plugin execution 
+See the [architecture proposal](security-architecture.md) for conceptual
+designs for application-side controls.
