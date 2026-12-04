@@ -13,32 +13,27 @@ UltraLink provides several visualization formats:
 
 ## Basic Usage
 
-To generate a visualization of your UltraLink graph, use the `toVisualization` method:
+Run this example with Node.js from the repository root after [installing the dependencies](../docs/getting-started/installation-guide.md).
 
 ```javascript
-const { UltraLink } = require('ultralink');
+const { UltraLink } = require('.');
 
-// Create a UltraLink instance and add data
-const ultralink = new UltraLink();
-ultralink.createEntity('person', 'Alice', { name: 'Alice' });
-ultralink.createEntity('person', 'Bob', { name: 'Bob' });
-ultralink.createLink('Alice', 'Bob', 'knows');
+async function renderGraph() {
+  // Create a UltraLink instance and add data
+  const ultralink = new UltraLink();
+  ultralink.addEntity('Alice', 'person', { name: 'Alice' });
+  ultralink.addEntity('Bob', 'person', { name: 'Bob' });
+  ultralink.addLink('Alice', 'Bob', 'knows');
 
-// Generate an SVG visualization (default format)
-const svgOutput = await ultralink.toVisualization();
-console.log(svgOutput['graph.svg']); // SVG content as string
+  // Generate an SVG visualization (default format)
+  const svgOutput = await ultralink.toVisualization();
+  console.log(svgOutput['graph.svg']); // SVG content as string
+}
 
-// Generate a PNG visualization
-const pngOutput = await ultralink.toVisualization({ format: 'png' });
-// pngOutput['graph.png'] contains PNG data as Buffer
-
-// Generate a D3.js visualization
-const d3Output = await ultralink.toVisualization({ format: 'd3' });
-// d3Output['graph-d3.html'] contains HTML with D3.js code
-
-// Generate a Cytoscape.js visualization
-const cytoOutput = await ultralink.toVisualization({ format: 'cytoscape' });
-// cytoOutput['graph-cytoscape.html'] contains HTML with Cytoscape.js code
+renderGraph().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
 ```
 
 ## Configuration Options
@@ -203,5 +198,5 @@ See the [render-examples.js](./render-examples.js) example for comprehensive dem
 ## Related Documentation
 
 - [Export Formats Documentation](../docs/formats/README.md)
-- [Visualization API Reference](../docs/api/visualization.md)
-- [Customizing Visualizations](../docs/guides/custom-visualizations.md) 
+- [Visualization API Reference](../docs/formats/VISUALIZATION_FORMAT.md)
+- [Customizing Visualizations](../docs/VISUALIZATION_GUIDE.md#advanced-customization)

@@ -67,14 +67,14 @@ UltraLink follows a Code of Conduct that all contributors are expected to adhere
    ```
 
 If you only want to run UltraLink locally without contributing, see
-[Development Setup](INSTALLATION.md#development-setup) for cloning upstream
+[the source installation guide](docs/getting-started/installation-guide.md) for cloning upstream
 directly.
 
 ## Development Environment
 
-- The tested fork setup uses Node.js 22.23.5 and npm 11.20.0. See
-  [Prerequisites](INSTALLATION.md#prerequisites) for the locked dependency's
-  Node.js engine floor.
+- The tested fork setup uses Node.js 22.23.5 and npm 11.20.0. The
+  [source installation guide](docs/getting-started/installation-guide.md) lists
+  the native dependencies for graphics support.
 
 Recommended tools:
 - VS Code with the following extensions:
