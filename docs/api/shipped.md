@@ -26,8 +26,8 @@ exports these names:
   `toGraphML()` returns XML, and `toCSV()` returns a map of CSV strings keyed
   by filename. The [first graph](../getting-started/quick-start.md) checks all three.
 - `toObsidian()` and `toHTMLWebsite()` return filename-keyed maps.
-  `toKIF()` returns KIF text. `toBayesianNetwork()` returns a representation
-  selected by its format option. `toRxInfer()` returns Julia source and
+  `toKIF()` returns KIF text. `toBayesianNetwork({ outputFormat: 'json' })` returns an object.
+  Set `outputFormat: 'bif'` for BIF XML. `toRxInfer()` returns Julia source and
   `toManim()` returns Python source. See the [format guides](../formats/README.md).
 - Await `toVisualization(options)` for a map of visualization assets.
   Use the complete graphics setup for native rendering.

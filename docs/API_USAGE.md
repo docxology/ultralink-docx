@@ -253,24 +253,19 @@ const pngVisualization = await ultralink.toVisualization({
   layout: 'radial',
   style: 'colorful',
   width: 1200,
-  height: 900,
-  title: 'My Knowledge Graph Visualization'
+  height: 900
 });
 
 // Generate D3.js interactive visualization
 const d3Visualization = await ultralink.toVisualization({
-  format: 'd3',
-  includeControls: true,
-  title: 'Interactive Knowledge Graph',
-  description: 'Explore the connections in this knowledge graph'
+  format: 'd3'
 });
 
 // Generate Cytoscape.js interactive visualization
 const cytoscapeVisualization = await ultralink.toVisualization({
   format: 'cytoscape',
   style: 'default',
-  layout: 'cluster',
-  includeControls: true
+  layout: 'cluster'
 });
 ```
 
@@ -301,12 +296,12 @@ You can export your knowledge graph as a Bayesian network:
 
 ```javascript
 const bayesianNetwork = ultralink.toBayesianNetwork({
-  format: 'json'
+  outputFormat: 'json'
 });
 
 // Or in BIF format
 const bifNetwork = ultralink.toBayesianNetwork({
-  format: 'bif'
+  outputFormat: 'bif'
 });
 ```
 

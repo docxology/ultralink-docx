@@ -4,9 +4,9 @@ Use the [installation guide](../getting-started/installation-guide.md)
 to prepare a locked checkout. The package's test CLI exposes available
 test groups through `npm run test:help`.
 
-The focused data path uses the same lock, with an explicit set of
-entity, export, and GraphML suites. It also works with the data-focused
-installation that skips native dependency build scripts.
+The focused data checks ran with Node.js 22.15.0, npm 10.9.2, and the
+committed lock. The `npm ci --ignore-scripts` setup is sufficient for the
+entity, data export, and GraphML suites below.
 
 ```bash
 node node_modules/jest/bin/jest.js --runInBand --ci \
