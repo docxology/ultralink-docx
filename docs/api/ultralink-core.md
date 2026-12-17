@@ -1,5 +1,7 @@
 # UltraLink Core API
 
+> Historical interface design draft. Use the [shipped JavaScript reference](shipped.md) for executable contracts.
+
 The UltraLink core API provides the fundamental functionality for creating, managing, and exporting knowledge graphs with rich relational data. This document covers the main classes and methods available in the UltraLink core.
 
 ## Table of Contents

@@ -1,5 +1,7 @@
 # UltraLink Core API Reference
 
+> Historical interface design draft. Use the [shipped JavaScript reference](shipped.md) for executable contracts.
+
 This document provides a comprehensive reference for UltraLink's core API, including detailed examples and usage patterns.
 
 ## Table of Contents

@@ -1,6 +1,7 @@
 # Maintaining the API reference
 
-Use the API index to navigate and the usage guide for runnable examples.
+Use the API index to navigate, the [shipped reference](shipped.md) for
+contracts, and the usage guide for runnable examples.
 [API index](README.md) · [Usage guide](../API_USAGE.md#getting-started)
 
 Check public exports and method signatures before changing examples. Use
