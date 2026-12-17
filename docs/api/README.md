@@ -2,7 +2,8 @@
 
 Use this index to find examples for the API shipped in the source checkout.
 Start with the [first graph walkthrough](../getting-started/quick-start.md), then use
-the [API Usage Guide](../API_USAGE.md) for method names and examples.
+the [shipped JavaScript reference](shipped.md) for entry points, signatures,
+return values, and errors. The [usage guide](../API_USAGE.md) contains walkthroughs.
 
 ## API Structure
 
@@ -37,6 +38,9 @@ Newly added entities always receive `metadata.created` and
 
 ## Design Notes
 
+- Earlier interface sketches are retained in [API reference draft](api-reference.md),
+  [core draft](core.md), [core overview draft](ultralink-core.md), and
+  [overview draft](overview.md). Use the shipped reference for code.
 - [Temporal API design (not shipped)](./temporal-api.md) describes proposed
   graph methods for snapshots and history. Its examples are not runnable against
   this checkout.

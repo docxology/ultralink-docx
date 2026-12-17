@@ -10,7 +10,7 @@ This document provides detailed examples and usage patterns for the UltraLink kn
 4. [Querying the Knowledge Graph](#querying-the-knowledge-graph)
 5. [Exporting Data](#exporting-data)
 6. [Visualization](#visualization)
-7. [Integrity Checking](#integrity-checking)
+7. [Checking graph data](#integrity-checking)
 8. [Advanced Features](#advanced-features)
 
 ## Getting Started
@@ -253,24 +253,19 @@ const pngVisualization = await ultralink.toVisualization({
   layout: 'radial',
   style: 'colorful',
   width: 1200,
-  height: 900,
-  title: 'My Knowledge Graph Visualization'
+  height: 900
 });
 
 // Generate D3.js interactive visualization
 const d3Visualization = await ultralink.toVisualization({
-  format: 'd3',
-  includeControls: true,
-  title: 'Interactive Knowledge Graph',
-  description: 'Explore the connections in this knowledge graph'
+  format: 'd3'
 });
 
 // Generate Cytoscape.js interactive visualization
 const cytoscapeVisualization = await ultralink.toVisualization({
   format: 'cytoscape',
   style: 'default',
-  layout: 'cluster',
-  includeControls: true
+  layout: 'cluster'
 });
 ```
 
@@ -281,56 +276,19 @@ Available visualization options:
 
 ## Integrity Checking
 
-UltraLink provides tools to check and maintain the integrity of your knowledge graph.
-
-```javascript
-// Run basic integrity checks
-const basicCheckResults = ultralink.checkIntegrity();
-console.log(`Integrity check passed: ${basicCheckResults.passed}`);
-console.log(`Issues found: ${basicCheckResults.issues.length}`);
-
-// Run more detailed checks
-const advancedCheckResults = ultralink.checkIntegrity({
-  checkForOrphans: true,
-  validateRelationships: true,
-  validateSchemas: true,
-  repairAutomatically: false
-});
-
-// Repair integrity issues
-if (advancedCheckResults.issues.length > 0) {
-  const repairResults = ultralink.repairIntegrityIssues(advancedCheckResults.issues);
-  console.log(`Repairs succeeded: ${repairResults.succeeded}`);
-}
-```
+On the existing graph, use `getStats()` to inspect counts and
+`getRelationships(entityId)` to inspect individual edges. The graph rejects
+relationships with missing endpoints. The parser's entity store has a separate
+[internal integrity checker](../src/integrity/checker.js). See the
+[shipped reference](api/shipped.md) for graph methods and errors.
 
 ## Advanced Features
 
 ### Schema Validation
 
-You can define schemas for entity types to enforce data quality:
-
-```javascript
-const schema = {
-  person: {
-    required: ['name', 'birthDate'],
-    optional: ['deathDate', 'nationality', 'occupation']
-  },
-  publication: {
-    required: ['title', 'year'],
-    optional: ['journal', 'authors', 'abstract']
-  }
-};
-
-const ultralinkWithSchema = new UltraLink({ schema });
-
-// This will throw an error if required fields are missing
-ultralinkWithSchema.addEntity('turing-paper', 'publication', {
-  title: 'Computing Machinery and Intelligence',
-  year: 1950,
-  journal: 'Mind'
-});
-```
+Validate application-specific attributes before calling `addEntity`. Its
+constructor options cover overwrite behavior and the default relationship type.
+See the [core design draft](api/core.md) for proposed extensions.
 
 ### Bayesian Network Export
 
@@ -338,12 +296,12 @@ You can export your knowledge graph as a Bayesian network:
 
 ```javascript
 const bayesianNetwork = ultralink.toBayesianNetwork({
-  format: 'json'
+  outputFormat: 'json'
 });
 
 // Or in BIF format
 const bifNetwork = ultralink.toBayesianNetwork({
-  format: 'bif'
+  outputFormat: 'bif'
 });
 ```
 
@@ -352,19 +310,9 @@ const bifNetwork = ultralink.toBayesianNetwork({
 UltraLink can generate Julia code for use with the RxInfer probabilistic programming library:
 
 ```javascript
-const rxinferModel = ultralink.toRxInfer({
-  format: 'model'
-});
-
-// With constraints
-const constrainedModel = ultralink.toRxInfer({
-  format: 'model-with-constraints'
-});
-
-// With test code
-const testableModel = ultralink.toRxInfer({
-  format: 'model-with-test'
-});
+const rxinferModel = ultralink.toRxInfer({ modelName: 'example_graph' });
+const constrainedModel = ultralink.toRxInfer({ useConstraints: true });
+const testableModel = ultralink.toRxInfer({ generateTest: true });
 ```
 
 ## Common Mistakes and Fixes
