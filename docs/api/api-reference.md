@@ -1,5 +1,7 @@
 # UltraLink API Reference
 
+> Historical interface design draft. Use the [shipped JavaScript reference](shipped.md) for executable contracts.
+
 ## Core Classes
 
 ### UltraLink

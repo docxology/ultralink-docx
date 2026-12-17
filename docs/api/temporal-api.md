@@ -1,5 +1,7 @@
 # Temporal API Reference
 
+> Historical interface design draft. Use the [shipped JavaScript reference](shipped.md) for executable contracts.
+
 The Temporal API provides powerful capabilities for tracking, analyzing, and querying the evolution of your knowledge graph over time. This temporal dimension adds a crucial layer to knowledge representation, allowing you to understand how entities, relationships, and insights change and develop.
 
 ## Overview

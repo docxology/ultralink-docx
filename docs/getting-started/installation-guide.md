@@ -1,7 +1,8 @@
 # Install from source
 
-This checkout's data-focused verification uses Node.js 22.23.5.
-Install Node and npm with your usual version manager. From a terminal:
+The focused data checks and first-graph walkthrough were verified with
+Node.js 22.15.0 and npm 10.9.2. Install Node and npm with your usual version
+manager. For the full environment, run:
 
 ```bash
 git clone https://github.com/docxology/ultralink-docx.git
