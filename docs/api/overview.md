@@ -1,5 +1,7 @@
 # UltraLink API Documentation
 
+> Historical interface design draft. Use the [shipped JavaScript reference](shipped.md) for executable contracts.
+
 ## Overview
 
 UltraLink is a versatile system for managing plain text relational content. It allows you to:
