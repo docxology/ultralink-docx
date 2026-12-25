@@ -1,5 +1,30 @@
 #!/usr/bin/env python
-from manim import *
+from manim import (
+    Arrow,
+    BLUE,
+    Circle,
+    Create,
+    DOWN,
+    Dot,
+    FadeIn,
+    FadeOut,
+    GREEN,
+    LEFT,
+    Line,
+    NumberLine,
+    ORIGIN,
+    PURPLE,
+    RED,
+    RIGHT,
+    Rectangle,
+    Scene,
+    Text,
+    UP,
+    VGroup,
+    Write,
+    YELLOW,
+    config,
+)
 
 class UltraLinkGraph(Scene):
     def construct(self):
