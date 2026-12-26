@@ -1,6 +1,8 @@
 ---
 type: task
 id: task-2
+created: 2026-12-26T00:59:01.233Z
+modified: 2026-12-26T00:59:01.233Z
 ---
 
 # Design Architecture
@@ -18,9 +20,9 @@ id: task-2
 
 ## Relationships
 
-### Incoming
+## Backlinks
 
-- **contains** ← [[project-a]] (Project Alpha)
-- **assigned_to** ← [[person-2]] (John Doe)
-- **precedes** ← [[task-1]] (Research Requirements)
+- [[project-a|Project Alpha]] (contains)
+- [[person-2|John Doe]] (assigned_to)
+- [[task-1|Research Requirements]] (precedes)
 

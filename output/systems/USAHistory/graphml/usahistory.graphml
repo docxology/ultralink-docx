@@ -3,41 +3,39 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns
          http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="type" for="node" attr.name="type" attr.type="string"/>
+  <key id="name" for="node" attr.name="name" attr.type="string"/>
+  <key id="startYear" for="node" attr.name="startYear" attr.type="string"/>
+  <key id="endYear" for="node" attr.name="endYear" attr.type="string"/>
+  <key id="description" for="node" attr.name="description" attr.type="string"/>
+  <key id="date" for="node" attr.name="date" attr.type="string"/>
+  <key id="location" for="node" attr.name="location" attr.type="string"/>
+  <key id="significance" for="node" attr.name="significance" attr.type="string"/>
+  <key id="vector" for="node" attr.name="vector" attr.type="string"/>
+  <key id="keywords" for="node" attr.name="keywords" attr.type="string"/>
+  <key id="endDate" for="node" attr.name="endDate" attr.type="string"/>
+  <key id="birth" for="node" attr.name="birth" attr.type="string"/>
+  <key id="death" for="node" attr.name="death" attr.type="string"/>
+  <key id="role" for="node" attr.name="role" attr.type="string"/>
+  <key id="authors" for="node" attr.name="authors" attr.type="string"/>
+  <key id="entityId" for="node" attr.name="entityId" attr.type="string"/>
+  <key id="timestamp" for="node" attr.name="timestamp" attr.type="string"/>
+  <key id="popularity" for="node" attr.name="popularity" attr.type="string"/>
+  <key id="global_influence" for="node" attr.name="global_influence" attr.type="string"/>
+  <key id="acceptance" for="node" attr.name="acceptance" attr.type="string"/>
+  <key id="economic_importance" for="node" attr.name="economic_importance" attr.type="string"/>
+  <key id="dimensions" for="node" attr.name="dimensions" attr.type="string"/>
+  <key id="centerVector" for="node" attr.name="centerVector" attr.type="string"/>
+  <key id="vectorSpace" for="node" attr.name="vectorSpace" attr.type="string"/>
+  <key id="entities" for="node" attr.name="entities" attr.type="string"/>
+  <key id="similarity" for="node" attr.name="similarity" attr.type="string"/>
+  <key id="interpretation" for="node" attr.name="interpretation" attr.type="string"/>
+  <key id="concept" for="node" attr.name="concept" attr.type="string"/>
+  <key id="startPoint" for="node" attr.name="startPoint" attr.type="string"/>
+  <key id="endPoint" for="node" attr.name="endPoint" attr.type="string"/>
+  <key id="drift" for="node" attr.name="drift" attr.type="string"/>
+  <key id="relationship_type" for="edge" attr.name="type" attr.type="string"/>
   <graph id="G" edgedefault="directed">
-    <!-- Node attribute keys -->
-    <key id="type" for="node" attr.name="type" attr.type="string"/>
-    <key id="name" for="node" attr.name="name" attr.type="string"/>
-    <key id="startYear" for="node" attr.name="startYear" attr.type="string"/>
-    <key id="endYear" for="node" attr.name="endYear" attr.type="string"/>
-    <key id="description" for="node" attr.name="description" attr.type="string"/>
-    <key id="date" for="node" attr.name="date" attr.type="string"/>
-    <key id="location" for="node" attr.name="location" attr.type="string"/>
-    <key id="significance" for="node" attr.name="significance" attr.type="string"/>
-    <key id="vector" for="node" attr.name="vector" attr.type="string"/>
-    <key id="keywords" for="node" attr.name="keywords" attr.type="string"/>
-    <key id="endDate" for="node" attr.name="endDate" attr.type="string"/>
-    <key id="birth" for="node" attr.name="birth" attr.type="string"/>
-    <key id="death" for="node" attr.name="death" attr.type="string"/>
-    <key id="role" for="node" attr.name="role" attr.type="string"/>
-    <key id="authors" for="node" attr.name="authors" attr.type="string"/>
-    <key id="entityId" for="node" attr.name="entityId" attr.type="string"/>
-    <key id="timestamp" for="node" attr.name="timestamp" attr.type="string"/>
-    <key id="popularity" for="node" attr.name="popularity" attr.type="string"/>
-    <key id="global_influence" for="node" attr.name="global_influence" attr.type="string"/>
-    <key id="acceptance" for="node" attr.name="acceptance" attr.type="string"/>
-    <key id="economic_importance" for="node" attr.name="economic_importance" attr.type="string"/>
-    <key id="dimensions" for="node" attr.name="dimensions" attr.type="string"/>
-    <key id="centerVector" for="node" attr.name="centerVector" attr.type="string"/>
-    <key id="vectorSpace" for="node" attr.name="vectorSpace" attr.type="string"/>
-    <key id="entities" for="node" attr.name="entities" attr.type="string"/>
-    <key id="similarity" for="node" attr.name="similarity" attr.type="string"/>
-    <key id="interpretation" for="node" attr.name="interpretation" attr.type="string"/>
-    <key id="concept" for="node" attr.name="concept" attr.type="string"/>
-    <key id="startPoint" for="node" attr.name="startPoint" attr.type="string"/>
-    <key id="endPoint" for="node" attr.name="endPoint" attr.type="string"/>
-    <key id="drift" for="node" attr.name="drift" attr.type="string"/>
-    <!-- Edge attribute keys -->
-    <key id="relationship_type" for="edge" attr.name="type" attr.type="string"/>
     <node id="colonial-period">
       <data key="type">time_period</data>
       <data key="name">Colonial Period</data>
@@ -143,7 +141,7 @@
       <data key="location">Virginia</data>
       <data key="description">First permanent English settlement in North America</data>
       <data key="significance">Established English presence in North America</data>
-      <data key="vector">-0.12,0.35,0.02,0.41,-0.18,0.22</data>
+      <data key="vector">[-0.12,0.35,0.02,0.41,-0.18,0.22]</data>
     </node>
     <node id="plymouth-colony">
       <data key="type">event</data>
@@ -152,7 +150,7 @@
       <data key="location">Massachusetts</data>
       <data key="description">Pilgrims establish Plymouth Colony after arriving on the Mayflower</data>
       <data key="significance">Early religious settlement that shaped New England culture</data>
-      <data key="vector">-0.1,0.32,0.05,0.4,-0.15,0.25</data>
+      <data key="vector">[-0.1,0.32,0.05,0.4,-0.15,0.25]</data>
     </node>
     <node id="declaration-independence">
       <data key="type">event</data>
@@ -161,8 +159,8 @@
       <data key="location">Philadelphia, Pennsylvania</data>
       <data key="description">Formal declaration of independence from Great Britain</data>
       <data key="significance">Foundational document establishing American independence</data>
-      <data key="keywords">independence,liberty,revolution,rights</data>
-      <data key="vector">0.45,0.28,0.34,0.12,0.22,-0.15</data>
+      <data key="keywords">[&quot;independence&quot;,&quot;liberty&quot;,&quot;revolution&quot;,&quot;rights&quot;]</data>
+      <data key="vector">[0.45,0.28,0.34,0.12,0.22,-0.15]</data>
     </node>
     <node id="constitutional-convention">
       <data key="type">event</data>
@@ -172,8 +170,8 @@
       <data key="location">Philadelphia, Pennsylvania</data>
       <data key="description">Convention to create a new constitution for the United States</data>
       <data key="significance">Created the United States Constitution</data>
-      <data key="keywords">constitution,government,federalism,compromise</data>
-      <data key="vector">0.42,0.25,0.38,0.1,0.24,-0.12</data>
+      <data key="keywords">[&quot;constitution&quot;,&quot;government&quot;,&quot;federalism&quot;,&quot;compromise&quot;]</data>
+      <data key="vector">[0.42,0.25,0.38,0.1,0.24,-0.12]</data>
     </node>
     <node id="louisiana-purchase">
       <data key="type">event</data>
@@ -182,8 +180,8 @@
       <data key="location">Paris, France</data>
       <data key="description">Purchase of the Louisiana Territory from France</data>
       <data key="significance">Doubled the size of the United States</data>
-      <data key="keywords">expansion,territory,Jefferson,Napoleon</data>
-      <data key="vector">0.05,0.42,-0.15,0.28,0.33,0.22</data>
+      <data key="keywords">[&quot;expansion&quot;,&quot;territory&quot;,&quot;Jefferson&quot;,&quot;Napoleon&quot;]</data>
+      <data key="vector">[0.05,0.42,-0.15,0.28,0.33,0.22]</data>
     </node>
     <node id="civil-war-start">
       <data key="type">event</data>
@@ -192,8 +190,8 @@
       <data key="location">Fort Sumter, South Carolina</data>
       <data key="description">Confederate forces attack Fort Sumter, beginning the Civil War</data>
       <data key="significance">Started the bloodiest conflict in American history</data>
-      <data key="keywords">war,slavery,secession,conflict</data>
-      <data key="vector">-0.35,-0.22,-0.42,-0.18,-0.3,-0.25</data>
+      <data key="keywords">[&quot;war&quot;,&quot;slavery&quot;,&quot;secession&quot;,&quot;conflict&quot;]</data>
+      <data key="vector">[-0.35,-0.22,-0.42,-0.18,-0.3,-0.25]</data>
     </node>
     <node id="emancipation-proclamation">
       <data key="type">event</data>
@@ -202,8 +200,8 @@
       <data key="location">Washington, D.C.</data>
       <data key="description">Lincoln declares slaves in Confederate states to be free</data>
       <data key="significance">Changed the character of the Civil War and began the process of ending slavery</data>
-      <data key="keywords">slavery,freedom,Lincoln,abolition</data>
-      <data key="vector">0.48,0.3,0.38,0.15,0.25,-0.1</data>
+      <data key="keywords">[&quot;slavery&quot;,&quot;freedom&quot;,&quot;Lincoln&quot;,&quot;abolition&quot;]</data>
+      <data key="vector">[0.48,0.3,0.38,0.15,0.25,-0.1]</data>
     </node>
     <node id="civil-war-end">
       <data key="type">event</data>
@@ -212,8 +210,8 @@
       <data key="location">Appomattox Court House, Virginia</data>
       <data key="description">General Lee surrenders to General Grant, effectively ending the Civil War</data>
       <data key="significance">Ended the Civil War and preserved the Union</data>
-      <data key="keywords">surrender,war end,Lee,Grant,reconciliation</data>
-      <data key="vector">0.1,0.15,0.2,0.3,0.25,0.22</data>
+      <data key="keywords">[&quot;surrender&quot;,&quot;war end&quot;,&quot;Lee&quot;,&quot;Grant&quot;,&quot;reconciliation&quot;]</data>
+      <data key="vector">[0.1,0.15,0.2,0.3,0.25,0.22]</data>
     </node>
     <node id="womens-suffrage">
       <data key="type">event</data>
@@ -222,8 +220,8 @@
       <data key="location">United States</data>
       <data key="description">Constitutional amendment giving women the right to vote</data>
       <data key="significance">Major achievement for women&apos;s rights and democracy</data>
-      <data key="keywords">women,voting,rights,suffrage,equality</data>
-      <data key="vector">0.46,0.32,0.33,0.14,0.26,-0.12</data>
+      <data key="keywords">[&quot;women&quot;,&quot;voting&quot;,&quot;rights&quot;,&quot;suffrage&quot;,&quot;equality&quot;]</data>
+      <data key="vector">[0.46,0.32,0.33,0.14,0.26,-0.12]</data>
     </node>
     <node id="stock-market-crash">
       <data key="type">event</data>
@@ -232,8 +230,8 @@
       <data key="location">New York, New York</data>
       <data key="description">Stock market crashes, triggering the Great Depression</data>
       <data key="significance">Led to the worst economic crisis in American history</data>
-      <data key="keywords">depression,economy,crash,financial,poverty</data>
-      <data key="vector">-0.32,-0.18,-0.38,-0.25,-0.28,-0.2</data>
+      <data key="keywords">[&quot;depression&quot;,&quot;economy&quot;,&quot;crash&quot;,&quot;financial&quot;,&quot;poverty&quot;]</data>
+      <data key="vector">[-0.32,-0.18,-0.38,-0.25,-0.28,-0.2]</data>
     </node>
     <node id="pearl-harbor">
       <data key="type">event</data>
@@ -242,8 +240,8 @@
       <data key="location">Pearl Harbor, Hawaii</data>
       <data key="description">Japanese forces attack the US Naval base at Pearl Harbor</data>
       <data key="significance">Brought the United States into World War II</data>
-      <data key="keywords">war,Japan,attack,World War II,Roosevelt</data>
-      <data key="vector">-0.38,-0.28,-0.42,-0.2,-0.32,-0.3</data>
+      <data key="keywords">[&quot;war&quot;,&quot;Japan&quot;,&quot;attack&quot;,&quot;World War II&quot;,&quot;Roosevelt&quot;]</data>
+      <data key="vector">[-0.38,-0.28,-0.42,-0.2,-0.32,-0.3]</data>
     </node>
     <node id="mlk-speech">
       <data key="type">event</data>
@@ -252,8 +250,8 @@
       <data key="location">Washington, D.C.</data>
       <data key="description">Martin Luther King Jr. delivers his famous speech during the March on Washington</data>
       <data key="significance">Defining moment in the Civil Rights Movement</data>
-      <data key="keywords">civil rights,equality,King,dream,racial justice</data>
-      <data key="vector">0.5,0.35,0.4,0.18,0.28,-0.08</data>
+      <data key="keywords">[&quot;civil rights&quot;,&quot;equality&quot;,&quot;King&quot;,&quot;dream&quot;,&quot;racial justice&quot;]</data>
+      <data key="vector">[0.5,0.35,0.4,0.18,0.28,-0.08]</data>
     </node>
     <node id="moon-landing">
       <data key="type">event</data>
@@ -262,8 +260,8 @@
       <data key="location">Moon</data>
       <data key="description">NASA&apos;s Apollo 11 mission lands humans on the Moon</data>
       <data key="significance">Major achievement in space exploration and technology</data>
-      <data key="keywords">space,NASA,Apollo,Armstrong,technology</data>
-      <data key="vector">0.25,0.45,0.05,0.38,0.15,0.42</data>
+      <data key="keywords">[&quot;space&quot;,&quot;NASA&quot;,&quot;Apollo&quot;,&quot;Armstrong&quot;,&quot;technology&quot;]</data>
+      <data key="vector">[0.25,0.45,0.05,0.38,0.15,0.42]</data>
     </node>
     <node id="september-11">
       <data key="type">event</data>
@@ -272,8 +270,8 @@
       <data key="location">New York, Washington D.C., Pennsylvania</data>
       <data key="description">Terrorist attacks using hijacked airplanes</data>
       <data key="significance">Deadliest terrorist attack in history, led to major changes in US foreign policy</data>
-      <data key="keywords">terrorism,attack,security,war on terror,tragedy</data>
-      <data key="vector">-0.42,-0.35,-0.48,-0.25,-0.38,-0.32</data>
+      <data key="keywords">[&quot;terrorism&quot;,&quot;attack&quot;,&quot;security&quot;,&quot;war on terror&quot;,&quot;tragedy&quot;]</data>
+      <data key="vector">[-0.42,-0.35,-0.48,-0.25,-0.38,-0.32]</data>
     </node>
     <node id="obama-election">
       <data key="type">event</data>
@@ -282,8 +280,8 @@
       <data key="location">United States</data>
       <data key="description">Barack Obama elected as first African American president of the United States</data>
       <data key="significance">Historic milestone in American race relations and politics</data>
-      <data key="keywords">election,Obama,presidency,African American,milestone</data>
-      <data key="vector">0.42,0.3,0.35,0.2,0.28,0.15</data>
+      <data key="keywords">[&quot;election&quot;,&quot;Obama&quot;,&quot;presidency&quot;,&quot;African American&quot;,&quot;milestone&quot;]</data>
+      <data key="vector">[0.42,0.3,0.35,0.2,0.28,0.15]</data>
     </node>
     <node id="washington">
       <data key="type">person</data>
@@ -292,8 +290,8 @@
       <data key="death">1799-12-14</data>
       <data key="role">Military leader, 1st President</data>
       <data key="significance">Led Continental Army, first US President, established presidential precedents</data>
-      <data key="keywords">president,revolutionary war,founding father,Mount Vernon</data>
-      <data key="vector">0.4,0.32,0.28,0.25,0.38,0.22</data>
+      <data key="keywords">[&quot;president&quot;,&quot;revolutionary war&quot;,&quot;founding father&quot;,&quot;Mount Vernon&quot;]</data>
+      <data key="vector">[0.4,0.32,0.28,0.25,0.38,0.22]</data>
     </node>
     <node id="jefferson">
       <data key="type">person</data>
@@ -302,8 +300,8 @@
       <data key="death">1826-07-04</data>
       <data key="role">Statesman, 3rd President</data>
       <data key="significance">Authored Declaration of Independence, expanded US territory, founded University of Virginia</data>
-      <data key="keywords">declaration,president,founding father,Monticello,Louisiana Purchase</data>
-      <data key="vector">0.38,0.35,0.32,0.3,0.25,0.18</data>
+      <data key="keywords">[&quot;declaration&quot;,&quot;president&quot;,&quot;founding father&quot;,&quot;Monticello&quot;,&quot;Louisiana Purchase&quot;]</data>
+      <data key="vector">[0.38,0.35,0.32,0.3,0.25,0.18]</data>
     </node>
     <node id="lincoln">
       <data key="type">person</data>
@@ -312,8 +310,8 @@
       <data key="death">1865-04-15</data>
       <data key="role">16th President</data>
       <data key="significance">Preserved the Union during Civil War, emancipated slaves, modernized economy</data>
-      <data key="keywords">civil war,emancipation,Gettysburg,assassination,union</data>
-      <data key="vector">0.42,0.36,0.3,0.28,0.32,0.15</data>
+      <data key="keywords">[&quot;civil war&quot;,&quot;emancipation&quot;,&quot;Gettysburg&quot;,&quot;assassination&quot;,&quot;union&quot;]</data>
+      <data key="vector">[0.42,0.36,0.3,0.28,0.32,0.15]</data>
     </node>
     <node id="douglass">
       <data key="type">person</data>
@@ -322,8 +320,8 @@
       <data key="death">1895-02-20</data>
       <data key="role">Abolitionist, Writer</data>
       <data key="significance">Escaped slave who became leading abolitionist and advocate for equality</data>
-      <data key="keywords">abolition,slavery,civil rights,orator,writer</data>
-      <data key="vector">0.44,0.36,0.34,0.25,0.3,0.12</data>
+      <data key="keywords">[&quot;abolition&quot;,&quot;slavery&quot;,&quot;civil rights&quot;,&quot;orator&quot;,&quot;writer&quot;]</data>
+      <data key="vector">[0.44,0.36,0.34,0.25,0.3,0.12]</data>
     </node>
     <node id="roosevelt-fdr">
       <data key="type">person</data>
@@ -332,8 +330,8 @@
       <data key="death">1945-04-12</data>
       <data key="role">32nd President</data>
       <data key="significance">Led US through Great Depression and most of World War II, established New Deal programs</data>
-      <data key="keywords">New Deal,depression,World War II,polio,four terms</data>
-      <data key="vector">0.4,0.34,0.3,0.25,0.35,0.2</data>
+      <data key="keywords">[&quot;New Deal&quot;,&quot;depression&quot;,&quot;World War II&quot;,&quot;polio&quot;,&quot;four terms&quot;]</data>
+      <data key="vector">[0.4,0.34,0.3,0.25,0.35,0.2]</data>
     </node>
     <node id="mlk">
       <data key="type">person</data>
@@ -342,73 +340,73 @@
       <data key="death">1968-04-04</data>
       <data key="role">Civil Rights Leader</data>
       <data key="significance">Led nonviolent civil rights movement, advocated for racial equality</data>
-      <data key="keywords">civil rights,nonviolence,dream speech,equality,Nobel Peace Prize</data>
-      <data key="vector">0.48,0.38,0.42,0.3,0.35,0.15</data>
+      <data key="keywords">[&quot;civil rights&quot;,&quot;nonviolence&quot;,&quot;dream speech&quot;,&quot;equality&quot;,&quot;Nobel Peace Prize&quot;]</data>
+      <data key="vector">[0.48,0.38,0.42,0.3,0.35,0.15]</data>
     </node>
     <node id="democracy">
       <data key="type">concept</data>
       <data key="name">Democracy</data>
       <data key="description">System of government by the people, typically through elected representatives</data>
-      <data key="keywords">voting,representation,elections,governance,people</data>
-      <data key="vector">0.35,0.3,0.4,0.25,0.32,0.22</data>
+      <data key="keywords">[&quot;voting&quot;,&quot;representation&quot;,&quot;elections&quot;,&quot;governance&quot;,&quot;people&quot;]</data>
+      <data key="vector">[0.35,0.3,0.4,0.25,0.32,0.22]</data>
     </node>
     <node id="slavery">
       <data key="type">concept</data>
       <data key="name">Slavery</data>
       <data key="description">System of forced labor where people are owned as property</data>
-      <data key="keywords">bondage,plantation,abolition,slaves,human property</data>
-      <data key="vector">-0.4,-0.32,-0.45,-0.38,-0.42,-0.3</data>
+      <data key="keywords">[&quot;bondage&quot;,&quot;plantation&quot;,&quot;abolition&quot;,&quot;slaves&quot;,&quot;human property&quot;]</data>
+      <data key="vector">[-0.4,-0.32,-0.45,-0.38,-0.42,-0.3]</data>
     </node>
     <node id="manifest-destiny">
       <data key="type">concept</data>
       <data key="name">Manifest Destiny</data>
       <data key="description">Belief that American settlers were destined to expand across North America</data>
-      <data key="keywords">expansion,westward,territory,settlement,imperialism</data>
-      <data key="vector">0.1,0.38,-0.05,0.42,0.25,0.3</data>
+      <data key="keywords">[&quot;expansion&quot;,&quot;westward&quot;,&quot;territory&quot;,&quot;settlement&quot;,&quot;imperialism&quot;]</data>
+      <data key="vector">[0.1,0.38,-0.05,0.42,0.25,0.3]</data>
     </node>
     <node id="civil-rights-concept">
       <data key="type">concept</data>
       <data key="name">Civil Rights</data>
       <data key="description">Rights to personal liberty and equality under the law</data>
-      <data key="keywords">equality,rights,discrimination,freedom,justice</data>
-      <data key="vector">0.46,0.35,0.42,0.28,0.32,0.15</data>
+      <data key="keywords">[&quot;equality&quot;,&quot;rights&quot;,&quot;discrimination&quot;,&quot;freedom&quot;,&quot;justice&quot;]</data>
+      <data key="vector">[0.46,0.35,0.42,0.28,0.32,0.15]</data>
     </node>
     <node id="american-dream">
       <data key="type">concept</data>
       <data key="name">American Dream</data>
       <data key="description">Belief that anyone can achieve success and prosperity through hard work</data>
-      <data key="keywords">opportunity,success,prosperity,upward mobility,work ethic</data>
-      <data key="vector">0.35,0.42,0.3,0.25,0.28,0.38</data>
+      <data key="keywords">[&quot;opportunity&quot;,&quot;success&quot;,&quot;prosperity&quot;,&quot;upward mobility&quot;,&quot;work ethic&quot;]</data>
+      <data key="vector">[0.35,0.42,0.3,0.25,0.28,0.38]</data>
     </node>
     <node id="declaration-doc">
       <data key="type">document</data>
       <data key="name">Declaration of Independence</data>
       <data key="date">1776-07-04</data>
-      <data key="authors">Thomas Jefferson,Continental Congress</data>
+      <data key="authors">[&quot;Thomas Jefferson&quot;,&quot;Continental Congress&quot;]</data>
       <data key="description">Document declaring the thirteen American colonies as independent sovereign states</data>
       <data key="significance">Foundational document of the United States</data>
-      <data key="keywords">independence,liberty,rights,revolution,Jefferson</data>
-      <data key="vector">0.45,0.3,0.35,0.15,0.25,-0.1</data>
+      <data key="keywords">[&quot;independence&quot;,&quot;liberty&quot;,&quot;rights&quot;,&quot;revolution&quot;,&quot;Jefferson&quot;]</data>
+      <data key="vector">[0.45,0.3,0.35,0.15,0.25,-0.1]</data>
     </node>
     <node id="constitution-doc">
       <data key="type">document</data>
       <data key="name">United States Constitution</data>
       <data key="date">1787-09-17</data>
-      <data key="authors">Constitutional Convention Delegates</data>
+      <data key="authors">[&quot;Constitutional Convention Delegates&quot;]</data>
       <data key="description">Supreme law of the United States establishing the structure of the federal government</data>
       <data key="significance">Foundational legal document of the United States</data>
-      <data key="keywords">government,law,rights,federalism,branches</data>
-      <data key="vector">0.42,0.28,0.38,0.12,0.22,-0.08</data>
+      <data key="keywords">[&quot;government&quot;,&quot;law&quot;,&quot;rights&quot;,&quot;federalism&quot;,&quot;branches&quot;]</data>
+      <data key="vector">[0.42,0.28,0.38,0.12,0.22,-0.08]</data>
     </node>
     <node id="gettysburg-address">
       <data key="type">document</data>
       <data key="name">Gettysburg Address</data>
       <data key="date">1863-11-19</data>
-      <data key="authors">Abraham Lincoln</data>
+      <data key="authors">[&quot;Abraham Lincoln&quot;]</data>
       <data key="description">Speech given by President Lincoln during the Civil War</data>
       <data key="significance">Redefined the purpose of the Civil War and American democracy</data>
-      <data key="keywords">civil war,liberty,democracy,equality,Lincoln</data>
-      <data key="vector">0.44,0.32,0.36,0.18,0.28,-0.05</data>
+      <data key="keywords">[&quot;civil war&quot;,&quot;liberty&quot;,&quot;democracy&quot;,&quot;equality&quot;,&quot;Lincoln&quot;]</data>
+      <data key="vector">[0.44,0.32,0.36,0.18,0.28,-0.05]</data>
     </node>
     <node id="democracy-1776">
       <data key="type">temporal_snapshot</data>
@@ -542,46 +540,46 @@
       <data key="type">vector_space</data>
       <data key="name">Ideological Positions</data>
       <data key="description">Ideological positions and political philosophies</data>
-      <data key="dimensions">individual_liberty,equality,government_role,tradition,progress,isolationism</data>
+      <data key="dimensions">[&quot;individual_liberty&quot;,&quot;equality&quot;,&quot;government_role&quot;,&quot;tradition&quot;,&quot;progress&quot;,&quot;isolationism&quot;]</data>
     </node>
     <node id="social-values-space">
       <data key="type">vector_space</data>
       <data key="name">Social Values</data>
       <data key="description">Social and cultural values across time</data>
-      <data key="dimensions">individualism,community,diversity,spirituality,materialism,civic_duty</data>
+      <data key="dimensions">[&quot;individualism&quot;,&quot;community&quot;,&quot;diversity&quot;,&quot;spirituality&quot;,&quot;materialism&quot;,&quot;civic_duty&quot;]</data>
     </node>
     <node id="founding-principles-cluster">
       <data key="type">semantic_cluster</data>
       <data key="name">Founding Principles</data>
-      <data key="centerVector">0.4,0.35,0.25,0.3,0.25,0.1</data>
+      <data key="centerVector">[0.4,0.35,0.25,0.3,0.25,0.1]</data>
       <data key="vectorSpace">ideological-space</data>
       <data key="description">Cluster representing founding principles of American democracy</data>
     </node>
     <node id="civil-rights-cluster">
       <data key="type">semantic_cluster</data>
       <data key="name">Civil Rights Movement</data>
-      <data key="centerVector">0.45,0.4,0.3,0.2,0.35,0.15</data>
+      <data key="centerVector">[0.45,0.4,0.3,0.2,0.35,0.15]</data>
       <data key="vectorSpace">ideological-space</data>
       <data key="description">Cluster representing civil rights movement principles</data>
     </node>
     <node id="economic-development-cluster">
       <data key="type">semantic_cluster</data>
       <data key="name">Economic Development</data>
-      <data key="centerVector">0.3,0.25,0.35,0.25,0.3,0.25</data>
+      <data key="centerVector">[0.3,0.25,0.35,0.25,0.3,0.25]</data>
       <data key="vectorSpace">ideological-space</data>
       <data key="description">Cluster representing economic development principles</data>
     </node>
     <node id="democracy-rights-similarity">
       <data key="type">similarity_analysis</data>
       <data key="name">Democracy and Civil Rights Relationship</data>
-      <data key="entities">democracy,civil-rights-concept</data>
+      <data key="entities">[&quot;democracy&quot;,&quot;civil-rights-concept&quot;]</data>
       <data key="similarity">0.85</data>
       <data key="interpretation">Strong conceptual link between democratic governance and civil rights</data>
     </node>
     <node id="liberty-dream-similarity">
       <data key="type">similarity_analysis</data>
       <data key="name">Liberty and American Dream Relationship</data>
-      <data key="entities">declaration-independence,american-dream</data>
+      <data key="entities">[&quot;declaration-independence&quot;,&quot;american-dream&quot;]</data>
       <data key="similarity">0.78</data>
       <data key="interpretation">American founding principles closely aligned with aspirational values</data>
     </node>

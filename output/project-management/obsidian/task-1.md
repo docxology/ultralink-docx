@@ -1,6 +1,8 @@
 ---
 type: task
 id: task-1
+created: 2026-12-26T00:59:01.233Z
+modified: 2026-12-26T00:59:01.233Z
 ---
 
 # Research Requirements
@@ -18,12 +20,12 @@ id: task-1
 
 ## Relationships
 
-### Outgoing
+### precedes
 
-- **precedes** → [[task-2]] (Design Architecture)
+- [[task-2|Design Architecture]]
 
-### Incoming
+## Backlinks
 
-- **contains** ← [[project-a]] (Project Alpha)
-- **assigned_to** ← [[person-1]] (Jane Smith)
+- [[project-a|Project Alpha]] (contains)
+- [[person-1|Jane Smith]] (assigned_to)
 

@@ -1,6 +1,8 @@
 ---
 type: publication
 id: federated-paper-2023
+created: 2026-12-26T00:53:37.802Z
+modified: 2026-12-26T00:53:37.802Z
 ---
 
 # Communication-Efficient Federated Learning with Adaptive Compression
@@ -12,7 +14,7 @@ id: federated-paper-2023
 
 ## Attributes
 
-- **authors**: david-patel,alice-chen,frank-zhang
+- **authors**: ["david-patel","alice-chen","frank-zhang"]
 - **venue**: International Conference on Machine Learning 2023
 - **year**: 2023
 - **doi**: 10.1234/icml2023
@@ -21,11 +23,11 @@ id: federated-paper-2023
 
 ## Relationships
 
-### Incoming
+## Backlinks
 
-- **authored** ← [[david-patel]] (David Patel)
-- **authored** ← [[alice-chen]] (Alice Chen)
-- **authored** ← [[frank-zhang]] (Frank Zhang)
-- **produced** ← [[federated-learning-project]] (Privacy-Preserving Federated Learning)
-- **cites** ← [[survey-paper-2023]] (A Comprehensive Survey of Privacy-Preserving Machine Learning Techniques)
+- [[david-patel|David Patel]] (authored)
+- [[alice-chen|Alice Chen]] (authored)
+- [[frank-zhang|Frank Zhang]] (authored)
+- [[federated-learning-project|Privacy-Preserving Federated Learning]] (produced)
+- [[survey-paper-2023|A Comprehensive Survey of Privacy-Preserving Machine Learning Techniques]] (cites)
 

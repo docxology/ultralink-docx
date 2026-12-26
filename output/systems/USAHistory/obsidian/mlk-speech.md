@@ -1,6 +1,8 @@
 ---
 type: event
 id: mlk-speech
+created: 2026-12-26T00:53:39.639Z
+modified: 2026-12-26T00:53:39.639Z
 ---
 
 # I Have a Dream Speech
@@ -16,19 +18,25 @@ id: mlk-speech
 - **location**: Washington, D.C.
 - **description**: Martin Luther King Jr. delivers his famous speech during the March on Washington
 - **significance**: Defining moment in the Civil Rights Movement
-- **keywords**: civil rights,equality,King,dream,racial justice
-- **vector**: 0.5,0.35,0.4,0.18,0.28,-0.08
+- **keywords**: ["civil rights","equality","King","dream","racial justice"]
+- **vector**: [0.5,0.35,0.4,0.18,0.28,-0.08]
 
 ## Relationships
 
-### Outgoing
+### occurred_during
 
-- **occurred_during** → [[civil-rights]] (Civil Rights Movement)
-- **occurred_during** → [[cold-war]] (Cold War)
-- **exemplifies** → [[civil-rights-concept]] (Civil Rights)
-- **belongs_to_cluster** → [[civil-rights-cluster]] (Civil Rights Movement)
+- [[civil-rights|Civil Rights Movement]]
+- [[cold-war|Cold War]]
 
-### Incoming
+### exemplifies
 
-- **delivered** ← [[mlk]] (Martin Luther King Jr.)
+- [[civil-rights-concept|Civil Rights]]
+
+### belongs_to_cluster
+
+- [[civil-rights-cluster|Civil Rights Movement]]
+
+## Backlinks
+
+- [[mlk|Martin Luther King Jr.]] (delivered)
 

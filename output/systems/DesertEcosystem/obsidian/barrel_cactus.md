@@ -1,6 +1,8 @@
 ---
 type: plant
 id: barrel_cactus
+created: 2026-12-26T00:53:38.484Z
+modified: 2026-12-26T00:53:38.484Z
 ---
 
 # Barrel Cactus
@@ -16,11 +18,11 @@ id: barrel_cactus
 - **height**: 150
 - **waterRequirement**: very low
 - **description**: Cylindrical-shaped cactus known for tilting toward the sun.
-- **adaptations**: Ribbed structure allows expansion during water absorption,Thick waxy coating to reduce evaporation,Spines create microclimate of shade,Can survive extremely high temperatures
+- **adaptations**: ["Ribbed structure allows expansion during water absorption","Thick waxy coating to reduce evaporation","Spines create microclimate of shade","Can survive extremely high temperatures"]
 
 ## Relationships
 
-### Outgoing
+### adapted_to
 
-- **adapted_to** → [[aridity]] (Aridity)
+- [[aridity|Aridity]] (adaptationMechanism: Water storage tissue, strength: extreme)
 

@@ -1,6 +1,8 @@
 ---
 type: concept
 id: project-management
+created: 2026-12-26T00:57:30.663Z
+modified: 2026-12-26T00:57:30.663Z
 ---
 
 # Project Management

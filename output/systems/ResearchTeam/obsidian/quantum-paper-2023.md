@@ -1,6 +1,8 @@
 ---
 type: publication
 id: quantum-paper-2023
+created: 2026-12-26T00:53:37.802Z
+modified: 2026-12-26T00:53:37.802Z
 ---
 
 # Quantum Circuit Learning for Computer Vision Tasks
@@ -12,7 +14,7 @@ id: quantum-paper-2023
 
 ## Attributes
 
-- **authors**: frank-zhang,david-patel
+- **authors**: ["frank-zhang","david-patel"]
 - **venue**: Quantum Machine Intelligence Journal
 - **year**: 2023
 - **doi**: 10.1234/qmi2023
@@ -21,13 +23,13 @@ id: quantum-paper-2023
 
 ## Relationships
 
-### Outgoing
+### cites
 
-- **cites** → [[survey-paper-2023]] (A Comprehensive Survey of Privacy-Preserving Machine Learning Techniques)
+- [[survey-paper-2023|A Comprehensive Survey of Privacy-Preserving Machine Learning Techniques]]
 
-### Incoming
+## Backlinks
 
-- **authored** ← [[frank-zhang]] (Frank Zhang)
-- **authored** ← [[david-patel]] (David Patel)
-- **produced** ← [[quantum-ml-project]] (Quantum Approaches to Machine Learning)
+- [[frank-zhang|Frank Zhang]] (authored)
+- [[david-patel|David Patel]] (authored)
+- [[quantum-ml-project|Quantum Approaches to Machine Learning]] (produced)
 

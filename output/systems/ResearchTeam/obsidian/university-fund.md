@@ -1,6 +1,8 @@
 ---
 type: funding
 id: university-fund
+created: 2026-12-26T00:53:37.802Z
+modified: 2026-12-26T00:53:37.802Z
 ---
 
 # University Research Excellence Fund
@@ -21,7 +23,7 @@ id: university-fund
 
 ## Relationships
 
-### Outgoing
+### funds
 
-- **funds** → [[quantum-ml-project]] (Quantum Approaches to Machine Learning)
+- [[quantum-ml-project|Quantum Approaches to Machine Learning]]
 

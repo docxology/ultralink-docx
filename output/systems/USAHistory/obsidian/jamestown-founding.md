@@ -1,6 +1,8 @@
 ---
 type: event
 id: jamestown-founding
+created: 2026-12-26T00:53:39.639Z
+modified: 2026-12-26T00:53:39.639Z
 ---
 
 # Founding of Jamestown
@@ -16,11 +18,11 @@ id: jamestown-founding
 - **location**: Virginia
 - **description**: First permanent English settlement in North America
 - **significance**: Established English presence in North America
-- **vector**: -0.12,0.35,0.02,0.41,-0.18,0.22
+- **vector**: [-0.12,0.35,0.02,0.41,-0.18,0.22]
 
 ## Relationships
 
-### Outgoing
+### occurred_during
 
-- **occurred_during** → [[colonial-period]] (Colonial Period)
+- [[colonial-period|Colonial Period]]
 

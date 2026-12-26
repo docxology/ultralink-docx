@@ -1,6 +1,8 @@
 ---
 type: publication
 id: paper-2023a
+created: 2026-12-26T00:53:39.284Z
+modified: 2026-12-26T00:53:39.284Z
 ---
 
 # Active Inference Framework for Collective Behavior Analysis
@@ -12,7 +14,7 @@ id: paper-2023a
 
 ## Attributes
 
-- **authors**: alice,carol,david
+- **authors**: ["alice","carol","david"]
 - **journal**: Nature Computational Science
 - **year**: 2023
 - **doi**: 10.1038/s41467-023-0001-1
@@ -20,14 +22,17 @@ id: paper-2023a
 
 ## Relationships
 
-### Outgoing
+### results_from
 
-- **results_from** → [[active-inference-model]] (Active Inference Modeling of Collective Behavior)
-- **discusses** → [[active-inference]] (Active Inference)
+- [[active-inference-model|Active Inference Modeling of Collective Behavior]] (contribution: Primary theoretical framework)
 
-### Incoming
+### discusses
 
-- **authored** ← [[alice]] (Dr. Alice Chen)
-- **authored** ← [[bob]] (Dr. Bob Smith)
-- **authored** ← [[carol]] (Dr. Carol Jimenez)
+- [[active-inference|Active Inference]] (depth: comprehensive)
+
+## Backlinks
+
+- [[alice|Dr. Alice Chen]] (authored: contributionType: corresponding author, contributionPercentage: 40)
+- [[bob|Dr. Bob Smith]] (authored: contributionType: co-author, contributionPercentage: 30)
+- [[carol|Dr. Carol Jimenez]] (authored: contributionType: co-author, contributionPercentage: 30)
 

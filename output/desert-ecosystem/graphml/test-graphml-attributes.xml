@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns
+         http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="type" for="node" attr.name="type" attr.type="string"/>
+  <key id="name" for="node" attr.name="name" attr.type="string"/>
+  <key id="size" for="node" attr.name="size" attr.type="string"/>
+  <key id="labels" for="node" attr.name="labels" attr.type="string"/>
+  <key id="metadata" for="node" attr.name="metadata" attr.type="string"/>
+  <key id="d6" for="node" attr.name="R&amp;D &lt;label&gt; &quot;status&quot;" attr.type="string"/>
+  <key id="relationship_type" for="edge" attr.name="type" attr.type="string"/>
+  <key id="d7" for="edge" attr.name="R&amp;D &lt;label&gt; &quot;status&quot;" attr.type="string"/>
+  <graph id="G" edgedefault="directed">
+    <node id="e1">
+      <data key="type">dataset &amp; collection</data>
+      <data key="name">Test Dataset &amp; &quot;Reference&quot;</data>
+      <data key="size">1024</data>
+      <data key="labels">[&quot;test&quot;,&quot;sample&quot;,&quot;example&quot;]</data>
+      <data key="metadata">{&quot;created&quot;:&quot;2023-01-01&quot;,&quot;updated&quot;:&quot;2023-02-15&quot;,&quot;source&quot;:&quot;https://example.com/data&quot;}</data>
+      <data key="d6">&quot;Ready&quot; &amp; &lt;verified&gt; &apos;notes&apos;</data>
+    </node>
+    <node id="e2">
+      <data key="type">reference</data>
+    </node>
+    <edge source="e1" target="e2">
+      <data key="relationship_type">cites &lt;reference&gt;</data>
+      <data key="d7">peer reviewed &amp; accepted</data>
+    </edge>
+  </graph>
+</graphml>

@@ -3,47 +3,45 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns
          http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="type" for="node" attr.name="type" attr.type="string"/>
+  <key id="name" for="node" attr.name="name" attr.type="string"/>
+  <key id="title" for="node" attr.name="title" attr.type="string"/>
+  <key id="expertise" for="node" attr.name="expertise" attr.type="string"/>
+  <key id="email" for="node" attr.name="email" attr.type="string"/>
+  <key id="joinDate" for="node" attr.name="joinDate" attr.type="string"/>
+  <key id="status" for="node" attr.name="status" attr.type="string"/>
+  <key id="advisor" for="node" attr.name="advisor" attr.type="string"/>
+  <key id="endDate" for="node" attr.name="endDate" attr.type="string"/>
+  <key id="description" for="node" attr.name="description" attr.type="string"/>
+  <key id="startDate" for="node" attr.name="startDate" attr.type="string"/>
+  <key id="budget" for="node" attr.name="budget" attr.type="string"/>
+  <key id="objectives" for="node" attr.name="objectives" attr.type="string"/>
+  <key id="authors" for="node" attr.name="authors" attr.type="string"/>
+  <key id="venue" for="node" attr.name="venue" attr.type="string"/>
+  <key id="year" for="node" attr.name="year" attr.type="string"/>
+  <key id="doi" for="node" attr.name="doi" attr.type="string"/>
+  <key id="citations" for="node" attr.name="citations" attr.type="string"/>
+  <key id="abstract" for="node" attr.name="abstract" attr.type="string"/>
+  <key id="location" for="node" attr.name="location" attr.type="string"/>
+  <key id="specifications" for="node" attr.name="specifications" attr.type="string"/>
+  <key id="purchaseDate" for="node" attr.name="purchaseDate" attr.type="string"/>
+  <key id="maintenanceSchedule" for="node" attr.name="maintenanceSchedule" attr.type="string"/>
+  <key id="equipment" for="node" attr.name="equipment" attr.type="string"/>
+  <key id="capacity" for="node" attr.name="capacity" attr.type="string"/>
+  <key id="acquisitionDate" for="node" attr.name="acquisitionDate" attr.type="string"/>
+  <key id="contractRenewal" for="node" attr.name="contractRenewal" attr.type="string"/>
+  <key id="accessLevel" for="node" attr.name="accessLevel" attr.type="string"/>
+  <key id="topics" for="node" attr.name="topics" attr.type="string"/>
+  <key id="amount" for="node" attr.name="amount" attr.type="string"/>
+  <key id="grantNumber" for="node" attr.name="grantNumber" attr.type="string"/>
+  <key id="contractNumber" for="node" attr.name="contractNumber" attr.type="string"/>
+  <key id="relationship_type" for="edge" attr.name="type" attr.type="string"/>
   <graph id="G" edgedefault="directed">
-    <!-- Node attribute keys -->
-    <key id="type" for="node" attr.name="type" attr.type="string"/>
-    <key id="name" for="node" attr.name="name" attr.type="string"/>
-    <key id="title" for="node" attr.name="title" attr.type="string"/>
-    <key id="expertise" for="node" attr.name="expertise" attr.type="string"/>
-    <key id="email" for="node" attr.name="email" attr.type="string"/>
-    <key id="joinDate" for="node" attr.name="joinDate" attr.type="string"/>
-    <key id="status" for="node" attr.name="status" attr.type="string"/>
-    <key id="advisor" for="node" attr.name="advisor" attr.type="string"/>
-    <key id="endDate" for="node" attr.name="endDate" attr.type="string"/>
-    <key id="description" for="node" attr.name="description" attr.type="string"/>
-    <key id="startDate" for="node" attr.name="startDate" attr.type="string"/>
-    <key id="budget" for="node" attr.name="budget" attr.type="string"/>
-    <key id="objectives" for="node" attr.name="objectives" attr.type="string"/>
-    <key id="authors" for="node" attr.name="authors" attr.type="string"/>
-    <key id="venue" for="node" attr.name="venue" attr.type="string"/>
-    <key id="year" for="node" attr.name="year" attr.type="string"/>
-    <key id="doi" for="node" attr.name="doi" attr.type="string"/>
-    <key id="citations" for="node" attr.name="citations" attr.type="string"/>
-    <key id="abstract" for="node" attr.name="abstract" attr.type="string"/>
-    <key id="location" for="node" attr.name="location" attr.type="string"/>
-    <key id="specifications" for="node" attr.name="specifications" attr.type="string"/>
-    <key id="purchaseDate" for="node" attr.name="purchaseDate" attr.type="string"/>
-    <key id="maintenanceSchedule" for="node" attr.name="maintenanceSchedule" attr.type="string"/>
-    <key id="equipment" for="node" attr.name="equipment" attr.type="string"/>
-    <key id="capacity" for="node" attr.name="capacity" attr.type="string"/>
-    <key id="acquisitionDate" for="node" attr.name="acquisitionDate" attr.type="string"/>
-    <key id="contractRenewal" for="node" attr.name="contractRenewal" attr.type="string"/>
-    <key id="accessLevel" for="node" attr.name="accessLevel" attr.type="string"/>
-    <key id="topics" for="node" attr.name="topics" attr.type="string"/>
-    <key id="amount" for="node" attr.name="amount" attr.type="string"/>
-    <key id="grantNumber" for="node" attr.name="grantNumber" attr.type="string"/>
-    <key id="contractNumber" for="node" attr.name="contractNumber" attr.type="string"/>
-    <!-- Edge attribute keys -->
-    <key id="relationship_type" for="edge" attr.name="type" attr.type="string"/>
     <node id="alice-chen">
       <data key="type">person</data>
       <data key="name">Alice Chen</data>
       <data key="title">Principal Investigator</data>
-      <data key="expertise">Machine Learning,Computer Vision,Neural Networks</data>
+      <data key="expertise">[&quot;Machine Learning&quot;,&quot;Computer Vision&quot;,&quot;Neural Networks&quot;]</data>
       <data key="email">alice.chen@research.org</data>
       <data key="joinDate">2018-01-15</data>
       <data key="status">active</data>
@@ -52,7 +50,7 @@
       <data key="type">person</data>
       <data key="name">Bob Smith</data>
       <data key="title">Senior Researcher</data>
-      <data key="expertise">Natural Language Processing,Deep Learning</data>
+      <data key="expertise">[&quot;Natural Language Processing&quot;,&quot;Deep Learning&quot;]</data>
       <data key="email">bob.smith@research.org</data>
       <data key="joinDate">2019-03-01</data>
       <data key="status">active</data>
@@ -61,7 +59,7 @@
       <data key="type">person</data>
       <data key="name">Carol Jones</data>
       <data key="title">PhD Student</data>
-      <data key="expertise">Reinforcement Learning,Robotics</data>
+      <data key="expertise">[&quot;Reinforcement Learning&quot;,&quot;Robotics&quot;]</data>
       <data key="email">carol.jones@research.org</data>
       <data key="joinDate">2020-09-01</data>
       <data key="status">active</data>
@@ -71,7 +69,7 @@
       <data key="type">person</data>
       <data key="name">David Patel</data>
       <data key="title">Postdoctoral Researcher</data>
-      <data key="expertise">Federated Learning,Privacy-Preserving AI,Distributed Systems</data>
+      <data key="expertise">[&quot;Federated Learning&quot;,&quot;Privacy-Preserving AI&quot;,&quot;Distributed Systems&quot;]</data>
       <data key="email">david.patel@research.org</data>
       <data key="joinDate">2021-02-15</data>
       <data key="status">active</data>
@@ -80,7 +78,7 @@
       <data key="type">person</data>
       <data key="name">Elena Rodriguez</data>
       <data key="title">Research Assistant</data>
-      <data key="expertise">Data Visualization,Statistical Analysis</data>
+      <data key="expertise">[&quot;Data Visualization&quot;,&quot;Statistical Analysis&quot;]</data>
       <data key="email">elena.rodriguez@research.org</data>
       <data key="joinDate">2022-06-01</data>
       <data key="status">active</data>
@@ -89,7 +87,7 @@
       <data key="type">person</data>
       <data key="name">Frank Zhang</data>
       <data key="title">Visiting Researcher</data>
-      <data key="expertise">Quantum Computing,Algorithm Design</data>
+      <data key="expertise">[&quot;Quantum Computing&quot;,&quot;Algorithm Design&quot;]</data>
       <data key="email">frank.zhang@partner-university.edu</data>
       <data key="joinDate">2023-01-10</data>
       <data key="status">active</data>
@@ -99,7 +97,7 @@
       <data key="type">person</data>
       <data key="name">Grace Kim</data>
       <data key="title">Lab Manager</data>
-      <data key="expertise">Research Administration,Grant Writing</data>
+      <data key="expertise">[&quot;Research Administration&quot;,&quot;Grant Writing&quot;]</data>
       <data key="email">grace.kim@research.org</data>
       <data key="joinDate">2019-07-15</data>
       <data key="status">active</data>
@@ -112,7 +110,7 @@
       <data key="endDate">2023-12-31</data>
       <data key="status">active</data>
       <data key="budget">500000</data>
-      <data key="objectives">Improve object detection accuracy,Develop real-time processing capabilities,Create robust low-light performance</data>
+      <data key="objectives">[&quot;Improve object detection accuracy&quot;,&quot;Develop real-time processing capabilities&quot;,&quot;Create robust low-light performance&quot;]</data>
     </node>
     <node id="nlp-project">
       <data key="type">project</data>
@@ -122,7 +120,7 @@
       <data key="endDate">2024-05-31</data>
       <data key="status">active</data>
       <data key="budget">400000</data>
-      <data key="objectives">Enhance contextual understanding,Improve multilingual capabilities,Develop efficient training methods</data>
+      <data key="objectives">[&quot;Enhance contextual understanding&quot;,&quot;Improve multilingual capabilities&quot;,&quot;Develop efficient training methods&quot;]</data>
     </node>
     <node id="federated-learning-project">
       <data key="type">project</data>
@@ -132,7 +130,7 @@
       <data key="endDate">2025-02-28</data>
       <data key="status">active</data>
       <data key="budget">650000</data>
-      <data key="objectives">Reduce communication overhead in federated systems,Enhance privacy guarantees beyond differential privacy,Deploy to real-world healthcare applications</data>
+      <data key="objectives">[&quot;Reduce communication overhead in federated systems&quot;,&quot;Enhance privacy guarantees beyond differential privacy&quot;,&quot;Deploy to real-world healthcare applications&quot;]</data>
     </node>
     <node id="quantum-ml-project">
       <data key="type">project</data>
@@ -142,7 +140,7 @@
       <data key="endDate">2024-12-31</data>
       <data key="status">active</data>
       <data key="budget">800000</data>
-      <data key="objectives">Develop quantum algorithms for ML acceleration,Benchmark against classical approaches,Identify practical quantum advantage use cases</data>
+      <data key="objectives">[&quot;Develop quantum algorithms for ML acceleration&quot;,&quot;Benchmark against classical approaches&quot;,&quot;Identify practical quantum advantage use cases&quot;]</data>
     </node>
     <node id="adaptive-robotics-project">
       <data key="type">project</data>
@@ -152,12 +150,12 @@
       <data key="endDate">2024-08-31</data>
       <data key="status">active</data>
       <data key="budget">550000</data>
-      <data key="objectives">Create sample-efficient RL algorithms for robotics,Implement transfer learning between simulation and real-world,Demonstrate robust performance in dynamic environments</data>
+      <data key="objectives">[&quot;Create sample-efficient RL algorithms for robotics&quot;,&quot;Implement transfer learning between simulation and real-world&quot;,&quot;Demonstrate robust performance in dynamic environments&quot;]</data>
     </node>
     <node id="vision-paper-2022">
       <data key="type">publication</data>
       <data key="title">Novel Approaches to Low-Light Computer Vision</data>
-      <data key="authors">alice-chen,carol-jones</data>
+      <data key="authors">[&quot;alice-chen&quot;,&quot;carol-jones&quot;]</data>
       <data key="venue">International Conference on Computer Vision 2022</data>
       <data key="year">2022</data>
       <data key="doi">10.1234/vision2022</data>
@@ -167,7 +165,7 @@
     <node id="nlp-paper-2023">
       <data key="type">publication</data>
       <data key="title">Context-Aware Language Understanding in Multi-Domain Settings</data>
-      <data key="authors">bob-smith,alice-chen</data>
+      <data key="authors">[&quot;bob-smith&quot;,&quot;alice-chen&quot;]</data>
       <data key="venue">ACL 2023</data>
       <data key="year">2023</data>
       <data key="doi">10.1234/acl2023</data>
@@ -177,7 +175,7 @@
     <node id="federated-paper-2023">
       <data key="type">publication</data>
       <data key="title">Communication-Efficient Federated Learning with Adaptive Compression</data>
-      <data key="authors">david-patel,alice-chen,frank-zhang</data>
+      <data key="authors">[&quot;david-patel&quot;,&quot;alice-chen&quot;,&quot;frank-zhang&quot;]</data>
       <data key="venue">International Conference on Machine Learning 2023</data>
       <data key="year">2023</data>
       <data key="doi">10.1234/icml2023</data>
@@ -187,7 +185,7 @@
     <node id="robotics-paper-2022">
       <data key="type">publication</data>
       <data key="title">Sim-to-Real Transfer for Robotic Manipulation via Adaptive Domain Randomization</data>
-      <data key="authors">carol-jones,alice-chen</data>
+      <data key="authors">[&quot;carol-jones&quot;,&quot;alice-chen&quot;]</data>
       <data key="venue">Robotics: Science and Systems 2022</data>
       <data key="year">2022</data>
       <data key="doi">10.1234/rss2022</data>
@@ -197,7 +195,7 @@
     <node id="quantum-paper-2023">
       <data key="type">publication</data>
       <data key="title">Quantum Circuit Learning for Computer Vision Tasks</data>
-      <data key="authors">frank-zhang,david-patel</data>
+      <data key="authors">[&quot;frank-zhang&quot;,&quot;david-patel&quot;]</data>
       <data key="venue">Quantum Machine Intelligence Journal</data>
       <data key="year">2023</data>
       <data key="doi">10.1234/qmi2023</data>
@@ -207,7 +205,7 @@
     <node id="survey-paper-2023">
       <data key="type">publication</data>
       <data key="title">A Comprehensive Survey of Privacy-Preserving Machine Learning Techniques</data>
-      <data key="authors">david-patel,bob-smith,alice-chen</data>
+      <data key="authors">[&quot;david-patel&quot;,&quot;bob-smith&quot;,&quot;alice-chen&quot;]</data>
       <data key="venue">ACM Computing Surveys</data>
       <data key="year">2023</data>
       <data key="doi">10.1234/surveys2023</data>
@@ -219,7 +217,7 @@
       <data key="name">High-Performance GPU Cluster</data>
       <data key="description">NVIDIA DGX A100 cluster for deep learning research</data>
       <data key="location">Server Room A</data>
-      <data key="specifications">[object Object]</data>
+      <data key="specifications">{&quot;gpus&quot;:8,&quot;memory&quot;:&quot;320GB&quot;,&quot;storage&quot;:&quot;10TB&quot;}</data>
       <data key="status">operational</data>
       <data key="purchaseDate">2021-01-15</data>
       <data key="maintenanceSchedule">quarterly</data>
@@ -229,7 +227,7 @@
       <data key="name">Robotics Laboratory</data>
       <data key="description">Advanced robotics testing and development facility</data>
       <data key="location">Building B, Room 305</data>
-      <data key="equipment">robot-arm-1,motion-capture-system</data>
+      <data key="equipment">[&quot;robot-arm-1&quot;,&quot;motion-capture-system&quot;]</data>
       <data key="capacity">10</data>
       <data key="status">active</data>
     </node>
@@ -238,7 +236,7 @@
       <data key="name">Quantum Computing Access</data>
       <data key="description">Cloud access to IBM Quantum systems</data>
       <data key="location">Remote/Cloud</data>
-      <data key="specifications">[object Object]</data>
+      <data key="specifications">{&quot;qubits&quot;:127,&quot;access&quot;:&quot;Priority research queue&quot;,&quot;quota&quot;:&quot;20 hours/month&quot;}</data>
       <data key="status">operational</data>
       <data key="acquisitionDate">2022-11-01</data>
       <data key="contractRenewal">2024-10-31</data>
@@ -248,7 +246,7 @@
       <data key="name">University High-Performance Computing Cluster</data>
       <data key="description">Shared computing facility for computation-intensive research</data>
       <data key="location">Data Center Building C</data>
-      <data key="specifications">[object Object]</data>
+      <data key="specifications">{&quot;cores&quot;:4096,&quot;memory&quot;:&quot;16TB&quot;,&quot;storage&quot;:&quot;1PB&quot;,&quot;interconnect&quot;:&quot;InfiniBand&quot;}</data>
       <data key="status">operational</data>
       <data key="accessLevel">shared</data>
     </node>
@@ -257,7 +255,7 @@
       <data key="name">Field Data Collection System</data>
       <data key="description">Mobile sensors and data collection equipment for field research</data>
       <data key="location">Equipment Room 105</data>
-      <data key="specifications">[object Object]</data>
+      <data key="specifications">{&quot;sensors&quot;:[&quot;environmental&quot;,&quot;biometric&quot;,&quot;geospatial&quot;],&quot;storage&quot;:&quot;2TB&quot;,&quot;battery&quot;:&quot;72 hours&quot;}</data>
       <data key="status">operational</data>
       <data key="purchaseDate">2022-05-15</data>
     </node>
@@ -266,7 +264,7 @@
       <data key="name">Research Team Conference Room</data>
       <data key="description">Meeting and presentation space with advanced AV equipment</data>
       <data key="location">Building A, Room 210</data>
-      <data key="equipment">projector,video-conferencing,interactive-whiteboard</data>
+      <data key="equipment">[&quot;projector&quot;,&quot;video-conferencing&quot;,&quot;interactive-whiteboard&quot;]</data>
       <data key="capacity">20</data>
       <data key="status">active</data>
     </node>
@@ -275,7 +273,7 @@
       <data key="name">Data Visualization Laboratory</data>
       <data key="description">Specialized facility for immersive data visualization</data>
       <data key="location">Building B, Room 410</data>
-      <data key="equipment">vr-headsets,large-format-displays,3d-projection</data>
+      <data key="equipment">[&quot;vr-headsets&quot;,&quot;large-format-displays&quot;,&quot;3d-projection&quot;]</data>
       <data key="capacity">8</data>
       <data key="status">active</data>
     </node>
@@ -283,43 +281,43 @@
       <data key="type">knowledge-area</data>
       <data key="name">Machine Learning Theory</data>
       <data key="description">Fundamental theoretical concepts in machine learning</data>
-      <data key="topics">Statistical Learning,Optimization,Information Theory</data>
+      <data key="topics">[&quot;Statistical Learning&quot;,&quot;Optimization&quot;,&quot;Information Theory&quot;]</data>
     </node>
     <node id="computer-vision">
       <data key="type">knowledge-area</data>
       <data key="name">Computer Vision</data>
       <data key="description">Visual information processing and understanding</data>
-      <data key="topics">Object Detection,Image Segmentation,Visual Recognition</data>
+      <data key="topics">[&quot;Object Detection&quot;,&quot;Image Segmentation&quot;,&quot;Visual Recognition&quot;]</data>
     </node>
     <node id="nlp">
       <data key="type">knowledge-area</data>
       <data key="name">Natural Language Processing</data>
       <data key="description">Processing and understanding of human language</data>
-      <data key="topics">Text Understanding,Machine Translation,Language Generation</data>
+      <data key="topics">[&quot;Text Understanding&quot;,&quot;Machine Translation&quot;,&quot;Language Generation&quot;]</data>
     </node>
     <node id="privacy-ml">
       <data key="type">knowledge-area</data>
       <data key="name">Privacy-Preserving Machine Learning</data>
       <data key="description">Techniques for ensuring privacy in machine learning systems</data>
-      <data key="topics">Differential Privacy,Federated Learning,Secure Multi-Party Computation,Homomorphic Encryption</data>
+      <data key="topics">[&quot;Differential Privacy&quot;,&quot;Federated Learning&quot;,&quot;Secure Multi-Party Computation&quot;,&quot;Homomorphic Encryption&quot;]</data>
     </node>
     <node id="quantum-ml">
       <data key="type">knowledge-area</data>
       <data key="name">Quantum Machine Learning</data>
       <data key="description">Intersection of quantum computing and machine learning</data>
-      <data key="topics">Quantum Neural Networks,Quantum Kernels,Quantum Circuit Learning,Quantum Advantage in ML</data>
+      <data key="topics">[&quot;Quantum Neural Networks&quot;,&quot;Quantum Kernels&quot;,&quot;Quantum Circuit Learning&quot;,&quot;Quantum Advantage in ML&quot;]</data>
     </node>
     <node id="robotics">
       <data key="type">knowledge-area</data>
       <data key="name">Robotics</data>
       <data key="description">Design, construction, and operation of robots</data>
-      <data key="topics">Robot Control,Perception,Path Planning,Human-Robot Interaction</data>
+      <data key="topics">[&quot;Robot Control&quot;,&quot;Perception&quot;,&quot;Path Planning&quot;,&quot;Human-Robot Interaction&quot;]</data>
     </node>
     <node id="reinforcement-learning">
       <data key="type">knowledge-area</data>
       <data key="name">Reinforcement Learning</data>
       <data key="description">Learning through interaction with an environment</data>
-      <data key="topics">Value-Based Methods,Policy Gradient Methods,Model-Based RL,Multi-Agent RL</data>
+      <data key="topics">[&quot;Value-Based Methods&quot;,&quot;Policy Gradient Methods&quot;,&quot;Model-Based RL&quot;,&quot;Multi-Agent RL&quot;]</data>
     </node>
     <node id="nsf-grant">
       <data key="type">funding</data>

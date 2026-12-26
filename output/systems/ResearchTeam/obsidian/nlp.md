@@ -1,6 +1,8 @@
 ---
 type: knowledge-area
 id: nlp
+created: 2026-12-26T00:53:37.802Z
+modified: 2026-12-26T00:53:37.802Z
 ---
 
 # Natural Language Processing
@@ -13,13 +15,13 @@ id: nlp
 ## Attributes
 
 - **description**: Processing and understanding of human language
-- **topics**: Text Understanding,Machine Translation,Language Generation
+- **topics**: ["Text Understanding","Machine Translation","Language Generation"]
 
 ## Relationships
 
-### Incoming
+## Backlinks
 
-- **foundational_for** ← [[machine-learning-theory]] (Machine Learning Theory)
-- **expertise_in** ← [[bob-smith]] (Bob Smith)
-- **applies** ← [[nlp-project]] (Natural Language Understanding)
+- [[machine-learning-theory|Machine Learning Theory]] (foundational_for)
+- [[bob-smith|Bob Smith]] (expertise_in)
+- [[nlp-project|Natural Language Understanding]] (applies)
 

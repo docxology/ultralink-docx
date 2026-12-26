@@ -1,6 +1,8 @@
 ---
 type: project
 id: neural-basis
+created: 2026-12-26T00:53:39.284Z
+modified: 2026-12-26T00:53:39.284Z
 ---
 
 # Neural Basis of Active Inference
@@ -21,7 +23,7 @@ id: neural-basis
 
 ## Relationships
 
-### Outgoing
+### uses
 
-- **uses** → [[neural-recording]] (Neural Recording Setup)
+- [[neural-recording|Neural Recording Setup]] (frequency: Daily, priority: High)
 

@@ -1,6 +1,8 @@
 ---
 type: animal
 id: cactus_wren
+created: 2026-12-26T00:53:38.484Z
+modified: 2026-12-26T00:53:38.484Z
 ---
 
 # Cactus Wren
@@ -17,16 +19,19 @@ id: cactus_wren
 - **diet**: insectivore
 - **status**: least concern
 - **description**: Desert bird that builds nests in cholla and other cacti for protection.
-- **adaptations**: Obtains most water from food rather than drinking,Specialized nest-building in protective cacti,Heat-resistant metabolism,Efficient kidney function to conserve water
+- **adaptations**: ["Obtains most water from food rather than drinking","Specialized nest-building in protective cacti","Heat-resistant metabolism","Efficient kidney function to conserve water"]
 
 ## Relationships
 
-### Outgoing
+### adapted_to
 
-- **adapted_to** → [[heat]] (Extreme Heat)
-- **lives_in** → [[wash]] (Desert Wash)
+- [[heat|Extreme Heat]] (adaptationMechanism: Behavioral thermoregulation, strength: strong)
 
-### Incoming
+### lives_in
 
-- **preys_on** ← [[gila_monster]] (Gila Monster)
+- [[wash|Desert Wash]] (frequency: permanent, dependency: medium)
+
+## Backlinks
+
+- [[gila_monster|Gila Monster]] (preys_on: frequency: occasional, method: raiding nests)
 

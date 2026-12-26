@@ -1,6 +1,8 @@
 ---
 type: person
 id: jefferson
+created: 2026-12-26T00:53:39.639Z
+modified: 2026-12-26T00:53:39.639Z
 ---
 
 # Thomas Jefferson
@@ -16,19 +18,28 @@ id: jefferson
 - **death**: 1826-07-04
 - **role**: Statesman, 3rd President
 - **significance**: Authored Declaration of Independence, expanded US territory, founded University of Virginia
-- **keywords**: declaration,president,founding father,Monticello,Louisiana Purchase
-- **vector**: 0.38,0.35,0.32,0.3,0.25,0.18
+- **keywords**: ["declaration","president","founding father","Monticello","Louisiana Purchase"]
+- **vector**: [0.38,0.35,0.32,0.3,0.25,0.18]
 
 ## Relationships
 
-### Outgoing
+### created
 
-- **created** → [[declaration-independence]] (Declaration of Independence)
-- **initiated** → [[louisiana-purchase]] (Louisiana Purchase)
-- **championed** → [[democracy]] (Democracy)
-- **belongs_to_cluster** → [[founding-principles-cluster]] (Founding Principles)
+- [[declaration-independence|Declaration of Independence]]
 
-### Incoming
+### initiated
 
-- **authored_by** ← [[declaration-doc]] (Declaration of Independence)
+- [[louisiana-purchase|Louisiana Purchase]]
+
+### championed
+
+- [[democracy|Democracy]]
+
+### belongs_to_cluster
+
+- [[founding-principles-cluster|Founding Principles]]
+
+## Backlinks
+
+- [[declaration-doc|Declaration of Independence]] (authored_by)
 

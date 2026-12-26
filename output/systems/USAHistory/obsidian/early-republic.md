@@ -1,6 +1,8 @@
 ---
 type: time_period
 id: early-republic
+created: 2026-12-26T00:53:39.639Z
+modified: 2026-12-26T00:53:39.639Z
 ---
 
 # Early Republic
@@ -18,8 +20,8 @@ id: early-republic
 
 ## Relationships
 
-### Incoming
+## Backlinks
 
-- **occurred_during** ← [[constitutional-convention]] (Constitutional Convention)
-- **occurred_during** ← [[louisiana-purchase]] (Louisiana Purchase)
+- [[constitutional-convention|Constitutional Convention]] (occurred_during)
+- [[louisiana-purchase|Louisiana Purchase]] (occurred_during)
 

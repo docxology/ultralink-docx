@@ -1,6 +1,8 @@
 ---
 type: time_period
 id: great-depression
+created: 2026-12-26T00:53:39.639Z
+modified: 2026-12-26T00:53:39.639Z
 ---
 
 # Great Depression
@@ -18,7 +20,7 @@ id: great-depression
 
 ## Relationships
 
-### Incoming
+## Backlinks
 
-- **occurred_during** ← [[stock-market-crash]] (Stock Market Crash)
+- [[stock-market-crash|Stock Market Crash]] (occurred_during)
 

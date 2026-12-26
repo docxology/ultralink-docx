@@ -1,6 +1,8 @@
 ---
 type: person
 id: lincoln
+created: 2026-12-26T00:53:39.639Z
+modified: 2026-12-26T00:53:39.639Z
 ---
 
 # Abraham Lincoln
@@ -16,19 +18,25 @@ id: lincoln
 - **death**: 1865-04-15
 - **role**: 16th President
 - **significance**: Preserved the Union during Civil War, emancipated slaves, modernized economy
-- **keywords**: civil war,emancipation,Gettysburg,assassination,union
-- **vector**: 0.42,0.36,0.3,0.28,0.32,0.15
+- **keywords**: ["civil war","emancipation","Gettysburg","assassination","union"]
+- **vector**: [0.42,0.36,0.3,0.28,0.32,0.15]
 
 ## Relationships
 
-### Outgoing
+### led_during
 
-- **led_during** → [[civil-war-start]] (Civil War Begins)
-- **issued** → [[emancipation-proclamation]] (Emancipation Proclamation)
-- **led_during** → [[civil-war-end]] (Civil War Ends)
-- **opposed** → [[slavery]] (Slavery)
+- [[civil-war-start|Civil War Begins]]
+- [[civil-war-end|Civil War Ends]]
 
-### Incoming
+### issued
 
-- **authored_by** ← [[gettysburg-address]] (Gettysburg Address)
+- [[emancipation-proclamation|Emancipation Proclamation]]
+
+### opposed
+
+- [[slavery|Slavery]]
+
+## Backlinks
+
+- [[gettysburg-address|Gettysburg Address]] (authored_by)
 

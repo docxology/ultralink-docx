@@ -3,17 +3,15 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns
          http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="type" for="node" attr.name="type" attr.type="string"/>
+  <key id="name" for="node" attr.name="name" attr.type="string"/>
+  <key id="description" for="node" attr.name="description" attr.type="string"/>
+  <key id="status" for="node" attr.name="status" attr.type="string"/>
+  <key id="dueDate" for="node" attr.name="dueDate" attr.type="string"/>
+  <key id="role" for="node" attr.name="role" attr.type="string"/>
+  <key id="email" for="node" attr.name="email" attr.type="string"/>
+  <key id="relationship_type" for="edge" attr.name="type" attr.type="string"/>
   <graph id="G" edgedefault="directed">
-    <!-- Node attribute keys -->
-    <key id="type" for="node" attr.name="type" attr.type="string"/>
-    <key id="name" for="node" attr.name="name" attr.type="string"/>
-    <key id="description" for="node" attr.name="description" attr.type="string"/>
-    <key id="status" for="node" attr.name="status" attr.type="string"/>
-    <key id="dueDate" for="node" attr.name="dueDate" attr.type="string"/>
-    <key id="role" for="node" attr.name="role" attr.type="string"/>
-    <key id="email" for="node" attr.name="email" attr.type="string"/>
-    <!-- Edge attribute keys -->
-    <key id="relationship_type" for="edge" attr.name="type" attr.type="string"/>
     <node id="machine-learning">
       <data key="type">concept</data>
       <data key="name">Machine Learning</data>

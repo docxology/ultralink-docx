@@ -1,6 +1,8 @@
 ---
 type: person
 id: alice-smith
+created: 2026-12-26T00:57:30.663Z
+modified: 2026-12-26T00:57:30.663Z
 ---
 
 # Alice Smith
@@ -17,8 +19,8 @@ id: alice-smith
 
 ## Relationships
 
-### Outgoing
+### manages
 
-- **manages** → [[project-alpha]] (Project Alpha)
-- **manages** → [[project-beta]] (Project Beta)
+- [[project-alpha|Project Alpha]]
+- [[project-beta|Project Beta]]
 

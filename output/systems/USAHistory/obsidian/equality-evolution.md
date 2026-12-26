@@ -1,6 +1,8 @@
 ---
 type: concept_drift
 id: equality-evolution
+created: 2026-12-26T00:53:39.640Z
+modified: 2026-12-26T00:53:39.640Z
 ---
 
 # Evolution of Equality

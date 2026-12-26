@@ -1,6 +1,8 @@
 ---
 type: organism
 id: saguaro
+created: 2026-12-26T00:51:59.866Z
+modified: 2026-12-26T00:51:59.866Z
 ---
 
 # Saguaro Cactus
@@ -19,7 +21,7 @@ id: saguaro
 
 ## Relationships
 
-### Outgoing
+### adapts_to
 
-- **adapts_to** → [[aridity]] (Aridity)
+- [[aridity|Aridity]] (mechanism: Water storage in stem, efficiency: 0.95)
 

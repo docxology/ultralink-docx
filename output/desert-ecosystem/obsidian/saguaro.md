@@ -1,6 +1,8 @@
 ---
 type: organism
 id: saguaro
+created: 2026-12-26T00:59:00.926Z
+modified: 2026-12-26T00:59:00.926Z
 ---
 
 # Saguaro Cactus
@@ -13,13 +15,12 @@ id: saguaro
 ## Attributes
 
 - **scientificName**: Carnegiea gigantea
-- **type**: plant
 - **height**: 15-50 feet
 - **lifespan**: 150-200 years
 
 ## Relationships
 
-### Outgoing
+### adapts_to
 
-- **adapts_to** → [[aridity]] (Aridity)
+- [[aridity|Aridity]] (mechanism: Water storage in stem, efficiency: 0.95)
 

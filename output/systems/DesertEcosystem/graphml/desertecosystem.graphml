@@ -3,25 +3,30 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns
          http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="type" for="node" attr.name="type" attr.type="string"/>
+  <key id="name" for="node" attr.name="name" attr.type="string"/>
+  <key id="scientificName" for="node" attr.name="scientificName" attr.type="string"/>
+  <key id="lifespan" for="node" attr.name="lifespan" attr.type="string"/>
+  <key id="diet" for="node" attr.name="diet" attr.type="string"/>
+  <key id="status" for="node" attr.name="status" attr.type="string"/>
+  <key id="description" for="node" attr.name="description" attr.type="string"/>
+  <key id="adaptations" for="node" attr.name="adaptations" attr.type="string"/>
+  <key id="height" for="node" attr.name="height" attr.type="string"/>
+  <key id="waterRequirement" for="node" attr.name="waterRequirement" attr.type="string"/>
+  <key id="impact" for="node" attr.name="impact" attr.type="string"/>
+  <key id="area" for="node" attr.name="area" attr.type="string"/>
+  <key id="soilMoisture" for="node" attr.name="soilMoisture" attr.type="string"/>
+  <key id="participants" for="node" attr.name="participants" attr.type="string"/>
+  <key id="strength" for="node" attr.name="strength" attr.type="string"/>
+  <key id="relationship_type" for="edge" attr.name="type" attr.type="string"/>
+  <key id="adaptationMechanism" for="edge" attr.name="adaptationMechanism" attr.type="string"/>
+  <key id="d17" for="edge" attr.name="strength" attr.type="string"/>
+  <key id="frequency" for="edge" attr.name="frequency" attr.type="string"/>
+  <key id="dependency" for="edge" attr.name="dependency" attr.type="string"/>
+  <key id="method" for="edge" attr.name="method" attr.type="string"/>
+  <key id="relationship" for="edge" attr.name="relationship" attr.type="string"/>
+  <key id="d22" for="edge" attr.name="description" attr.type="string"/>
   <graph id="G" edgedefault="directed">
-    <!-- Node attribute keys -->
-    <key id="type" for="node" attr.name="type" attr.type="string"/>
-    <key id="name" for="node" attr.name="name" attr.type="string"/>
-    <key id="scientificName" for="node" attr.name="scientificName" attr.type="string"/>
-    <key id="lifespan" for="node" attr.name="lifespan" attr.type="string"/>
-    <key id="diet" for="node" attr.name="diet" attr.type="string"/>
-    <key id="status" for="node" attr.name="status" attr.type="string"/>
-    <key id="description" for="node" attr.name="description" attr.type="string"/>
-    <key id="adaptations" for="node" attr.name="adaptations" attr.type="string"/>
-    <key id="height" for="node" attr.name="height" attr.type="string"/>
-    <key id="waterRequirement" for="node" attr.name="waterRequirement" attr.type="string"/>
-    <key id="impact" for="node" attr.name="impact" attr.type="string"/>
-    <key id="area" for="node" attr.name="area" attr.type="string"/>
-    <key id="soilMoisture" for="node" attr.name="soilMoisture" attr.type="string"/>
-    <key id="participants" for="node" attr.name="participants" attr.type="string"/>
-    <key id="strength" for="node" attr.name="strength" attr.type="string"/>
-    <!-- Edge attribute keys -->
-    <key id="relationship_type" for="edge" attr.name="type" attr.type="string"/>
     <node id="camel">
       <data key="type">animal</data>
       <data key="name">Dromedary Camel</data>
@@ -30,7 +35,7 @@
       <data key="diet">herbivore</data>
       <data key="status">least concern</data>
       <data key="description">The dromedary camel is a large, single-humped ungulate adapted for desert conditions.</data>
-      <data key="adaptations">Can go for long periods without water,Humps store fat for energy,Thick fur insulates against heat,Specialized eyelids and nostrils for sand protection,Can tolerate extreme temperatures</data>
+      <data key="adaptations">[&quot;Can go for long periods without water&quot;,&quot;Humps store fat for energy&quot;,&quot;Thick fur insulates against heat&quot;,&quot;Specialized eyelids and nostrils for sand protection&quot;,&quot;Can tolerate extreme temperatures&quot;]</data>
     </node>
     <node id="fennec_fox">
       <data key="type">animal</data>
@@ -40,7 +45,7 @@
       <data key="diet">omnivore</data>
       <data key="status">least concern</data>
       <data key="description">The smallest canid species, known for its unusually large ears.</data>
-      <data key="adaptations">Large ears dissipate heat and detect prey underground,Thick fur insulates against cold nights,Kidney adaptations to conserve water,Pale coat reflects sunlight,Nocturnal behavior to avoid daytime heat</data>
+      <data key="adaptations">[&quot;Large ears dissipate heat and detect prey underground&quot;,&quot;Thick fur insulates against cold nights&quot;,&quot;Kidney adaptations to conserve water&quot;,&quot;Pale coat reflects sunlight&quot;,&quot;Nocturnal behavior to avoid daytime heat&quot;]</data>
     </node>
     <node id="desert_monitor">
       <data key="type">animal</data>
@@ -50,7 +55,7 @@
       <data key="diet">carnivore</data>
       <data key="status">least concern</data>
       <data key="description">A large lizard found across North Africa and parts of Asia.</data>
-      <data key="adaptations">Heat-resistant scales,Efficient water conservation,Can remain inactive for long periods,Burrows to escape extreme temperatures</data>
+      <data key="adaptations">[&quot;Heat-resistant scales&quot;,&quot;Efficient water conservation&quot;,&quot;Can remain inactive for long periods&quot;,&quot;Burrows to escape extreme temperatures&quot;]</data>
     </node>
     <node id="sidewinder">
       <data key="type">animal</data>
@@ -60,7 +65,7 @@
       <data key="diet">carnivore</data>
       <data key="status">least concern</data>
       <data key="description">Venomous pit viper known for its sideways movement across sand.</data>
-      <data key="adaptations">Sidewinding locomotion minimizes contact with hot sand,Heat-sensing pits detect prey,Scales provide camouflage in sandy environments,Specialized breathing to prevent sand inhalation</data>
+      <data key="adaptations">[&quot;Sidewinding locomotion minimizes contact with hot sand&quot;,&quot;Heat-sensing pits detect prey&quot;,&quot;Scales provide camouflage in sandy environments&quot;,&quot;Specialized breathing to prevent sand inhalation&quot;]</data>
     </node>
     <node id="scorpion">
       <data key="type">animal</data>
@@ -70,7 +75,7 @@
       <data key="diet">carnivore</data>
       <data key="status">least concern</data>
       <data key="description">One of the most dangerous scorpion species, with potent venom.</data>
-      <data key="adaptations">Nocturnal behavior to avoid heat,Exoskeleton prevents water loss,UV fluorescence may help detect light levels,Burrowing behavior for temperature regulation</data>
+      <data key="adaptations">[&quot;Nocturnal behavior to avoid heat&quot;,&quot;Exoskeleton prevents water loss&quot;,&quot;UV fluorescence may help detect light levels&quot;,&quot;Burrowing behavior for temperature regulation&quot;]</data>
     </node>
     <node id="darkling_beetle">
       <data key="type">animal</data>
@@ -80,7 +85,7 @@
       <data key="diet">omnivore</data>
       <data key="status">least concern</data>
       <data key="description">Desert beetles with numerous adaptations for arid environments.</data>
-      <data key="adaptations">Waxy cuticle reduces water loss,Can collect water from fog on body,Stands with head down and abdomen raised to collect moisture,Nocturnal to avoid daytime heat</data>
+      <data key="adaptations">[&quot;Waxy cuticle reduces water loss&quot;,&quot;Can collect water from fog on body&quot;,&quot;Stands with head down and abdomen raised to collect moisture&quot;,&quot;Nocturnal to avoid daytime heat&quot;]</data>
     </node>
     <node id="roadrunner">
       <data key="type">animal</data>
@@ -90,7 +95,7 @@
       <data key="diet">carnivore</data>
       <data key="status">least concern</data>
       <data key="description">Fast-running ground cuckoo that rarely flies.</data>
-      <data key="adaptations">Can extract water from prey,Salt glands to excrete excess salt,Ground-dwelling to avoid flying in thin, hot air,Special feathers for insulation</data>
+      <data key="adaptations">[&quot;Can extract water from prey&quot;,&quot;Salt glands to excrete excess salt&quot;,&quot;Ground-dwelling to avoid flying in thin, hot air&quot;,&quot;Special feathers for insulation&quot;]</data>
     </node>
     <node id="desert_tortoise">
       <data key="type">animal</data>
@@ -100,7 +105,7 @@
       <data key="diet">herbivore</data>
       <data key="status">vulnerable</data>
       <data key="description">Long-lived reptile of the Mojave and Sonoran deserts with high-domed shell.</data>
-      <data key="adaptations">Can store water in bladder for extended periods,Digs burrows to escape extreme temperatures,Metabolic adaptations to survive drought,Specialized digestive system for low-quality plant material,Slow metabolism conserves energy</data>
+      <data key="adaptations">[&quot;Can store water in bladder for extended periods&quot;,&quot;Digs burrows to escape extreme temperatures&quot;,&quot;Metabolic adaptations to survive drought&quot;,&quot;Specialized digestive system for low-quality plant material&quot;,&quot;Slow metabolism conserves energy&quot;]</data>
     </node>
     <node id="cactus_wren">
       <data key="type">animal</data>
@@ -110,17 +115,17 @@
       <data key="diet">insectivore</data>
       <data key="status">least concern</data>
       <data key="description">Desert bird that builds nests in cholla and other cacti for protection.</data>
-      <data key="adaptations">Obtains most water from food rather than drinking,Specialized nest-building in protective cacti,Heat-resistant metabolism,Efficient kidney function to conserve water</data>
+      <data key="adaptations">[&quot;Obtains most water from food rather than drinking&quot;,&quot;Specialized nest-building in protective cacti&quot;,&quot;Heat-resistant metabolism&quot;,&quot;Efficient kidney function to conserve water&quot;]</data>
     </node>
     <node id="kangaroo_rat">
       <data key="type">animal</data>
-      <data key="name">Merriam's Kangaroo Rat</data>
+      <data key="name">Merriam&apos;s Kangaroo Rat</data>
       <data key="scientificName">Dipodomys merriami</data>
       <data key="lifespan">5</data>
       <data key="diet">granivore</data>
       <data key="status">least concern</data>
       <data key="description">Small desert rodent with highly specialized adaptations for water conservation.</data>
-      <data key="adaptations">Can survive without drinking water,Extracts water metabolically from dry seeds,Specialized kidneys concentrate urine,Nocturnal to avoid daytime heat,Burrows underground during day to avoid heat</data>
+      <data key="adaptations">[&quot;Can survive without drinking water&quot;,&quot;Extracts water metabolically from dry seeds&quot;,&quot;Specialized kidneys concentrate urine&quot;,&quot;Nocturnal to avoid daytime heat&quot;,&quot;Burrows underground during day to avoid heat&quot;]</data>
     </node>
     <node id="gila_monster">
       <data key="type">animal</data>
@@ -130,7 +135,7 @@
       <data key="diet">carnivore</data>
       <data key="status">near threatened</data>
       <data key="description">Venomous lizard of the southwestern US and northwestern Mexico.</data>
-      <data key="adaptations">Stores fat in tail for long periods without food,Venomous bite for efficient predation,Thick skin reduces water loss,Slow metabolism allows for infrequent feeding,Can survive on as few as 3-4 meals per year</data>
+      <data key="adaptations">[&quot;Stores fat in tail for long periods without food&quot;,&quot;Venomous bite for efficient predation&quot;,&quot;Thick skin reduces water loss&quot;,&quot;Slow metabolism allows for infrequent feeding&quot;,&quot;Can survive on as few as 3-4 meals per year&quot;]</data>
     </node>
     <node id="javelina">
       <data key="type">animal</data>
@@ -140,7 +145,7 @@
       <data key="diet">omnivore</data>
       <data key="status">least concern</data>
       <data key="description">Also known as collared peccary, a pig-like mammal adapted to desert environments.</data>
-      <data key="adaptations">Can consume water-rich cacti including prickly pear,Active in early morning and evening to avoid heat,Social behavior reduces predation risk,Specialized digestive system for desert plants</data>
+      <data key="adaptations">[&quot;Can consume water-rich cacti including prickly pear&quot;,&quot;Active in early morning and evening to avoid heat&quot;,&quot;Social behavior reduces predation risk&quot;,&quot;Specialized digestive system for desert plants&quot;]</data>
     </node>
     <node id="saguaro">
       <data key="type">plant</data>
@@ -149,7 +154,7 @@
       <data key="height">1200</data>
       <data key="waterRequirement">very low</data>
       <data key="description">Iconic columnar cactus with arm-like branches.</data>
-      <data key="adaptations">Accordion-like pleats expand when absorbing water,Extensive shallow root system,Thick waxy coating to reduce water loss,Slow growth to conserve energy,CAM photosynthesis for water conservation</data>
+      <data key="adaptations">[&quot;Accordion-like pleats expand when absorbing water&quot;,&quot;Extensive shallow root system&quot;,&quot;Thick waxy coating to reduce water loss&quot;,&quot;Slow growth to conserve energy&quot;,&quot;CAM photosynthesis for water conservation&quot;]</data>
     </node>
     <node id="barrel_cactus">
       <data key="type">plant</data>
@@ -158,7 +163,7 @@
       <data key="height">150</data>
       <data key="waterRequirement">very low</data>
       <data key="description">Cylindrical-shaped cactus known for tilting toward the sun.</data>
-      <data key="adaptations">Ribbed structure allows expansion during water absorption,Thick waxy coating to reduce evaporation,Spines create microclimate of shade,Can survive extremely high temperatures</data>
+      <data key="adaptations">[&quot;Ribbed structure allows expansion during water absorption&quot;,&quot;Thick waxy coating to reduce evaporation&quot;,&quot;Spines create microclimate of shade&quot;,&quot;Can survive extremely high temperatures&quot;]</data>
     </node>
     <node id="mesquite">
       <data key="type">plant</data>
@@ -167,7 +172,7 @@
       <data key="height">900</data>
       <data key="waterRequirement">low</data>
       <data key="description">Deciduous tree with deep roots that can access groundwater.</data>
-      <data key="adaptations">Extremely deep taproots can reach 50m below surface,Small leaves reduce water loss,Drought deciduous - can shed leaves during extreme drought,Nitrogen fixing ability improves soil quality</data>
+      <data key="adaptations">[&quot;Extremely deep taproots can reach 50m below surface&quot;,&quot;Small leaves reduce water loss&quot;,&quot;Drought deciduous - can shed leaves during extreme drought&quot;,&quot;Nitrogen fixing ability improves soil quality&quot;]</data>
     </node>
     <node id="creosote_bush">
       <data key="type">plant</data>
@@ -176,7 +181,7 @@
       <data key="height">300</data>
       <data key="waterRequirement">very low</data>
       <data key="description">One of the most drought-tolerant plants, can live over 10,000 years.</data>
-      <data key="adaptations">Resinous coating on leaves prevents water loss,Toxins in soil prevent other plants from growing nearby (allelopathy),Small leaves reduce surface area for evaporation,Can survive with just 75mm of annual rainfall</data>
+      <data key="adaptations">[&quot;Resinous coating on leaves prevents water loss&quot;,&quot;Toxins in soil prevent other plants from growing nearby (allelopathy)&quot;,&quot;Small leaves reduce surface area for evaporation&quot;,&quot;Can survive with just 75mm of annual rainfall&quot;]</data>
     </node>
     <node id="desert_poppy">
       <data key="type">plant</data>
@@ -185,7 +190,7 @@
       <data key="height">30</data>
       <data key="waterRequirement">low</data>
       <data key="description">Annual wildflower that blooms spectacularly after rains.</data>
-      <data key="adaptations">Seeds can remain dormant for years until rainfall,Quick lifecycle to complete before drought returns,Deep taproots to access underground moisture,Waxy leaf coating to reduce evaporation</data>
+      <data key="adaptations">[&quot;Seeds can remain dormant for years until rainfall&quot;,&quot;Quick lifecycle to complete before drought returns&quot;,&quot;Deep taproots to access underground moisture&quot;,&quot;Waxy leaf coating to reduce evaporation&quot;]</data>
     </node>
     <node id="ocotillo">
       <data key="type">plant</data>
@@ -194,7 +199,7 @@
       <data key="height">500</data>
       <data key="waterRequirement">low</data>
       <data key="description">Spindly desert plant with bright red flowers.</data>
-      <data key="adaptations">Drought deciduous - drops leaves during dry periods,Grows leaves quickly after rain,Deep tap root,Waxy coating on stems,Thorns for protection</data>
+      <data key="adaptations">[&quot;Drought deciduous - drops leaves during dry periods&quot;,&quot;Grows leaves quickly after rain&quot;,&quot;Deep tap root&quot;,&quot;Waxy coating on stems&quot;,&quot;Thorns for protection&quot;]</data>
     </node>
     <node id="brittlebush">
       <data key="type">plant</data>
@@ -203,7 +208,7 @@
       <data key="height">150</data>
       <data key="waterRequirement">very low</data>
       <data key="description">Common desert shrub with silvery leaves and yellow flowers.</data>
-      <data key="adaptations">Resinous sap seals wounds to prevent water loss,Light-colored leaves reflect sunlight,Dense leaf hairs (trichomes) reduce water loss,Seasonal leaf drop during extreme drought,Quick response to rainfall with new growth</data>
+      <data key="adaptations">[&quot;Resinous sap seals wounds to prevent water loss&quot;,&quot;Light-colored leaves reflect sunlight&quot;,&quot;Dense leaf hairs (trichomes) reduce water loss&quot;,&quot;Seasonal leaf drop during extreme drought&quot;,&quot;Quick response to rainfall with new growth&quot;]</data>
     </node>
     <node id="desert_ironwood">
       <data key="type">plant</data>
@@ -212,7 +217,7 @@
       <data key="height">1000</data>
       <data key="waterRequirement">low</data>
       <data key="description">Long-lived desert tree with extremely dense wood, can live 800+ years.</data>
-      <data key="adaptations">Nitrogen fixing capability improves soil,Extremely deep root system,Small, drought-deciduous leaves,Dense wood stores water,Provides &quot;nurse plant&quot; habitat for other species</data>
+      <data key="adaptations">[&quot;Nitrogen fixing capability improves soil&quot;,&quot;Extremely deep root system&quot;,&quot;Small, drought-deciduous leaves&quot;,&quot;Dense wood stores water&quot;,&quot;Provides \&quot;nurse plant\&quot; habitat for other species&quot;]</data>
     </node>
     <node id="agave">
       <data key="type">plant</data>
@@ -221,7 +226,7 @@
       <data key="height">200</data>
       <data key="waterRequirement">very low</data>
       <data key="description">Large succulent that flowers once at the end of its life.</data>
-      <data key="adaptations">CAM photosynthesis to conserve water,Thick, waxy leaves reduce water loss,Rosette form channels water to central root,Fibrous leaf structure for structural support,Monocarpic lifecycle (flowers once then dies)</data>
+      <data key="adaptations">[&quot;CAM photosynthesis to conserve water&quot;,&quot;Thick, waxy leaves reduce water loss&quot;,&quot;Rosette form channels water to central root&quot;,&quot;Fibrous leaf structure for structural support&quot;,&quot;Monocarpic lifecycle (flowers once then dies)&quot;]</data>
     </node>
     <node id="joshua_tree">
       <data key="type">plant</data>
@@ -230,7 +235,7 @@
       <data key="height">1200</data>
       <data key="waterRequirement">low</data>
       <data key="description">Iconic tree-like yucca of the Mojave Desert with unique appearance.</data>
-      <data key="adaptations">Extensive shallow root system,Thick, moisture-retaining trunk,Waxy, spine-tipped leaves reduce water loss,Specialized pollination relationship with yucca moth,Slow growth rate conserves resources</data>
+      <data key="adaptations">[&quot;Extensive shallow root system&quot;,&quot;Thick, moisture-retaining trunk&quot;,&quot;Waxy, spine-tipped leaves reduce water loss&quot;,&quot;Specialized pollination relationship with yucca moth&quot;,&quot;Slow growth rate conserves resources&quot;]</data>
     </node>
     <node id="prickly_pear">
       <data key="type">plant</data>
@@ -239,7 +244,7 @@
       <data key="height">200</data>
       <data key="waterRequirement">very low</data>
       <data key="description">Flat-padded cacti with colorful fruits and sharp spines.</data>
-      <data key="adaptations">Flat pads maximize photosynthesis while minimizing surface area,Waxy coating reduces water loss,Shallow, extensive root system,Spines protect from herbivores and provide shade</data>
+      <data key="adaptations">[&quot;Flat pads maximize photosynthesis while minimizing surface area&quot;,&quot;Waxy coating reduces water loss&quot;,&quot;Shallow, extensive root system&quot;,&quot;Spines protect from herbivores and provide shade&quot;]</data>
     </node>
     <node id="cholla_cactus">
       <data key="type">plant</data>
@@ -248,14 +253,14 @@
       <data key="height">300</data>
       <data key="waterRequirement">very low</data>
       <data key="description">Known for detachable barbed spines that easily attach to passersby.</data>
-      <data key="adaptations">Segmented structure allows for vegetative reproduction,Dense, barbed spines deter predation,Water storage in stem segments,Shallow but extensive root system</data>
+      <data key="adaptations">[&quot;Segmented structure allows for vegetative reproduction&quot;,&quot;Dense, barbed spines deter predation&quot;,&quot;Water storage in stem segments&quot;,&quot;Shallow but extensive root system&quot;]</data>
     </node>
     <node id="other_plants">
       <data key="type">plant</data>
       <data key="name">Various Desert Plants</data>
       <data key="description">Collection of various smaller desert plants and grasses</data>
       <data key="waterRequirement">low to moderate</data>
-      <data key="adaptations">Various drought adaptations,Seasonal growth patterns,Seed dormancy during dry periods</data>
+      <data key="adaptations">[&quot;Various drought adaptations&quot;,&quot;Seasonal growth patterns&quot;,&quot;Seed dormancy during dry periods&quot;]</data>
     </node>
     <node id="heat">
       <data key="type">abiotic_factor</data>
@@ -361,21 +366,21 @@
       <data key="type">interaction</data>
       <data key="name">Yucca-Moth Pollination</data>
       <data key="description">Specialized mutualistic relationship between yucca plants and yucca moths.</data>
-      <data key="participants">joshua_tree,yucca_moth</data>
+      <data key="participants">[&quot;joshua_tree&quot;,&quot;yucca_moth&quot;]</data>
       <data key="strength">obligate</data>
     </node>
     <node id="nurse_plant">
       <data key="type">interaction</data>
       <data key="name">Nurse Plant Relationship</data>
       <data key="description">Protection of seedlings by established desert plants providing shade and improved soil.</data>
-      <data key="participants">desert_ironwood,saguaro</data>
+      <data key="participants">[&quot;desert_ironwood&quot;,&quot;saguaro&quot;]</data>
       <data key="strength">facultative</data>
     </node>
     <node id="seed_dispersal">
       <data key="type">interaction</data>
       <data key="name">Seed Dispersal</data>
       <data key="description">Movement of plant seeds by desert animals, aiding plant reproduction and distribution.</data>
-      <data key="participants">mesquite,coyote</data>
+      <data key="participants">[&quot;mesquite&quot;,&quot;coyote&quot;]</data>
       <data key="strength">facultative</data>
     </node>
     <node id="yucca_moth">
@@ -386,7 +391,7 @@
       <data key="diet">herbivore</data>
       <data key="status">least concern</data>
       <data key="description">Small moth with specialized relationship with Joshua trees and other yuccas.</data>
-      <data key="adaptations">Specialized mouthparts for collecting pollen,Ovipositor for laying eggs in yucca flowers,Lifecycle synchronized with yucca flowering,Larvae feed only on some yucca seeds, preserving others</data>
+      <data key="adaptations">[&quot;Specialized mouthparts for collecting pollen&quot;,&quot;Ovipositor for laying eggs in yucca flowers&quot;,&quot;Lifecycle synchronized with yucca flowering&quot;,&quot;Larvae feed only on some yucca seeds, preserving others&quot;]</data>
     </node>
     <node id="coyote">
       <data key="type">animal</data>
@@ -396,148 +401,243 @@
       <data key="diet">omnivore</data>
       <data key="status">least concern</data>
       <data key="description">Adaptable canid found throughout North American deserts and beyond.</data>
-      <data key="adaptations">Can survive on minimal water obtained from prey,Opportunistic feeding habits,Highly adaptable to different habitats,Active during cooler parts of day,Efficient predator of small desert mammals</data>
+      <data key="adaptations">[&quot;Can survive on minimal water obtained from prey&quot;,&quot;Opportunistic feeding habits&quot;,&quot;Highly adaptable to different habitats&quot;,&quot;Active during cooler parts of day&quot;,&quot;Efficient predator of small desert mammals&quot;]</data>
     </node>
     <edge source="camel" target="heat">
       <data key="relationship_type">adapted_to</data>
+      <data key="adaptationMechanism">Physiological temperature regulation</data>
+      <data key="d17">extreme</data>
     </edge>
     <edge source="fennec_fox" target="heat">
       <data key="relationship_type">adapted_to</data>
+      <data key="adaptationMechanism">Large ears for heat dissipation</data>
+      <data key="d17">strong</data>
     </edge>
     <edge source="darkling_beetle" target="aridity">
       <data key="relationship_type">adapted_to</data>
+      <data key="adaptationMechanism">Water harvesting from air</data>
+      <data key="d17">extreme</data>
     </edge>
     <edge source="sidewinder" target="sand_dunes">
       <data key="relationship_type">adapted_to</data>
+      <data key="adaptationMechanism">Specialized locomotion</data>
+      <data key="d17">extreme</data>
     </edge>
     <edge source="desert_tortoise" target="aridity">
       <data key="relationship_type">adapted_to</data>
+      <data key="adaptationMechanism">Water storage in bladder</data>
+      <data key="d17">extreme</data>
     </edge>
     <edge source="kangaroo_rat" target="aridity">
       <data key="relationship_type">adapted_to</data>
+      <data key="adaptationMechanism">Metabolic water production</data>
+      <data key="d17">extreme</data>
     </edge>
     <edge source="gila_monster" target="heat">
       <data key="relationship_type">adapted_to</data>
+      <data key="adaptationMechanism">Fat storage and seasonal activity</data>
+      <data key="d17">strong</data>
     </edge>
     <edge source="cactus_wren" target="heat">
       <data key="relationship_type">adapted_to</data>
+      <data key="adaptationMechanism">Behavioral thermoregulation</data>
+      <data key="d17">strong</data>
     </edge>
     <edge source="javelina" target="aridity">
       <data key="relationship_type">adapted_to</data>
+      <data key="adaptationMechanism">Consumption of water-rich cacti</data>
+      <data key="d17">moderate</data>
     </edge>
     <edge source="yucca_moth" target="aridity">
       <data key="relationship_type">adapted_to</data>
+      <data key="adaptationMechanism">Short lifecycle synchronized with yucca flowering</data>
+      <data key="d17">extreme</data>
     </edge>
     <edge source="coyote" target="aridity">
       <data key="relationship_type">adapted_to</data>
+      <data key="adaptationMechanism">Obtaining moisture from prey</data>
+      <data key="d17">strong</data>
     </edge>
     <edge source="saguaro" target="heat">
       <data key="relationship_type">adapted_to</data>
+      <data key="adaptationMechanism">Pleated structure for expansion</data>
+      <data key="d17">extreme</data>
     </edge>
     <edge source="barrel_cactus" target="aridity">
       <data key="relationship_type">adapted_to</data>
+      <data key="adaptationMechanism">Water storage tissue</data>
+      <data key="d17">extreme</data>
     </edge>
     <edge source="mesquite" target="aridity">
       <data key="relationship_type">adapted_to</data>
+      <data key="adaptationMechanism">Deep root system</data>
+      <data key="d17">extreme</data>
     </edge>
     <edge source="creosote_bush" target="aridity">
       <data key="relationship_type">adapted_to</data>
+      <data key="adaptationMechanism">Resinous coating on leaves</data>
+      <data key="d17">extreme</data>
     </edge>
     <edge source="ocotillo" target="temperature_variation">
       <data key="relationship_type">adapted_to</data>
+      <data key="adaptationMechanism">Rapid leaf production after rain</data>
+      <data key="d17">extreme</data>
     </edge>
     <edge source="brittlebush" target="heat">
       <data key="relationship_type">adapted_to</data>
+      <data key="adaptationMechanism">Reflective leaf surfaces</data>
+      <data key="d17">strong</data>
     </edge>
     <edge source="desert_ironwood" target="aridity">
       <data key="relationship_type">adapted_to</data>
+      <data key="adaptationMechanism">Dense wood tissue</data>
+      <data key="d17">extreme</data>
     </edge>
     <edge source="agave" target="aridity">
       <data key="relationship_type">adapted_to</data>
+      <data key="adaptationMechanism">CAM photosynthesis</data>
+      <data key="d17">extreme</data>
     </edge>
     <edge source="joshua_tree" target="sandy_soil">
       <data key="relationship_type">grows_in</data>
+      <data key="frequency">permanent</data>
+      <data key="dependency">high</data>
     </edge>
     <edge source="sidewinder" target="dune_field">
       <data key="relationship_type">lives_in</data>
+      <data key="frequency">permanent</data>
+      <data key="dependency">high</data>
     </edge>
     <edge source="desert_tortoise" target="rocky_slope">
       <data key="relationship_type">lives_in</data>
+      <data key="frequency">seasonal</data>
+      <data key="dependency">medium</data>
     </edge>
     <edge source="cactus_wren" target="wash">
       <data key="relationship_type">lives_in</data>
+      <data key="frequency">permanent</data>
+      <data key="dependency">medium</data>
     </edge>
     <edge source="gila_monster" target="rocky_slope">
       <data key="relationship_type">lives_in</data>
+      <data key="frequency">permanent</data>
+      <data key="dependency">high</data>
     </edge>
     <edge source="javelina" target="canyon">
       <data key="relationship_type">lives_in</data>
+      <data key="frequency">permanent</data>
+      <data key="dependency">medium</data>
     </edge>
     <edge source="kangaroo_rat" target="dune_field">
       <data key="relationship_type">lives_in</data>
+      <data key="frequency">permanent</data>
+      <data key="dependency">high</data>
     </edge>
     <edge source="scorpion" target="rocky_slope">
       <data key="relationship_type">lives_in</data>
+      <data key="frequency">permanent</data>
+      <data key="dependency">medium</data>
     </edge>
     <edge source="coyote" target="canyon">
       <data key="relationship_type">lives_in</data>
+      <data key="frequency">permanent</data>
+      <data key="dependency">low</data>
     </edge>
     <edge source="saguaro" target="rocky_slope">
       <data key="relationship_type">grows_in</data>
+      <data key="frequency">permanent</data>
+      <data key="dependency">medium</data>
     </edge>
     <edge source="mesquite" target="wash">
       <data key="relationship_type">grows_in</data>
+      <data key="frequency">permanent</data>
+      <data key="dependency">high</data>
     </edge>
     <edge source="desert_ironwood" target="wash">
       <data key="relationship_type">grows_in</data>
+      <data key="frequency">permanent</data>
+      <data key="dependency">medium</data>
     </edge>
     <edge source="brittlebush" target="rocky_slope">
       <data key="relationship_type">grows_in</data>
+      <data key="frequency">permanent</data>
+      <data key="dependency">medium</data>
     </edge>
     <edge source="coyote" target="kangaroo_rat">
       <data key="relationship_type">preys_on</data>
+      <data key="frequency">common</data>
+      <data key="method">hunting</data>
     </edge>
     <edge source="coyote" target="desert_tortoise">
       <data key="relationship_type">preys_on</data>
+      <data key="frequency">rare</data>
+      <data key="method">opportunistic</data>
     </edge>
     <edge source="sidewinder" target="kangaroo_rat">
       <data key="relationship_type">preys_on</data>
+      <data key="frequency">common</data>
+      <data key="method">ambush</data>
     </edge>
     <edge source="desert_monitor" target="scorpion">
       <data key="relationship_type">preys_on</data>
+      <data key="frequency">occasional</data>
+      <data key="method">hunting</data>
     </edge>
     <edge source="gila_monster" target="cactus_wren">
       <data key="relationship_type">preys_on</data>
+      <data key="frequency">occasional</data>
+      <data key="method">raiding nests</data>
     </edge>
     <edge source="roadrunner" target="scorpion">
       <data key="relationship_type">preys_on</data>
+      <data key="frequency">common</data>
+      <data key="method">hunting</data>
     </edge>
     <edge source="roadrunner" target="sidewinder">
       <data key="relationship_type">preys_on</data>
+      <data key="frequency">occasional</data>
+      <data key="method">hunting</data>
     </edge>
     <edge source="javelina" target="prickly_pear">
       <data key="relationship_type">consumes</data>
+      <data key="frequency">common</data>
+      <data key="method">grazing</data>
     </edge>
     <edge source="desert_tortoise" target="desert_poppy">
       <data key="relationship_type">consumes</data>
+      <data key="frequency">seasonal</data>
+      <data key="method">grazing</data>
     </edge>
     <edge source="kangaroo_rat" target="mesquite">
       <data key="relationship_type">consumes</data>
+      <data key="frequency">common</data>
+      <data key="method">seed collection</data>
     </edge>
     <edge source="desert_ironwood" target="saguaro">
       <data key="relationship_type">nurses</data>
+      <data key="relationship">provides shade and protection</data>
+      <data key="d17">strong</data>
     </edge>
     <edge source="mesquite" target="desert_poppy">
       <data key="relationship_type">facilitates</data>
+      <data key="relationship">improves soil conditions</data>
+      <data key="d17">moderate</data>
     </edge>
     <edge source="creosote_bush" target="other_plants">
       <data key="relationship_type">inhibits</data>
+      <data key="relationship">allelopathy</data>
+      <data key="d17">strong</data>
+      <data key="d22">Creosote bushes release toxins that inhibit growth of other plants nearby</data>
     </edge>
     <edge source="joshua_tree" target="yucca_moth">
       <data key="relationship_type">mutual_dependency</data>
+      <data key="relationship">obligate reproductive site</data>
+      <data key="d17">extreme</data>
     </edge>
     <edge source="yucca_moth" target="joshua_tree">
       <data key="relationship_type">mutual_dependency</data>
+      <data key="relationship">obligate reproductive site</data>
+      <data key="d17">extreme</data>
     </edge>
   </graph>
 </graphml>

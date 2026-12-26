@@ -1,6 +1,8 @@
 ---
 type: facility
 id: robotics-lab
+created: 2026-12-26T00:53:37.802Z
+modified: 2026-12-26T00:53:37.802Z
 ---
 
 # Robotics Laboratory
@@ -14,14 +16,14 @@ id: robotics-lab
 
 - **description**: Advanced robotics testing and development facility
 - **location**: Building B, Room 305
-- **equipment**: robot-arm-1,motion-capture-system
+- **equipment**: ["robot-arm-1","motion-capture-system"]
 - **capacity**: 10
 - **status**: active
 
 ## Relationships
 
-### Incoming
+## Backlinks
 
-- **uses** ← [[carol-jones]] (Carol Jones)
-- **uses** ← [[adaptive-robotics-project]] (Adaptive Robotics Control)
+- [[carol-jones|Carol Jones]] (uses)
+- [[adaptive-robotics-project|Adaptive Robotics Control]] (uses)
 

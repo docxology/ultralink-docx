@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns
+         http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="type" for="node" attr.name="type" attr.type="string"/>
+  <key id="name" for="node" attr.name="name" attr.type="string"/>
+  <key id="role" for="node" attr.name="role" attr.type="string"/>
+  <key id="d4" for="node" attr.name="relationship_type" attr.type="string"/>
+  <key id="relationship_type" for="edge" attr.name="type" attr.type="string"/>
+  <key id="d5" for="edge" attr.name="role" attr.type="string"/>
+  <key id="proficiency" for="edge" attr.name="proficiency" attr.type="string"/>
+  <graph id="G" edgedefault="directed">
+    <node id="e1">
+      <data key="type">person</data>
+      <data key="name">Alice</data>
+      <data key="role">Researcher</data>
+      <data key="d4">Research</data>
+    </node>
+    <node id="e2">
+      <data key="type">project</data>
+      <data key="name">ML Research</data>
+    </node>
+    <node id="e3">
+      <data key="type">technology</data>
+      <data key="name">Python</data>
+    </node>
+    <edge source="e1" target="e2">
+      <data key="relationship_type">works_on</data>
+      <data key="d5">Lead Researcher</data>
+    </edge>
+    <edge source="e2" target="e3">
+      <data key="relationship_type">uses</data>
+      <data key="proficiency">Advanced</data>
+    </edge>
+  </graph>
+</graphml>

@@ -1,6 +1,8 @@
 ---
 type: person
 id: bob-johnson
+created: 2026-12-26T00:57:30.663Z
+modified: 2026-12-26T00:57:30.663Z
 ---
 
 # Bob Johnson
@@ -17,8 +19,8 @@ id: bob-johnson
 
 ## Relationships
 
-### Outgoing
+### works_on
 
-- **works_on** → [[project-alpha]] (Project Alpha)
-- **works_on** → [[project-beta]] (Project Beta)
+- [[project-alpha|Project Alpha]]
+- [[project-beta|Project Beta]]
 

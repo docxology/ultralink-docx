@@ -1,6 +1,8 @@
 ---
 type: animal
 id: desert_tortoise
+created: 2026-12-26T00:53:38.484Z
+modified: 2026-12-26T00:53:38.484Z
 ---
 
 # Desert Tortoise
@@ -17,17 +19,23 @@ id: desert_tortoise
 - **diet**: herbivore
 - **status**: vulnerable
 - **description**: Long-lived reptile of the Mojave and Sonoran deserts with high-domed shell.
-- **adaptations**: Can store water in bladder for extended periods,Digs burrows to escape extreme temperatures,Metabolic adaptations to survive drought,Specialized digestive system for low-quality plant material,Slow metabolism conserves energy
+- **adaptations**: ["Can store water in bladder for extended periods","Digs burrows to escape extreme temperatures","Metabolic adaptations to survive drought","Specialized digestive system for low-quality plant material","Slow metabolism conserves energy"]
 
 ## Relationships
 
-### Outgoing
+### adapted_to
 
-- **adapted_to** → [[aridity]] (Aridity)
-- **lives_in** → [[rocky_slope]] (Rocky Slope)
-- **consumes** → [[desert_poppy]] (Desert Poppy)
+- [[aridity|Aridity]] (adaptationMechanism: Water storage in bladder, strength: extreme)
 
-### Incoming
+### lives_in
 
-- **preys_on** ← [[coyote]] (Coyote)
+- [[rocky_slope|Rocky Slope]] (frequency: seasonal, dependency: medium)
+
+### consumes
+
+- [[desert_poppy|Desert Poppy]] (frequency: seasonal, method: grazing)
+
+## Backlinks
+
+- [[coyote|Coyote]] (preys_on: frequency: rare, method: opportunistic)
 

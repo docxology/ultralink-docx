@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Management</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles/dark.css">
+  <link rel="stylesheet" href="custom.css">
+  <script src="d3@7.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Project Management</h1>
+    <p>Project task tracking visualization</p>
+    <nav>
+      <a href="index.html" class="active">Home</a>
+    </nav>
+  </header>
+  <main>
+    <section class="summary">
+      <h2>Knowledge Base Summary</h2>
+      <p>Total Entities: 3</p>
+      <p>Total Relationships: 3</p>
+    </section>
+    <section class="visualization">
+      <div class="visualization-controls">
+        <label>Search entities and relationships <input id="search-box" type="search"></label>
+        
+        <div class="control-panel filters">
+          <h3>Filter by Type</h3>
+          <div id="type-filters"></div>
+          <button class="btn" id="clear-filters">Clear Filters</button>
+        </div>
+        
+        <div class="zoom-controls">
+          <button class="zoom-btn" id="zoom-in">+</button>
+          <button class="zoom-btn" id="zoom-reset">⟳</button>
+          <button class="zoom-btn" id="zoom-out">−</button>
+        </div>
+      </div>
+      <div id="graph"></div>
+    </section>
+    <section class="entity-types">
+      <h2>Entity Types</h2>
+      
+    <div class="entity-type-list">
+      
+        <div class="entity-type-group">
+          <h3>project (1)</h3>
+          <div class="entity-list">
+            
+              <div class="entity-item" data-entity-id="project">
+                <a href="project.html">
+                  UltraLink Project
+                </a>
+              </div>
+            
+          </div>
+        </div>
+      
+        <div class="entity-type-group">
+          <h3>task (2)</h3>
+          <div class="entity-list">
+            
+              <div class="entity-item" data-entity-id="task1">
+                <a href="task1.html">
+                  Implement HTML Export
+                </a>
+              </div>
+            
+              <div class="entity-item" data-entity-id="task2">
+                <a href="task2.html">
+                  Create Test Suite
+                </a>
+              </div>
+            
+          </div>
+        </div>
+      
+    </div>
+    </section>
+  </main>
+  <footer>
+    <p>Generated with UltraLink</p>
+  </footer>
+  <script src="graph.js"></script>
+  <script src="custom.js"></script>
+</body>
+</html>

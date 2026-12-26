@@ -1,6 +1,8 @@
 ---
 type: project
 id: project-alpha
+created: 2026-12-26T00:57:30.663Z
+modified: 2026-12-26T00:57:30.663Z
 ---
 
 # Project Alpha
@@ -17,13 +19,13 @@ id: project-alpha
 
 ## Relationships
 
-### Outgoing
+### uses
 
-- **uses** → [[machine-learning]] (Machine Learning)
-- **uses** → [[data-analysis]] (Data Analysis)
+- [[machine-learning|Machine Learning]]
+- [[data-analysis|Data Analysis]]
 
-### Incoming
+## Backlinks
 
-- **manages** ← [[alice-smith]] (Alice Smith)
-- **works_on** ← [[bob-johnson]] (Bob Johnson)
+- [[alice-smith|Alice Smith]] (manages)
+- [[bob-johnson|Bob Johnson]] (works_on)
 

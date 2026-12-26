@@ -1,6 +1,8 @@
 ---
 type: publication
 id: robotics-paper-2022
+created: 2026-12-26T00:53:37.802Z
+modified: 2026-12-26T00:53:37.802Z
 ---
 
 # Sim-to-Real Transfer for Robotic Manipulation via Adaptive Domain Randomization
@@ -12,7 +14,7 @@ id: robotics-paper-2022
 
 ## Attributes
 
-- **authors**: carol-jones,alice-chen
+- **authors**: ["carol-jones","alice-chen"]
 - **venue**: Robotics: Science and Systems 2022
 - **year**: 2022
 - **doi**: 10.1234/rss2022
@@ -21,13 +23,13 @@ id: robotics-paper-2022
 
 ## Relationships
 
-### Outgoing
+### cites
 
-- **cites** → [[vision-paper-2022]] (Novel Approaches to Low-Light Computer Vision)
+- [[vision-paper-2022|Novel Approaches to Low-Light Computer Vision]]
 
-### Incoming
+## Backlinks
 
-- **authored** ← [[carol-jones]] (Carol Jones)
-- **authored** ← [[alice-chen]] (Alice Chen)
-- **produced** ← [[adaptive-robotics-project]] (Adaptive Robotics Control)
+- [[carol-jones|Carol Jones]] (authored)
+- [[alice-chen|Alice Chen]] (authored)
+- [[adaptive-robotics-project|Adaptive Robotics Control]] (produced)
 

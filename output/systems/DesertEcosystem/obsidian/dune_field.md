@@ -1,6 +1,8 @@
 ---
 type: microhabitat
 id: dune_field
+created: 2026-12-26T00:53:38.484Z
+modified: 2026-12-26T00:53:38.484Z
 ---
 
 # Sand Dune Field
@@ -19,8 +21,8 @@ id: dune_field
 
 ## Relationships
 
-### Incoming
+## Backlinks
 
-- **lives_in** ← [[sidewinder]] (Sidewinder Rattlesnake)
-- **lives_in** ← [[kangaroo_rat]] (Merriam's Kangaroo Rat)
+- [[sidewinder|Sidewinder Rattlesnake]] (lives_in: frequency: permanent, dependency: high)
+- [[kangaroo_rat|Merriam's Kangaroo Rat]] (lives_in: frequency: permanent, dependency: high)
 

@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Implement HTML Export - Project Management</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles/dark.css">
+  <link rel="stylesheet" href="custom.css">
+  <style>
+    .attribute-table th {
+      background: rgba(255, 255, 255, 0.05);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Implement HTML Export</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="#" onclick="window.history.back()">Back</a>
+    </nav>
+  </header>
+  
+  <main>
+    <section class="entity-details">
+      <h2>Entity Details</h2>
+      <div class="entity-section">
+      <table class="attribute-table">
+        <tr>
+          <th>ID</th>
+          <td>task1</td>
+        </tr>
+        <tr>
+          <th>Type</th>
+          <td>task</td>
+        </tr>
+        
+            <tr>
+              <th>status</th>
+              <td>completed</td>
+            </tr>
+          
+            <tr>
+              <th>assignee</th>
+              <td>Developer A</td>
+            </tr>
+          
+      </table>
+      </div>
+    </section>
+    
+    
+    <section class="relationships">
+      <h2>Relationships</h2>
+      
+      
+        <h3>Outgoing Relationships</h3>
+        
+    <div class="relationship-item">
+      <strong>part_of</strong> → <a href="project.html">UltraLink Project</a>
+      
+      
+    </div>
+      
+      
+      
+        <h3>Incoming Relationships</h3>
+        
+    <div class="relationship-item">
+      <a href="task2.html">Create Test Suite</a> → <strong>depends_on</strong>
+      
+      
+    </div>
+      
+    </section>
+  </main>
+  
+  <footer>
+    <p>Generated with UltraLink</p>
+  </footer>
+  <script src="custom.js"></script>
+</body>
+</html>

@@ -1,6 +1,8 @@
 ---
 type: organism
 id: kangaroo-rat
+created: 2026-12-26T00:59:00.926Z
+modified: 2026-12-26T00:59:00.926Z
 ---
 
 # Kangaroo Rat
@@ -13,13 +15,12 @@ id: kangaroo-rat
 ## Attributes
 
 - **scientificName**: Dipodomys
-- **type**: mammal
 - **weight**: 100-150g
 - **nocturnal**: true
 
 ## Relationships
 
-### Outgoing
+### adapts_to
 
-- **adapts_to** → [[aridity]] (Aridity)
+- [[aridity|Aridity]] (mechanism: Metabolic water production, efficiency: 0.88)
 

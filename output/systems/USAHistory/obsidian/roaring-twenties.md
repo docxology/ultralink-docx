@@ -1,6 +1,8 @@
 ---
 type: time_period
 id: roaring-twenties
+created: 2026-12-26T00:53:39.639Z
+modified: 2026-12-26T00:53:39.639Z
 ---
 
 # Roaring Twenties

@@ -1,6 +1,8 @@
 ---
 type: project
 id: nlp-project
+created: 2026-12-26T00:53:37.802Z
+modified: 2026-12-26T00:53:37.802Z
 ---
 
 # Natural Language Understanding
@@ -17,22 +19,28 @@ id: nlp-project
 - **endDate**: 2024-05-31
 - **status**: active
 - **budget**: 400000
-- **objectives**: Enhance contextual understanding,Improve multilingual capabilities,Develop efficient training methods
+- **objectives**: ["Enhance contextual understanding","Improve multilingual capabilities","Develop efficient training methods"]
 
 ## Relationships
 
-### Outgoing
+### produced
 
-- **produced** → [[nlp-paper-2023]] (Context-Aware Language Understanding in Multi-Domain Settings)
-- **uses** → [[gpu-cluster]] (High-Performance GPU Cluster)
-- **applies** → [[nlp]] (Natural Language Processing)
-- **applies** → [[machine-learning-theory]] (Machine Learning Theory)
+- [[nlp-paper-2023|Context-Aware Language Understanding in Multi-Domain Settings]]
 
-### Incoming
+### uses
 
-- **contributes_to** ← [[alice-chen]] (Alice Chen)
-- **leads** ← [[bob-smith]] (Bob Smith)
-- **contributes_to** ← [[david-patel]] (David Patel)
-- **funds** ← [[tech-partner]] (Tech Industry Partnership)
-- **administers** ← [[grace-kim]] (Grace Kim)
+- [[gpu-cluster|High-Performance GPU Cluster]]
+
+### applies
+
+- [[nlp|Natural Language Processing]]
+- [[machine-learning-theory|Machine Learning Theory]]
+
+## Backlinks
+
+- [[alice-chen|Alice Chen]] (contributes_to)
+- [[bob-smith|Bob Smith]] (leads)
+- [[david-patel|David Patel]] (contributes_to)
+- [[tech-partner|Tech Industry Partnership]] (funds)
+- [[grace-kim|Grace Kim]] (administers)
 

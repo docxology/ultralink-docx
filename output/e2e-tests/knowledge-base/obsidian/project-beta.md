@@ -1,6 +1,8 @@
 ---
 type: project
 id: project-beta
+created: 2026-12-26T00:57:30.663Z
+modified: 2026-12-26T00:57:30.663Z
 ---
 
 # Project Beta
@@ -17,12 +19,12 @@ id: project-beta
 
 ## Relationships
 
-### Outgoing
+### uses
 
-- **uses** → [[machine-learning]] (Machine Learning)
+- [[machine-learning|Machine Learning]]
 
-### Incoming
+## Backlinks
 
-- **manages** ← [[alice-smith]] (Alice Smith)
-- **works_on** ← [[bob-johnson]] (Bob Johnson)
+- [[alice-smith|Alice Smith]] (manages)
+- [[bob-johnson|Bob Johnson]] (works_on)
 

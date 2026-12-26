@@ -1,6 +1,8 @@
 ---
 type: time_period
 id: colonial-period
+created: 2026-12-26T00:53:39.639Z
+modified: 2026-12-26T00:53:39.639Z
 ---
 
 # Colonial Period
@@ -18,8 +20,8 @@ id: colonial-period
 
 ## Relationships
 
-### Incoming
+## Backlinks
 
-- **occurred_during** ← [[jamestown-founding]] (Founding of Jamestown)
-- **occurred_during** ← [[plymouth-colony]] (Plymouth Colony Established)
+- [[jamestown-founding|Founding of Jamestown]] (occurred_during)
+- [[plymouth-colony|Plymouth Colony Established]] (occurred_during)
 

@@ -1,6 +1,8 @@
 ---
 type: temporal_snapshot
 id: slavery-1800
+created: 2026-12-26T00:53:39.639Z
+modified: 2026-12-26T00:53:39.639Z
 ---
 
 # slavery-1800
@@ -20,7 +22,7 @@ id: slavery-1800
 
 ## Relationships
 
-### Incoming
+## Backlinks
 
-- **has_state_at** ← [[slavery]] (Slavery)
+- [[slavery|Slavery]] (has_state_at)
 

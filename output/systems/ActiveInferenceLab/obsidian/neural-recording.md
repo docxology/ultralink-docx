@@ -1,6 +1,8 @@
 ---
 type: equipment
 id: neural-recording
+created: 2026-12-26T00:53:39.284Z
+modified: 2026-12-26T00:53:39.284Z
 ---
 
 # Neural Recording Setup
@@ -21,7 +23,7 @@ id: neural-recording
 
 ## Relationships
 
-### Incoming
+## Backlinks
 
-- **uses** ← [[neural-basis]] (Neural Basis of Active Inference)
+- [[neural-basis|Neural Basis of Active Inference]] (uses: frequency: Daily, priority: High)
 

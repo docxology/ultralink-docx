@@ -1,6 +1,8 @@
 ---
 type: funding
 id: nsf-grant
+created: 2026-12-26T00:53:37.802Z
+modified: 2026-12-26T00:53:37.802Z
 ---
 
 # NSF Research Grant
@@ -21,8 +23,8 @@ id: nsf-grant
 
 ## Relationships
 
-### Outgoing
+### funds
 
-- **funds** → [[computer-vision-project]] (Advanced Computer Vision Systems)
-- **funds** → [[adaptive-robotics-project]] (Adaptive Robotics Control)
+- [[computer-vision-project|Advanced Computer Vision Systems]]
+- [[adaptive-robotics-project|Adaptive Robotics Control]]
 

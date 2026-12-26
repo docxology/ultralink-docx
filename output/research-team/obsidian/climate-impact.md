@@ -1,6 +1,8 @@
 ---
 type: project
 id: climate-impact
+created: 2026-12-26T00:51:58.071Z
+modified: 2026-12-26T00:51:58.071Z
 ---
 
 # Climate Impact Assessment
@@ -18,7 +20,7 @@ id: climate-impact
 
 ## Relationships
 
-### Incoming
+## Backlinks
 
-- **contributes_to** ← [[alice]] (Alice Chen)
+- [[alice|Alice Chen]] (contributes_to: startDate: 2022-10-01, role: Consultant)
 

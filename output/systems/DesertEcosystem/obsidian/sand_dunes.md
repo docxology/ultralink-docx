@@ -1,6 +1,8 @@
 ---
 type: abiotic_factor
 id: sand_dunes
+created: 2026-12-26T00:53:38.484Z
+modified: 2026-12-26T00:53:38.484Z
 ---
 
 # Sand Dunes
@@ -18,7 +20,7 @@ id: sand_dunes
 
 ## Relationships
 
-### Incoming
+## Backlinks
 
-- **adapted_to** ← [[sidewinder]] (Sidewinder Rattlesnake)
+- [[sidewinder|Sidewinder Rattlesnake]] (adapted_to: adaptationMechanism: Specialized locomotion, strength: extreme)
 

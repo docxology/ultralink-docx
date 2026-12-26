@@ -1,6 +1,8 @@
 ---
 type: abiotic_factor
 id: desert_varnish
+created: 2026-12-26T00:53:38.484Z
+modified: 2026-12-26T00:53:38.484Z
 ---
 
 # Desert Varnish

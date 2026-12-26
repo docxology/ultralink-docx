@@ -1,6 +1,8 @@
 ---
 type: microhabitat
 id: wash
+created: 2026-12-26T00:53:38.484Z
+modified: 2026-12-26T00:53:38.484Z
 ---
 
 # Desert Wash
@@ -19,9 +21,9 @@ id: wash
 
 ## Relationships
 
-### Incoming
+## Backlinks
 
-- **lives_in** ← [[cactus_wren]] (Cactus Wren)
-- **grows_in** ← [[mesquite]] (Honey Mesquite)
-- **grows_in** ← [[desert_ironwood]] (Desert Ironwood)
+- [[cactus_wren|Cactus Wren]] (lives_in: frequency: permanent, dependency: medium)
+- [[mesquite|Honey Mesquite]] (grows_in: frequency: permanent, dependency: high)
+- [[desert_ironwood|Desert Ironwood]] (grows_in: frequency: permanent, dependency: medium)
 

@@ -1,6 +1,8 @@
 ---
 type: event
 id: obama-election
+created: 2026-12-26T00:53:39.639Z
+modified: 2026-12-26T00:53:39.639Z
 ---
 
 # Barack Obama Elected President
@@ -16,13 +18,16 @@ id: obama-election
 - **location**: United States
 - **description**: Barack Obama elected as first African American president of the United States
 - **significance**: Historic milestone in American race relations and politics
-- **keywords**: election,Obama,presidency,African American,milestone
-- **vector**: 0.42,0.3,0.35,0.2,0.28,0.15
+- **keywords**: ["election","Obama","presidency","African American","milestone"]
+- **vector**: [0.42,0.3,0.35,0.2,0.28,0.15]
 
 ## Relationships
 
-### Outgoing
+### occurred_during
 
-- **occurred_during** → [[modern-era]] (Modern Era)
-- **exemplifies** → [[american-dream]] (American Dream)
+- [[modern-era|Modern Era]]
+
+### exemplifies
+
+- [[american-dream|American Dream]]
 

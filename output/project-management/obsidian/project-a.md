@@ -1,6 +1,8 @@
 ---
 type: project
 id: project-a
+created: 2026-12-26T00:59:01.233Z
+modified: 2026-12-26T00:59:01.233Z
 ---
 
 # Project Alpha
@@ -18,12 +20,12 @@ id: project-a
 
 ## Relationships
 
-### Outgoing
+### contains
 
-- **contains** → [[task-1]] (Research Requirements)
-- **contains** → [[task-2]] (Design Architecture)
+- [[task-1|Research Requirements]]
+- [[task-2|Design Architecture]]
 
-### Incoming
+## Backlinks
 
-- **manages** ← [[person-1]] (Jane Smith)
+- [[person-1|Jane Smith]] (manages)
 
