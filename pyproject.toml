@@ -1,0 +1,12 @@
+[project]
+name = "ultralink-docx"
+version = "0.1.0"
+description = "UltraLink knowledge-graph management library: entities, typed relationships, temporal versioning, embeddings, and multi-format exports."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Daniel Ari Friedman" }]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_repository_standard.py"]

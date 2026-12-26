@@ -3,20 +3,20 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns
          http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="type" for="node" attr.name="type" attr.type="string"/>
+  <key id="name" for="node" attr.name="name" attr.type="string"/>
+  <key id="role" for="node" attr.name="role" attr.type="string"/>
+  <key id="department" for="node" attr.name="department" attr.type="string"/>
+  <key id="email" for="node" attr.name="email" attr.type="string"/>
+  <key id="publications" for="node" attr.name="publications" attr.type="string"/>
+  <key id="title" for="node" attr.name="title" attr.type="string"/>
+  <key id="startDate" for="node" attr.name="startDate" attr.type="string"/>
+  <key id="budget" for="node" attr.name="budget" attr.type="string"/>
+  <key id="status" for="node" attr.name="status" attr.type="string"/>
+  <key id="relationship_type" for="edge" attr.name="type" attr.type="string"/>
+  <key id="d11" for="edge" attr.name="startDate" attr.type="string"/>
+  <key id="d12" for="edge" attr.name="role" attr.type="string"/>
   <graph id="G" edgedefault="directed">
-    <!-- Node attribute keys -->
-    <key id="type" for="node" attr.name="type" attr.type="string"/>
-    <key id="name" for="node" attr.name="name" attr.type="string"/>
-    <key id="role" for="node" attr.name="role" attr.type="string"/>
-    <key id="department" for="node" attr.name="department" attr.type="string"/>
-    <key id="email" for="node" attr.name="email" attr.type="string"/>
-    <key id="publications" for="node" attr.name="publications" attr.type="string"/>
-    <key id="title" for="node" attr.name="title" attr.type="string"/>
-    <key id="startDate" for="node" attr.name="startDate" attr.type="string"/>
-    <key id="budget" for="node" attr.name="budget" attr.type="string"/>
-    <key id="status" for="node" attr.name="status" attr.type="string"/>
-    <!-- Edge attribute keys -->
-    <key id="relationship_type" for="edge" attr.name="type" attr.type="string"/>
     <node id="alice">
       <data key="type">researcher</data>
       <data key="name">Alice Chen</data>
@@ -51,15 +51,22 @@
     </node>
     <edge source="alice" target="desert-ecology">
       <data key="relationship_type">leads</data>
+      <data key="d11">2023-01-15</data>
+      <data key="d12">Principal Investigator</data>
     </edge>
     <edge source="alice" target="climate-impact">
       <data key="relationship_type">contributes_to</data>
+      <data key="d11">2022-10-01</data>
+      <data key="d12">Consultant</data>
     </edge>
     <edge source="bob" target="desert-ecology">
       <data key="relationship_type">works_on</data>
+      <data key="d11">2023-02-01</data>
+      <data key="d12">Data Analyst</data>
     </edge>
     <edge source="bob" target="alice">
       <data key="relationship_type">reports_to</data>
+      <data key="d11">2023-02-01</data>
     </edge>
   </graph>
 </graphml>

@@ -1,6 +1,8 @@
 ---
 type: time_period
 id: modern-era
+created: 2026-12-26T00:53:39.639Z
+modified: 2026-12-26T00:53:39.639Z
 ---
 
 # Modern Era
@@ -18,8 +20,8 @@ id: modern-era
 
 ## Relationships
 
-### Incoming
+## Backlinks
 
-- **occurred_during** ← [[september-11]] (September 11 Attacks)
-- **occurred_during** ← [[obama-election]] (Barack Obama Elected President)
+- [[september-11|September 11 Attacks]] (occurred_during)
+- [[obama-election|Barack Obama Elected President]] (occurred_during)
 

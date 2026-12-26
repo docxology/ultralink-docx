@@ -1,6 +1,8 @@
 ---
 type: time_period
 id: progressive-era
+created: 2026-12-26T00:53:39.639Z
+modified: 2026-12-26T00:53:39.639Z
 ---
 
 # Progressive Era
@@ -18,7 +20,7 @@ id: progressive-era
 
 ## Relationships
 
-### Incoming
+## Backlinks
 
-- **occurred_during** ← [[womens-suffrage]] (19th Amendment)
+- [[womens-suffrage|19th Amendment]] (occurred_during)
 

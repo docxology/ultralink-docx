@@ -1,6 +1,8 @@
 ---
 type: microhabitat
 id: rocky_slope
+created: 2026-12-26T00:53:38.484Z
+modified: 2026-12-26T00:53:38.484Z
 ---
 
 # Rocky Slope
@@ -19,11 +21,11 @@ id: rocky_slope
 
 ## Relationships
 
-### Incoming
+## Backlinks
 
-- **lives_in** ← [[desert_tortoise]] (Desert Tortoise)
-- **lives_in** ← [[gila_monster]] (Gila Monster)
-- **lives_in** ← [[scorpion]] (Deathstalker Scorpion)
-- **grows_in** ← [[saguaro]] (Saguaro Cactus)
-- **grows_in** ← [[brittlebush]] (Brittlebush)
+- [[desert_tortoise|Desert Tortoise]] (lives_in: frequency: seasonal, dependency: medium)
+- [[gila_monster|Gila Monster]] (lives_in: frequency: permanent, dependency: high)
+- [[scorpion|Deathstalker Scorpion]] (lives_in: frequency: permanent, dependency: medium)
+- [[saguaro|Saguaro Cactus]] (grows_in: frequency: permanent, dependency: medium)
+- [[brittlebush|Brittlebush]] (grows_in: frequency: permanent, dependency: medium)
 

@@ -19,3 +19,10 @@ render:
     slides: false
     docx: false
     epub: false
+files:
+  - 00_abstract.md
+  - 01_design.md
+  - 02_methods.md
+  - 03_results.md
+  - 04_limits.md
+  - 99_references.md

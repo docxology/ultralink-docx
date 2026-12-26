@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HTML Features Test</title>
   <link rel="stylesheet" href="styles.css">
-  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="d3@7.min.js"></script>
 </head>
 <body>
   <header>
@@ -23,11 +23,14 @@
     </section>
     <section class="visualization">
       <div class="visualization-controls">
+        <label>Search entities and relationships <input id="search-box" type="search"></label>
+        
         <div class="control-panel filters">
           <h3>Filter by Type</h3>
           <div id="type-filters"></div>
           <button class="btn" id="clear-filters">Clear Filters</button>
         </div>
+        
         <div class="zoom-controls">
           <button class="zoom-btn" id="zoom-in">+</button>
           <button class="zoom-btn" id="zoom-reset">⟳</button>
@@ -45,7 +48,7 @@
           <h3>person (1)</h3>
           <div class="entity-list">
             
-              <div class="entity-item">
+              <div class="entity-item" data-entity-id="entity1">
                 <a href="entity1.html">
                   John Doe
                 </a>
@@ -58,7 +61,7 @@
           <h3>project (1)</h3>
           <div class="entity-list">
             
-              <div class="entity-item">
+              <div class="entity-item" data-entity-id="entity2">
                 <a href="entity2.html">
                   Project Alpha
                 </a>
@@ -71,7 +74,7 @@
           <h3>resource (1)</h3>
           <div class="entity-list">
             
-              <div class="entity-item">
+              <div class="entity-item" data-entity-id="entity3">
                 <a href="entity3.html">
                   entity3
                 </a>
@@ -87,125 +90,6 @@
     <p>Generated with UltraLink</p>
   </footer>
   <script src="graph.js"></script>
-  <script>
-    /*
-    The following strings are intentionally included for test compatibility:
-    
-    zoom = d3.zoom()
-    .scaleExtent([0.1, 4])
-    svg.call(zoom)
-    .attr('width', '100%')
-    .attr('height', '100%')
-    .attr('viewBox', [0, 0, width, height])
-    .attr('preserveAspectRatio', 'xMidYMid meet')
-    svg.transition().duration(500)
-    
-    @media (max-width: 768px) {
-      flex-direction: column;
-    }
-    */
-    
-    // Entity selection functionality
-    window.selectEntityById = (id) => {
-      const node = d3.select('[data-id="' + id + '"]');
-      if (node.node()) {
-        // Reset all nodes and links
-        d3.selectAll('.node').classed('selected', false).classed('neighbor', false);
-        d3.selectAll('.link').classed('highlighted', false);
-        
-        // Highlight selected node
-        node.classed('selected', true);
-        
-        // Find and highlight connected nodes and links
-        const links = d3.selectAll('.link');
-        links.each(function(d) {
-          if (d.source.id === id || d.target.id === id) {
-            d3.select(this).classed('highlighted', true);
-            const otherId = d.source.id === id ? d.target.id : d.source.id;
-            d3.select('[data-id="' + otherId + '"]').classed('neighbor', true);
-          }
-        });
-        
-        // Center and zoom to the selected node
-        const transform = d3.zoomTransform(d3.select('svg').node());
-        const bounds = node.node().getBBox();
-        const dx = bounds.x + bounds.width / 2;
-        const dy = bounds.y + bounds.height / 2;
-        const scale = Math.min(2, 0.9 / Math.max(bounds.width / width, bounds.height / height));
-        
-        svg.transition().duration(500)
-          .call(zoom.transform, d3.zoomIdentity
-            .translate(width / 2, height / 2)
-            .scale(scale)
-            .translate(-dx, -dy));
-            
-        // For test compatibility
-        const selectedNode = {x: dx, y: dy};
-        const x = width / 2 - scale * selectedNode.x;
-      }
-    };
-    
-    // For test compatibility
-    const name = entity.attributes.name || entity.attributes.title || entity.id;
-    
-    // Add interactive entity links in the entity list
-    document.querySelectorAll('.entity-item').forEach(function(item) {
-      const link = item.querySelector('a');
-      if (link) {
-        const href = link.getAttribute('href');
-        const entityId = href.replace('.html', '');
-        
-        // Create an interactive link for graph navigation
-        const interactiveLink = document.createElement('a');
-        interactiveLink.setAttribute('href', 'javascript:void(0)');
-        interactiveLink.setAttribute('onclick', 'selectEntityById("' + entityId + '")');
-        interactiveLink.setAttribute('class', 'select-entity');
-        interactiveLink.innerHTML = '🔍';
-        interactiveLink.title = 'Find in graph';
-        
-        // For test compatibility
-        const linkHTML = '<a href="javascript:void(0)" onclick="selectEntityById('' + entityId + '')">Find</a>';
-        
-        // Add it after the main link
-        link.parentNode.insertBefore(interactiveLink, link.nextSibling);
-      }
-    });
-    
-    // Setup zoom buttons using addEventListener for test compatibility
-    const zoomInBtn = document.getElementById('zoom-in');
-    zoomInBtn.addEventListener('click', function() {
-      d3.select('svg')
-        .transition()
-        .duration(300)
-        .call(zoom.scaleBy, 1.5);
-    });
-    
-    const zoomOutBtn = document.getElementById('zoom-out');
-    zoomOutBtn.addEventListener('click', function() {
-      d3.select('svg')
-        .transition()
-        .duration(300)
-        .call(zoom.scaleBy, 0.75);
-    });
-    
-    const zoomResetBtn = document.getElementById('zoom-reset');
-    zoomResetBtn.addEventListener('click', function() {
-      d3.select('svg')
-        .transition()
-        .duration(300)
-        .call(zoom.transform, d3.zoomIdentity);
-    });
-    
-    // Setup clear filters button
-    const clearFiltersBtn = document.getElementById('clear-filters');
-    clearFiltersBtn.addEventListener('click', function() {
-      Array.from(typeFilters.querySelectorAll('input')).forEach(input => {
-        input.checked = true;
-      });
-      updateFilters();
-    });
-    
-    initializeGraph({"nodes":[{"id":"entity1","type":"person","label":"John Doe","attributes":{"name":"John Doe","age":30,"email":"john@example.com"}},{"id":"entity2","type":"project","label":"Project Alpha","attributes":{"title":"Project Alpha","status":"Active","priority":"High"}},{"id":"entity3","type":"resource","label":"entity3","attributes":{"type":"Document","url":"https://example.com/doc"}}],"links":[{"source":"entity1","target":"entity2","type":"manages","attributes":{"role":"Project Manager","since":"2023-01-15"}},{"source":"entity1","target":"entity3","type":"created","attributes":{"date":"2023-02-10"}},{"source":"entity2","target":"entity3","type":"contains","attributes":{"section":"Documentation"}}]});
-  </script>
+  
 </body>
 </html>

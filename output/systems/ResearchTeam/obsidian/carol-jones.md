@@ -1,6 +1,8 @@
 ---
 type: person
 id: carol-jones
+created: 2026-12-26T00:53:37.802Z
+modified: 2026-12-26T00:53:37.802Z
 ---
 
 # Carol Jones
@@ -12,7 +14,7 @@ id: carol-jones
 
 ## Attributes
 
-- **expertise**: Reinforcement Learning,Robotics
+- **expertise**: ["Reinforcement Learning","Robotics"]
 - **email**: carol.jones@research.org
 - **joinDate**: 2020-09-01
 - **status**: active
@@ -20,19 +22,34 @@ id: carol-jones
 
 ## Relationships
 
-### Outgoing
+### contributes_to
 
-- **contributes_to** → [[computer-vision-project]] (Advanced Computer Vision Systems)
-- **leads** → [[adaptive-robotics-project]] (Adaptive Robotics Control)
-- **mentors** → [[elena-rodriguez]] (Elena Rodriguez)
-- **authored** → [[vision-paper-2022]] (Novel Approaches to Low-Light Computer Vision)
-- **authored** → [[robotics-paper-2022]] (Sim-to-Real Transfer for Robotic Manipulation via Adaptive Domain Randomization)
-- **uses** → [[robotics-lab]] (Robotics Laboratory)
-- **expertise_in** → [[machine-learning-theory]] (Machine Learning Theory)
-- **expertise_in** → [[reinforcement-learning]] (Reinforcement Learning)
-- **expertise_in** → [[robotics]] (Robotics)
+- [[computer-vision-project|Advanced Computer Vision Systems]]
 
-### Incoming
+### leads
 
-- **mentors** ← [[alice-chen]] (Alice Chen)
+- [[adaptive-robotics-project|Adaptive Robotics Control]]
+
+### mentors
+
+- [[elena-rodriguez|Elena Rodriguez]]
+
+### authored
+
+- [[vision-paper-2022|Novel Approaches to Low-Light Computer Vision]]
+- [[robotics-paper-2022|Sim-to-Real Transfer for Robotic Manipulation via Adaptive Domain Randomization]]
+
+### uses
+
+- [[robotics-lab|Robotics Laboratory]]
+
+### expertise_in
+
+- [[machine-learning-theory|Machine Learning Theory]]
+- [[reinforcement-learning|Reinforcement Learning]]
+- [[robotics|Robotics]]
+
+## Backlinks
+
+- [[alice-chen|Alice Chen]] (mentors)
 

@@ -1,6 +1,8 @@
 ---
 type: animal
 id: kangaroo_rat
+created: 2026-12-26T00:53:38.484Z
+modified: 2026-12-26T00:53:38.484Z
 ---
 
 # Merriam's Kangaroo Rat
@@ -17,18 +19,24 @@ id: kangaroo_rat
 - **diet**: granivore
 - **status**: least concern
 - **description**: Small desert rodent with highly specialized adaptations for water conservation.
-- **adaptations**: Can survive without drinking water,Extracts water metabolically from dry seeds,Specialized kidneys concentrate urine,Nocturnal to avoid daytime heat,Burrows underground during day to avoid heat
+- **adaptations**: ["Can survive without drinking water","Extracts water metabolically from dry seeds","Specialized kidneys concentrate urine","Nocturnal to avoid daytime heat","Burrows underground during day to avoid heat"]
 
 ## Relationships
 
-### Outgoing
+### adapted_to
 
-- **adapted_to** → [[aridity]] (Aridity)
-- **lives_in** → [[dune_field]] (Sand Dune Field)
-- **consumes** → [[mesquite]] (Honey Mesquite)
+- [[aridity|Aridity]] (adaptationMechanism: Metabolic water production, strength: extreme)
 
-### Incoming
+### lives_in
 
-- **preys_on** ← [[coyote]] (Coyote)
-- **preys_on** ← [[sidewinder]] (Sidewinder Rattlesnake)
+- [[dune_field|Sand Dune Field]] (frequency: permanent, dependency: high)
+
+### consumes
+
+- [[mesquite|Honey Mesquite]] (frequency: common, method: seed collection)
+
+## Backlinks
+
+- [[coyote|Coyote]] (preys_on: frequency: common, method: hunting)
+- [[sidewinder|Sidewinder Rattlesnake]] (preys_on: frequency: common, method: ambush)
 

@@ -1,6 +1,8 @@
 ---
 type: knowledge-area
 id: computer-vision
+created: 2026-12-26T00:53:37.802Z
+modified: 2026-12-26T00:53:37.802Z
 ---
 
 # Computer Vision
@@ -13,14 +15,14 @@ id: computer-vision
 ## Attributes
 
 - **description**: Visual information processing and understanding
-- **topics**: Object Detection,Image Segmentation,Visual Recognition
+- **topics**: ["Object Detection","Image Segmentation","Visual Recognition"]
 
 ## Relationships
 
-### Incoming
+## Backlinks
 
-- **foundational_for** ← [[machine-learning-theory]] (Machine Learning Theory)
-- **expertise_in** ← [[alice-chen]] (Alice Chen)
-- **expertise_in** ← [[elena-rodriguez]] (Elena Rodriguez)
-- **applies** ← [[computer-vision-project]] (Advanced Computer Vision Systems)
+- [[machine-learning-theory|Machine Learning Theory]] (foundational_for)
+- [[alice-chen|Alice Chen]] (expertise_in)
+- [[elena-rodriguez|Elena Rodriguez]] (expertise_in)
+- [[computer-vision-project|Advanced Computer Vision Systems]] (applies)
 

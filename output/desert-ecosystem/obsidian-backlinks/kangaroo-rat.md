@@ -1,6 +1,8 @@
 ---
 type: organism
 id: kangaroo-rat
+created: 2026-12-26T00:51:59.866Z
+modified: 2026-12-26T00:51:59.866Z
 ---
 
 # Kangaroo Rat
@@ -19,7 +21,7 @@ id: kangaroo-rat
 
 ## Relationships
 
-### Outgoing
+### adapts_to
 
-- **adapts_to** → [[aridity]] (Aridity)
+- [[aridity|Aridity]] (mechanism: Metabolic water production, efficiency: 0.88)
 

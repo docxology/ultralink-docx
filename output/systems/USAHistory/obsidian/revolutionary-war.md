@@ -1,6 +1,8 @@
 ---
 type: time_period
 id: revolutionary-war
+created: 2026-12-26T00:53:39.639Z
+modified: 2026-12-26T00:53:39.639Z
 ---
 
 # American Revolution
@@ -18,7 +20,7 @@ id: revolutionary-war
 
 ## Relationships
 
-### Incoming
+## Backlinks
 
-- **occurred_during** ← [[declaration-independence]] (Declaration of Independence)
+- [[declaration-independence|Declaration of Independence]] (occurred_during)
 

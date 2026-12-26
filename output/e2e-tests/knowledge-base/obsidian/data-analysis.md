@@ -1,6 +1,8 @@
 ---
 type: concept
 id: data-analysis
+created: 2026-12-26T00:57:30.663Z
+modified: 2026-12-26T00:57:30.663Z
 ---
 
 # Data Analysis
@@ -16,7 +18,7 @@ id: data-analysis
 
 ## Relationships
 
-### Incoming
+## Backlinks
 
-- **uses** ← [[project-alpha]] (Project Alpha)
+- [[project-alpha|Project Alpha]] (uses)
 

@@ -1,6 +1,8 @@
 ---
 type: plant
 id: saguaro
+created: 2026-12-26T00:53:38.484Z
+modified: 2026-12-26T00:53:38.484Z
 ---
 
 # Saguaro Cactus
@@ -16,16 +18,19 @@ id: saguaro
 - **height**: 1200
 - **waterRequirement**: very low
 - **description**: Iconic columnar cactus with arm-like branches.
-- **adaptations**: Accordion-like pleats expand when absorbing water,Extensive shallow root system,Thick waxy coating to reduce water loss,Slow growth to conserve energy,CAM photosynthesis for water conservation
+- **adaptations**: ["Accordion-like pleats expand when absorbing water","Extensive shallow root system","Thick waxy coating to reduce water loss","Slow growth to conserve energy","CAM photosynthesis for water conservation"]
 
 ## Relationships
 
-### Outgoing
+### adapted_to
 
-- **adapted_to** → [[heat]] (Extreme Heat)
-- **grows_in** → [[rocky_slope]] (Rocky Slope)
+- [[heat|Extreme Heat]] (adaptationMechanism: Pleated structure for expansion, strength: extreme)
 
-### Incoming
+### grows_in
 
-- **nurses** ← [[desert_ironwood]] (Desert Ironwood)
+- [[rocky_slope|Rocky Slope]] (frequency: permanent, dependency: medium)
+
+## Backlinks
+
+- [[desert_ironwood|Desert Ironwood]] (nurses: relationship: provides shade and protection, strength: strong)
 

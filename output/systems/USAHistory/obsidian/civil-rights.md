@@ -1,6 +1,8 @@
 ---
 type: time_period
 id: civil-rights
+created: 2026-12-26T00:53:39.639Z
+modified: 2026-12-26T00:53:39.639Z
 ---
 
 # Civil Rights Movement
@@ -18,7 +20,7 @@ id: civil-rights
 
 ## Relationships
 
-### Incoming
+## Backlinks
 
-- **occurred_during** ← [[mlk-speech]] (I Have a Dream Speech)
+- [[mlk-speech|I Have a Dream Speech]] (occurred_during)
 

@@ -1,6 +1,8 @@
 ---
 type: time_period
 id: gilded-age
+created: 2026-12-26T00:53:39.639Z
+modified: 2026-12-26T00:53:39.639Z
 ---
 
 # Gilded Age

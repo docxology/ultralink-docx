@@ -1,6 +1,8 @@
 ---
 type: event
 id: civil-war-start
+created: 2026-12-26T00:53:39.639Z
+modified: 2026-12-26T00:53:39.639Z
 ---
 
 # Civil War Begins
@@ -16,16 +18,16 @@ id: civil-war-start
 - **location**: Fort Sumter, South Carolina
 - **description**: Confederate forces attack Fort Sumter, beginning the Civil War
 - **significance**: Started the bloodiest conflict in American history
-- **keywords**: war,slavery,secession,conflict
-- **vector**: -0.35,-0.22,-0.42,-0.18,-0.3,-0.25
+- **keywords**: ["war","slavery","secession","conflict"]
+- **vector**: [-0.35,-0.22,-0.42,-0.18,-0.3,-0.25]
 
 ## Relationships
 
-### Outgoing
+### occurred_during
 
-- **occurred_during** → [[civil-war]] (Civil War)
+- [[civil-war|Civil War]]
 
-### Incoming
+## Backlinks
 
-- **led_during** ← [[lincoln]] (Abraham Lincoln)
+- [[lincoln|Abraham Lincoln]] (led_during)
 

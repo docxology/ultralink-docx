@@ -1,6 +1,8 @@
 ---
 type: animal
 id: scorpion
+created: 2026-12-26T00:53:38.484Z
+modified: 2026-12-26T00:53:38.484Z
 ---
 
 # Deathstalker Scorpion
@@ -17,16 +19,16 @@ id: scorpion
 - **diet**: carnivore
 - **status**: least concern
 - **description**: One of the most dangerous scorpion species, with potent venom.
-- **adaptations**: Nocturnal behavior to avoid heat,Exoskeleton prevents water loss,UV fluorescence may help detect light levels,Burrowing behavior for temperature regulation
+- **adaptations**: ["Nocturnal behavior to avoid heat","Exoskeleton prevents water loss","UV fluorescence may help detect light levels","Burrowing behavior for temperature regulation"]
 
 ## Relationships
 
-### Outgoing
+### lives_in
 
-- **lives_in** → [[rocky_slope]] (Rocky Slope)
+- [[rocky_slope|Rocky Slope]] (frequency: permanent, dependency: medium)
 
-### Incoming
+## Backlinks
 
-- **preys_on** ← [[desert_monitor]] (Desert Monitor)
-- **preys_on** ← [[roadrunner]] (Greater Roadrunner)
+- [[desert_monitor|Desert Monitor]] (preys_on: frequency: occasional, method: hunting)
+- [[roadrunner|Greater Roadrunner]] (preys_on: frequency: common, method: hunting)
 

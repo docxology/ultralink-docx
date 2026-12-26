@@ -1,6 +1,8 @@
 ---
 type: equipment
 id: quantum-computer
+created: 2026-12-26T00:53:37.802Z
+modified: 2026-12-26T00:53:37.802Z
 ---
 
 # Quantum Computing Access
@@ -14,15 +16,15 @@ id: quantum-computer
 
 - **description**: Cloud access to IBM Quantum systems
 - **location**: Remote/Cloud
-- **specifications**: [object Object]
+- **specifications**: {"qubits":127,"access":"Priority research queue","quota":"20 hours/month"}
 - **status**: operational
 - **acquisitionDate**: 2022-11-01
 - **contractRenewal**: 2024-10-31
 
 ## Relationships
 
-### Incoming
+## Backlinks
 
-- **uses** ← [[quantum-ml-project]] (Quantum Approaches to Machine Learning)
-- **uses** ← [[frank-zhang]] (Frank Zhang)
+- [[quantum-ml-project|Quantum Approaches to Machine Learning]] (uses)
+- [[frank-zhang|Frank Zhang]] (uses)
 

@@ -1,6 +1,8 @@
 ---
 type: temporal_snapshot
 id: democracy-2000
+created: 2026-12-26T00:53:39.639Z
+modified: 2026-12-26T00:53:39.639Z
 ---
 
 # democracy-2000
@@ -20,7 +22,7 @@ id: democracy-2000
 
 ## Relationships
 
-### Incoming
+## Backlinks
 
-- **has_state_at** ← [[democracy]] (Democracy)
+- [[democracy|Democracy]] (has_state_at)
 

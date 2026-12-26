@@ -1,6 +1,8 @@
 ---
 type: knowledge-area
 id: machine-learning-theory
+created: 2026-12-26T00:53:37.802Z
+modified: 2026-12-26T00:53:37.802Z
 ---
 
 # Machine Learning Theory
@@ -13,24 +15,24 @@ id: machine-learning-theory
 ## Attributes
 
 - **description**: Fundamental theoretical concepts in machine learning
-- **topics**: Statistical Learning,Optimization,Information Theory
+- **topics**: ["Statistical Learning","Optimization","Information Theory"]
 
 ## Relationships
 
-### Outgoing
+### foundational_for
 
-- **foundational_for** → [[computer-vision]] (Computer Vision)
-- **foundational_for** → [[nlp]] (Natural Language Processing)
-- **foundational_for** → [[privacy-ml]] (Privacy-Preserving Machine Learning)
-- **foundational_for** → [[quantum-ml]] (Quantum Machine Learning)
-- **foundational_for** → [[reinforcement-learning]] (Reinforcement Learning)
+- [[computer-vision|Computer Vision]]
+- [[nlp|Natural Language Processing]]
+- [[privacy-ml|Privacy-Preserving Machine Learning]]
+- [[quantum-ml|Quantum Machine Learning]]
+- [[reinforcement-learning|Reinforcement Learning]]
 
-### Incoming
+## Backlinks
 
-- **expertise_in** ← [[carol-jones]] (Carol Jones)
-- **expertise_in** ← [[david-patel]] (David Patel)
-- **applies** ← [[computer-vision-project]] (Advanced Computer Vision Systems)
-- **applies** ← [[nlp-project]] (Natural Language Understanding)
-- **applies** ← [[federated-learning-project]] (Privacy-Preserving Federated Learning)
-- **applies** ← [[quantum-ml-project]] (Quantum Approaches to Machine Learning)
+- [[carol-jones|Carol Jones]] (expertise_in)
+- [[david-patel|David Patel]] (expertise_in)
+- [[computer-vision-project|Advanced Computer Vision Systems]] (applies)
+- [[nlp-project|Natural Language Understanding]] (applies)
+- [[federated-learning-project|Privacy-Preserving Federated Learning]] (applies)
+- [[quantum-ml-project|Quantum Approaches to Machine Learning]] (applies)
 

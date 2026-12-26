@@ -10,7 +10,7 @@ additional format integrations.
 - [Build and export your first graph](docs/getting-started/quick-start.md)
 - [Shipped JavaScript interfaces](docs/api/shipped.md)
 - [Software manuscript](docs/manuscript/README.md)
-- [Changelog](CHANGELOG.md) · [Citation](CITATION.cff) · [License](License.md)
+- [Changelog](CHANGELOG.md) · [Citation](CITATION.cff) · [License](LICENSE)
 
 ## Install and run
 

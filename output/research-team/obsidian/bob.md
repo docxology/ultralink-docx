@@ -1,6 +1,8 @@
 ---
 type: researcher
 id: bob
+created: 2026-12-26T00:51:58.071Z
+modified: 2026-12-26T00:51:58.071Z
 ---
 
 # Bob Smith
@@ -19,8 +21,11 @@ id: bob
 
 ## Relationships
 
-### Outgoing
+### works_on
 
-- **works_on** → [[desert-ecology]] (Desert Ecology Study)
-- **reports_to** → [[alice]] (Alice Chen)
+- [[desert-ecology|Desert Ecology Study]] (startDate: 2023-02-01, role: Data Analyst)
+
+### reports_to
+
+- [[alice|Alice Chen]] (startDate: 2023-02-01)
 

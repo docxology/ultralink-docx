@@ -1,6 +1,8 @@
 ---
 type: project
 id: quantum-ml-project
+created: 2026-12-26T00:53:37.802Z
+modified: 2026-12-26T00:53:37.802Z
 ---
 
 # Quantum Approaches to Machine Learning
@@ -17,22 +19,28 @@ id: quantum-ml-project
 - **endDate**: 2024-12-31
 - **status**: active
 - **budget**: 800000
-- **objectives**: Develop quantum algorithms for ML acceleration,Benchmark against classical approaches,Identify practical quantum advantage use cases
+- **objectives**: ["Develop quantum algorithms for ML acceleration","Benchmark against classical approaches","Identify practical quantum advantage use cases"]
 
 ## Relationships
 
-### Outgoing
+### produced
 
-- **produced** → [[quantum-paper-2023]] (Quantum Circuit Learning for Computer Vision Tasks)
-- **uses** → [[quantum-computer]] (Quantum Computing Access)
-- **uses** → [[hpc-cluster]] (University High-Performance Computing Cluster)
-- **applies** → [[quantum-ml]] (Quantum Machine Learning)
-- **applies** → [[machine-learning-theory]] (Machine Learning Theory)
+- [[quantum-paper-2023|Quantum Circuit Learning for Computer Vision Tasks]]
 
-### Incoming
+### uses
 
-- **leads** ← [[frank-zhang]] (Frank Zhang)
-- **contributes_to** ← [[david-patel]] (David Patel)
-- **funds** ← [[university-fund]] (University Research Excellence Fund)
-- **administers** ← [[grace-kim]] (Grace Kim)
+- [[quantum-computer|Quantum Computing Access]]
+- [[hpc-cluster|University High-Performance Computing Cluster]]
+
+### applies
+
+- [[quantum-ml|Quantum Machine Learning]]
+- [[machine-learning-theory|Machine Learning Theory]]
+
+## Backlinks
+
+- [[frank-zhang|Frank Zhang]] (leads)
+- [[david-patel|David Patel]] (contributes_to)
+- [[university-fund|University Research Excellence Fund]] (funds)
+- [[grace-kim|Grace Kim]] (administers)
 

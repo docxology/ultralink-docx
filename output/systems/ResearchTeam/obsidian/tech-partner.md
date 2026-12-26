@@ -1,6 +1,8 @@
 ---
 type: funding
 id: tech-partner
+created: 2026-12-26T00:53:37.802Z
+modified: 2026-12-26T00:53:37.802Z
 ---
 
 # Tech Industry Partnership
@@ -21,8 +23,8 @@ id: tech-partner
 
 ## Relationships
 
-### Outgoing
+### funds
 
-- **funds** → [[federated-learning-project]] (Privacy-Preserving Federated Learning)
-- **funds** → [[nlp-project]] (Natural Language Understanding)
+- [[federated-learning-project|Privacy-Preserving Federated Learning]]
+- [[nlp-project|Natural Language Understanding]]
 

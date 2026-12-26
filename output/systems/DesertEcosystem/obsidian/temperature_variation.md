@@ -1,6 +1,8 @@
 ---
 type: abiotic_factor
 id: temperature_variation
+created: 2026-12-26T00:53:38.484Z
+modified: 2026-12-26T00:53:38.484Z
 ---
 
 # Temperature Variation
@@ -18,7 +20,7 @@ id: temperature_variation
 
 ## Relationships
 
-### Incoming
+## Backlinks
 
-- **adapted_to** ← [[ocotillo]] (Ocotillo)
+- [[ocotillo|Ocotillo]] (adapted_to: adaptationMechanism: Rapid leaf production after rain, strength: extreme)
 

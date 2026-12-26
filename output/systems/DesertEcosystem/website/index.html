@@ -1,16 +1,89 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>DesertEcosystem - UltraLink Visualization</title>
-  <link rel="stylesheet" href="css/main.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DesertEcosystem - UltraLink Knowledge Graph</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles/dark.css">
+  <script src="d3@7.min.js"></script>
 </head>
 <body>
-  <h1>DesertEcosystem</h1>
-  <div id="stats">
-    <p>Entities: 3</p>
-    <p>Relationships: 2</p>
-  </div>
-  <div id="graph"></div>
-  <script src="js/main.js"></script>
+  <header>
+    <h1>DesertEcosystem - UltraLink Knowledge Graph</h1>
+    <p>Interactive exploration of the DesertEcosystem knowledge graph</p>
+    <nav>
+      <a href="index.html" class="active">Home</a>
+    </nav>
+  </header>
+  <main>
+    <section class="summary">
+      <h2>Knowledge Base Summary</h2>
+      <p>Total Entities: 3</p>
+      <p>Total Relationships: 2</p>
+    </section>
+    <section class="visualization">
+      <div class="visualization-controls">
+        <label>Search entities and relationships <input id="search-box" type="search"></label>
+        
+        <div class="control-panel filters">
+          <h3>Filter by Type</h3>
+          <div id="type-filters"></div>
+          <button class="btn" id="clear-filters">Clear Filters</button>
+        </div>
+        
+        <div class="zoom-controls">
+          <button class="zoom-btn" id="zoom-in">+</button>
+          <button class="zoom-btn" id="zoom-reset">⟳</button>
+          <button class="zoom-btn" id="zoom-out">−</button>
+        </div>
+      </div>
+      <div id="graph"></div>
+    </section>
+    <section class="entity-types">
+      <h2>Entity Types</h2>
+      
+    <div class="entity-type-list">
+      
+        <div class="entity-type-group">
+          <h3>organism (2)</h3>
+          <div class="entity-list">
+            
+              <div class="entity-item" data-entity-id="saguaro">
+                <a href="saguaro.html">
+                  Saguaro Cactus
+                </a>
+              </div>
+            
+              <div class="entity-item" data-entity-id="kangaroo-rat">
+                <a href="kangaroo-rat.html">
+                  Kangaroo Rat
+                </a>
+              </div>
+            
+          </div>
+        </div>
+      
+        <div class="entity-type-group">
+          <h3>environmental_factor (1)</h3>
+          <div class="entity-list">
+            
+              <div class="entity-item" data-entity-id="aridity">
+                <a href="aridity.html">
+                  Aridity
+                </a>
+              </div>
+            
+          </div>
+        </div>
+      
+    </div>
+    </section>
+  </main>
+  <footer>
+    <p>Generated with UltraLink</p>
+  </footer>
+  <script src="graph.js"></script>
+  
 </body>
 </html>

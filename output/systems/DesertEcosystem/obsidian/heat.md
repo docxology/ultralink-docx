@@ -1,6 +1,8 @@
 ---
 type: abiotic_factor
 id: heat
+created: 2026-12-26T00:53:38.484Z
+modified: 2026-12-26T00:53:38.484Z
 ---
 
 # Extreme Heat
@@ -18,12 +20,12 @@ id: heat
 
 ## Relationships
 
-### Incoming
+## Backlinks
 
-- **adapted_to** ← [[camel]] (Dromedary Camel)
-- **adapted_to** ← [[fennec_fox]] (Fennec Fox)
-- **adapted_to** ← [[gila_monster]] (Gila Monster)
-- **adapted_to** ← [[cactus_wren]] (Cactus Wren)
-- **adapted_to** ← [[saguaro]] (Saguaro Cactus)
-- **adapted_to** ← [[brittlebush]] (Brittlebush)
+- [[camel|Dromedary Camel]] (adapted_to: adaptationMechanism: Physiological temperature regulation, strength: extreme)
+- [[fennec_fox|Fennec Fox]] (adapted_to: adaptationMechanism: Large ears for heat dissipation, strength: strong)
+- [[gila_monster|Gila Monster]] (adapted_to: adaptationMechanism: Fat storage and seasonal activity, strength: strong)
+- [[cactus_wren|Cactus Wren]] (adapted_to: adaptationMechanism: Behavioral thermoregulation, strength: strong)
+- [[saguaro|Saguaro Cactus]] (adapted_to: adaptationMechanism: Pleated structure for expansion, strength: extreme)
+- [[brittlebush|Brittlebush]] (adapted_to: adaptationMechanism: Reflective leaf surfaces, strength: strong)
 

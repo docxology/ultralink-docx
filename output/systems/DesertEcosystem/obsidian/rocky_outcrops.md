@@ -1,6 +1,8 @@
 ---
 type: abiotic_factor
 id: rocky_outcrops
+created: 2026-12-26T00:53:38.484Z
+modified: 2026-12-26T00:53:38.484Z
 ---
 
 # Rocky Outcrops

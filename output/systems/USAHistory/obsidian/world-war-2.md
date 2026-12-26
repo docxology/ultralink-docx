@@ -1,6 +1,8 @@
 ---
 type: time_period
 id: world-war-2
+created: 2026-12-26T00:53:39.639Z
+modified: 2026-12-26T00:53:39.639Z
 ---
 
 # World War II
@@ -18,7 +20,7 @@ id: world-war-2
 
 ## Relationships
 
-### Incoming
+## Backlinks
 
-- **occurred_during** ← [[pearl-harbor]] (Attack on Pearl Harbor)
+- [[pearl-harbor|Attack on Pearl Harbor]] (occurred_during)
 

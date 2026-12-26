@@ -77,6 +77,36 @@ function getColorByType(type) {
   return colors[type] || colors.default;
 }
 
+function appendSearchFields(value, fields) {
+  if (Array.isArray(value)) {
+    for (const item of value) appendSearchFields(item, fields);
+  } else if (value !== null && typeof value === 'object') {
+    for (const [key, item] of Object.entries(value)) {
+      fields.push(key);
+      appendSearchFields(item, fields);
+    }
+  } else {
+    fields.push(String(value));
+  }
+}
+
+function buildSearchIndex({ nodes, links }) {
+  const index = new Map();
+  for (const { id, label, type, attributes } of nodes) {
+    const fields = [id, label, type];
+    appendSearchFields(attributes, fields);
+    index.set(id, [fields.join('\n').toLowerCase()]);
+  }
+  for (const { source, target, type, attributes } of links) {
+    const fields = [type];
+    appendSearchFields(attributes, fields);
+    const text = fields.join('\n').toLowerCase();
+    index.get(source).push(text);
+    if (target !== source) index.get(target).push(text);
+  }
+  return index;
+}
+
 // Initialize graph with data
 function initializeGraph(data) {
   const container = document.getElementById('graph');
@@ -108,6 +138,7 @@ function initializeGraph(data) {
   // Set up zoom behavior
   const zoom = d3.zoom()
     .scaleExtent([0.1, 4])
+    .extent([[0, 0], [width, height]])
     .on('zoom', (event) => {
       g.attr('transform', event.transform);
     });
@@ -131,6 +162,10 @@ function initializeGraph(data) {
     .attr('d', 'M0,-5L10,0L0,5')
     .attr('fill', '#999');
   
+  const searchBox = document.getElementById('search-box');
+  // Index the original endpoint IDs before D3 replaces them with node objects.
+  const searchIndex = searchBox && buildSearchIndex(data);
+
   // Create force simulation
   const simulation = d3.forceSimulation(data.nodes)
     .force('link', d3.forceLink(data.links).id(d => d.id).distance(100))
@@ -191,6 +226,7 @@ function initializeGraph(data) {
   
   // Add filter controls
   const typeFilters = document.getElementById('type-filters');
+  const typeCheckboxes = new Map();
   if (typeFilters) {
     const entityTypes = [...new Set(data.nodes.map(d => d.type))];
     entityTypes.forEach(type => {
@@ -201,6 +237,7 @@ function initializeGraph(data) {
       checkbox.type = 'checkbox';
       checkbox.id = `filter-${type}`;
       checkbox.checked = true;
+      typeCheckboxes.set(type, checkbox);
       checkbox.addEventListener('change', updateFilters);
       
       const label = document.createElement('label');
@@ -215,25 +252,9 @@ function initializeGraph(data) {
   }
   
   function updateFilters() {
-    const typeFilters = document.getElementById('type-filters');
-    if (!typeFilters) return;
-    
-    const visibleTypes = [];
-    Array.from(typeFilters.querySelectorAll('input')).forEach(input => {
-      if (input.checked) {
-        const type = input.id.replace('filter-', '');
-        visibleTypes.push(type);
-      }
-    });
-    
-    node.classed('hidden', d => !visibleTypes.includes(d.type));
-    link.classed('hidden', d => {
-      const sourceNode = data.nodes.find(node => node.id === (d.source.id || d.source));
-      const targetNode = data.nodes.find(node => node.id === (d.target.id || d.target));
-      return !sourceNode || !targetNode || 
-             !visibleTypes.includes(sourceNode.type) || 
-             !visibleTypes.includes(targetNode.type);
-    });
+    const visible = entity => typeCheckboxes.get(entity.type).checked;
+    node.classed('hidden', d => !visible(d));
+    link.classed('hidden', d => !visible(d.source) || !visible(d.target));
   }
   
   // Setup zoom controls
@@ -262,40 +283,63 @@ function initializeGraph(data) {
   
   if (clearFiltersBtn) {
     clearFiltersBtn.addEventListener('click', () => {
-      const typeFilters = document.getElementById('type-filters');
-      if (typeFilters) {
-        Array.from(typeFilters.querySelectorAll('input')).forEach(input => {
-          input.checked = true;
-        });
-        updateFilters();
+      for (const input of typeCheckboxes.values()) input.checked = true;
+      updateFilters();
+    });
+  }
+  
+  function selectEntityById(id) {
+    const selected = node.filter(d => d.id === id);
+    if (selected.empty()) return;
+    const entity = selected.datum();
+    const checkbox = typeCheckboxes.get(entity.type);
+    if (checkbox && !checkbox.checked) {
+      checkbox.checked = true;
+      updateFilters();
+    }
+
+    node.classed('selected', d => d.id === id);
+    const neighbors = new Set();
+    link.classed('highlighted', d => {
+      if (d.source.id === id) neighbors.add(d.target.id);
+      else if (d.target.id === id) neighbors.add(d.source.id);
+      else return false;
+      return true;
+    });
+    node.classed('neighbor', d => d.id !== id && neighbors.has(d.id));
+    svg.transition().duration(500).call(zoom.transform, d3.zoomIdentity
+      .translate(width / 2, height / 2).scale(2).translate(-entity.x, -entity.y));
+  }
+
+  node.on('click', (event, d) => selectEntityById(d.id));
+
+  const searchItems = [];
+  const entityHrefs = new Map();
+  for (const item of document.querySelectorAll('.entity-item')) {
+    const id = item.dataset.entityId;
+    entityHrefs.set(id, item.querySelector('a').href);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'select-entity';
+    button.textContent = 'Find in graph';
+    button.addEventListener('click', () => selectEntityById(id));
+    item.appendChild(button);
+    if (searchIndex) searchItems.push({ item, texts: searchIndex.get(id) ?? [] });
+  }
+
+  if (searchBox) {
+    searchBox.addEventListener('input', () => {
+      const query = searchBox.value.trim().toLowerCase();
+      for (const { item, texts } of searchItems) {
+        item.hidden = query !== '' && !texts.some(text => text.includes(query));
       }
     });
   }
   
-  // Implement node selection functionality
-  node.on('click', (event, d) => {
-    // Reset all nodes and links
-    node.classed('selected', false).classed('neighbor', false);
-    link.classed('highlighted', false);
-    
-    // Highlight selected node
-    d3.select(event.currentTarget).classed('selected', true);
-    
-    // Find and highlight connected nodes and links
-    link.each(function(l) {
-      if ((l.source.id === d.id || l.source === d.id) || 
-          (l.target.id === d.id || l.target === d.id)) {
-        d3.select(this).classed('highlighted', true);
-        const otherId = (l.source.id === d.id || l.source === d.id) ? 
-          (l.target.id || l.target) : (l.source.id || l.source);
-        d3.select('[data-id="' + otherId + '"]').classed('neighbor', true);
-      }
-    });
-  });
-  
   // Double-click to open entity page
   node.on('dblclick', (event, d) => {
-    window.location.href = d.id + '.html';
+    const href = entityHrefs.get(d.id);
+    if (href) window.location.href = href;
   });
   
   // Drag functions

@@ -1,6 +1,8 @@
 ---
 type: publication
 id: paper-2023b
+created: 2026-12-26T00:53:39.284Z
+modified: 2026-12-26T00:53:39.284Z
 ---
 
 # Decision Making Patterns in Ant Colonies: A Field Study
@@ -12,7 +14,7 @@ id: paper-2023b
 
 ## Attributes
 
-- **authors**: bob,emma,frank
+- **authors**: ["bob","emma","frank"]
 - **journal**: Behavioral Ecology
 - **year**: 2023
 - **doi**: 10.1093/beheco/2023-0002
@@ -20,14 +22,17 @@ id: paper-2023b
 
 ## Relationships
 
-### Outgoing
+### results_from
 
-- **results_from** → [[ant-colony-study]] (Ant Colony Decision Making Study)
-- **discusses** → [[collective-behavior]] (Collective Behavior)
+- [[ant-colony-study|Ant Colony Decision Making Study]] (contribution: Initial field study findings)
 
-### Incoming
+### discusses
 
-- **authored** ← [[bob]] (Dr. Bob Smith)
-- **authored** ← [[emma]] (Emma Taylor)
-- **authored** ← [[frank]] (Dr. Frank Martinez)
+- [[collective-behavior|Collective Behavior]] (depth: substantial)
+
+## Backlinks
+
+- [[bob|Dr. Bob Smith]] (authored: contributionType: corresponding author, contributionPercentage: 50)
+- [[emma|Emma Taylor]] (authored: contributionType: co-author, contributionPercentage: 30)
+- [[frank|Dr. Frank Martinez]] (authored: contributionType: co-author, contributionPercentage: 20)
 

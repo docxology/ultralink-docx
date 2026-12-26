@@ -1,6 +1,8 @@
 ---
 type: person
 id: person-2
+created: 2026-12-26T00:59:01.233Z
+modified: 2026-12-26T00:59:01.243Z
 ---
 
 # John Doe
@@ -17,7 +19,7 @@ id: person-2
 
 ## Relationships
 
-### Outgoing
+### assigned_to
 
-- **assigned_to** → [[task-2]] (Design Architecture)
+- [[task-2|Design Architecture]]
 

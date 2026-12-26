@@ -1,6 +1,8 @@
 ---
 type: environmental_factor
 id: aridity
+created: 2026-12-26T00:51:59.866Z
+modified: 2026-12-26T00:51:59.866Z
 ---
 
 # Aridity
@@ -17,8 +19,8 @@ id: aridity
 
 ## Relationships
 
-### Incoming
+## Backlinks
 
-- **adapts_to** ← [[saguaro]] (Saguaro Cactus)
-- **adapts_to** ← [[kangaroo-rat]] (Kangaroo Rat)
+- [[saguaro|Saguaro Cactus]] (adapts_to: mechanism: Water storage in stem, efficiency: 0.95)
+- [[kangaroo-rat|Kangaroo Rat]] (adapts_to: mechanism: Metabolic water production, efficiency: 0.88)
 

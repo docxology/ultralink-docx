@@ -1,16 +1,96 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>ResearchTeam - UltraLink Visualization</title>
-  <link rel="stylesheet" href="css/main.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ResearchTeam - UltraLink Knowledge Graph</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles/dark.css">
+  <script src="d3@7.min.js"></script>
 </head>
 <body>
-  <h1>ResearchTeam</h1>
-  <div id="stats">
-    <p>Entities: 3</p>
-    <p>Relationships: 2</p>
-  </div>
-  <div id="graph"></div>
-  <script src="js/main.js"></script>
+  <header>
+    <h1>ResearchTeam - UltraLink Knowledge Graph</h1>
+    <p>Interactive exploration of the ResearchTeam knowledge graph</p>
+    <nav>
+      <a href="index.html" class="active">Home</a>
+    </nav>
+  </header>
+  <main>
+    <section class="summary">
+      <h2>Knowledge Base Summary</h2>
+      <p>Total Entities: 3</p>
+      <p>Total Relationships: 2</p>
+    </section>
+    <section class="visualization">
+      <div class="visualization-controls">
+        <label>Search entities and relationships <input id="search-box" type="search"></label>
+        
+        <div class="control-panel filters">
+          <h3>Filter by Type</h3>
+          <div id="type-filters"></div>
+          <button class="btn" id="clear-filters">Clear Filters</button>
+        </div>
+        
+        <div class="zoom-controls">
+          <button class="zoom-btn" id="zoom-in">+</button>
+          <button class="zoom-btn" id="zoom-reset">⟳</button>
+          <button class="zoom-btn" id="zoom-out">−</button>
+        </div>
+      </div>
+      <div id="graph"></div>
+    </section>
+    <section class="entity-types">
+      <h2>Entity Types</h2>
+      
+    <div class="entity-type-list">
+      
+        <div class="entity-type-group">
+          <h3>researcher (1)</h3>
+          <div class="entity-list">
+            
+              <div class="entity-item" data-entity-id="alice-chen">
+                <a href="alice-chen.html">
+                  Alice Chen
+                </a>
+              </div>
+            
+          </div>
+        </div>
+      
+        <div class="entity-type-group">
+          <h3>project (1)</h3>
+          <div class="entity-list">
+            
+              <div class="entity-item" data-entity-id="nlp-project">
+                <a href="nlp-project.html">
+                  Advanced NLP Models
+                </a>
+              </div>
+            
+          </div>
+        </div>
+      
+        <div class="entity-type-group">
+          <h3>publication (1)</h3>
+          <div class="entity-list">
+            
+              <div class="entity-item" data-entity-id="ml-paper">
+                <a href="ml-paper.html">
+                  Novel Approaches in Machine Learning
+                </a>
+              </div>
+            
+          </div>
+        </div>
+      
+    </div>
+    </section>
+  </main>
+  <footer>
+    <p>Generated with UltraLink</p>
+  </footer>
+  <script src="graph.js"></script>
+  
 </body>
 </html>

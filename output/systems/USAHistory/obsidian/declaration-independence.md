@@ -1,6 +1,8 @@
 ---
 type: event
 id: declaration-independence
+created: 2026-12-26T00:53:39.639Z
+modified: 2026-12-26T00:53:39.639Z
 ---
 
 # Declaration of Independence
@@ -16,19 +18,22 @@ id: declaration-independence
 - **location**: Philadelphia, Pennsylvania
 - **description**: Formal declaration of independence from Great Britain
 - **significance**: Foundational document establishing American independence
-- **keywords**: independence,liberty,revolution,rights
-- **vector**: 0.45,0.28,0.34,0.12,0.22,-0.15
+- **keywords**: ["independence","liberty","revolution","rights"]
+- **vector**: [0.45,0.28,0.34,0.12,0.22,-0.15]
 
 ## Relationships
 
-### Outgoing
+### occurred_during
 
-- **occurred_during** → [[revolutionary-war]] (American Revolution)
-- **exemplifies** → [[democracy]] (Democracy)
+- [[revolutionary-war|American Revolution]]
 
-### Incoming
+### exemplifies
 
-- **participated_in** ← [[washington]] (George Washington)
-- **created** ← [[jefferson]] (Thomas Jefferson)
-- **produced_during** ← [[declaration-doc]] (Declaration of Independence)
+- [[democracy|Democracy]]
+
+## Backlinks
+
+- [[washington|George Washington]] (participated_in)
+- [[jefferson|Thomas Jefferson]] (created)
+- [[declaration-doc|Declaration of Independence]] (produced_during)
 

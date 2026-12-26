@@ -1,6 +1,8 @@
 ---
 type: animal
 id: yucca_moth
+created: 2026-12-26T00:53:38.484Z
+modified: 2026-12-26T00:53:38.484Z
 ---
 
 # Yucca Moth
@@ -17,16 +19,19 @@ id: yucca_moth
 - **diet**: herbivore
 - **status**: least concern
 - **description**: Small moth with specialized relationship with Joshua trees and other yuccas.
-- **adaptations**: Specialized mouthparts for collecting pollen,Ovipositor for laying eggs in yucca flowers,Lifecycle synchronized with yucca flowering,Larvae feed only on some yucca seeds, preserving others
+- **adaptations**: ["Specialized mouthparts for collecting pollen","Ovipositor for laying eggs in yucca flowers","Lifecycle synchronized with yucca flowering","Larvae feed only on some yucca seeds, preserving others"]
 
 ## Relationships
 
-### Outgoing
+### adapted_to
 
-- **adapted_to** → [[aridity]] (Aridity)
-- **mutual_dependency** → [[joshua_tree]] (Joshua Tree)
+- [[aridity|Aridity]] (adaptationMechanism: Short lifecycle synchronized with yucca flowering, strength: extreme)
 
-### Incoming
+### mutual_dependency
 
-- **mutual_dependency** ← [[joshua_tree]] (Joshua Tree)
+- [[joshua_tree|Joshua Tree]] (relationship: obligate reproductive site, strength: extreme)
+
+## Backlinks
+
+- [[joshua_tree|Joshua Tree]] (mutual_dependency: relationship: obligate reproductive site, strength: extreme)
 

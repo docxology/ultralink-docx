@@ -1,6 +1,8 @@
 ---
 type: researcher
 id: emma
+created: 2026-12-26T00:53:39.284Z
+modified: 2026-12-26T00:53:39.284Z
 ---
 
 # Emma Taylor
@@ -16,20 +18,29 @@ id: emma
 - **department**: Computer Science
 - **email**: emma.taylor@example.edu
 - **publications**: 4
-- **expertise**: machine learning,reinforcement learning,neural networks
+- **expertise**: ["machine learning","reinforcement learning","neural networks"]
 - **yearsExperience**: 2
 
 ## Relationships
 
-### Outgoing
+### contributes
 
-- **contributes** → [[ant-colony-study]] (Ant Colony Decision Making Study)
-- **contributes_to** → [[ant-colony-study]] (Ant Colony Decision Making Study)
-- **reports_to** → [[alice]] (Dr. Alice Chen)
-- **authored** → [[paper-2023b]] (Decision Making Patterns in Ant Colonies: A Field Study)
+- [[ant-colony-study|Ant Colony Decision Making Study]] (role: Field Researcher, timeCommitment: 0.7)
 
-### Incoming
+### contributes_to
 
-- **mentors** ← [[bob]] (Dr. Bob Smith)
-- **co_advises** ← [[frank]] (Dr. Frank Martinez)
+- [[ant-colony-study|Ant Colony Decision Making Study]] (role: Algorithm Developer, startDate: 2024-01-05)
+
+### reports_to
+
+- [[alice|Dr. Alice Chen]] (startDate: 2022-09-01)
+
+### authored
+
+- [[paper-2023b|Decision Making Patterns in Ant Colonies: A Field Study]] (contributionType: co-author, contributionPercentage: 30)
+
+## Backlinks
+
+- [[bob|Dr. Bob Smith]] (mentors: type: PhD Advisor, startDate: 2022-09-01)
+- [[frank|Dr. Frank Martinez]] (co_advises: startDate: 2022-09-01)
 

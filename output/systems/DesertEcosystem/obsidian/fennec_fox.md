@@ -1,6 +1,8 @@
 ---
 type: animal
 id: fennec_fox
+created: 2026-12-26T00:53:38.484Z
+modified: 2026-12-26T00:53:38.484Z
 ---
 
 # Fennec Fox
@@ -17,11 +19,11 @@ id: fennec_fox
 - **diet**: omnivore
 - **status**: least concern
 - **description**: The smallest canid species, known for its unusually large ears.
-- **adaptations**: Large ears dissipate heat and detect prey underground,Thick fur insulates against cold nights,Kidney adaptations to conserve water,Pale coat reflects sunlight,Nocturnal behavior to avoid daytime heat
+- **adaptations**: ["Large ears dissipate heat and detect prey underground","Thick fur insulates against cold nights","Kidney adaptations to conserve water","Pale coat reflects sunlight","Nocturnal behavior to avoid daytime heat"]
 
 ## Relationships
 
-### Outgoing
+### adapted_to
 
-- **adapted_to** → [[heat]] (Extreme Heat)
+- [[heat|Extreme Heat]] (adaptationMechanism: Large ears for heat dissipation, strength: strong)
 

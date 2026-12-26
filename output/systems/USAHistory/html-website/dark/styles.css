@@ -74,6 +74,18 @@ h1, h2, h3 {
   background: var(--card-bg);
 }
 
+.link {
+  stroke: #999;
+  stroke-opacity: 0.6;
+}
+
+.node text { fill: var(--text-color); }
+
+.node.hidden, .link.hidden { display: none; }
+.node.selected circle { stroke: var(--link-color); stroke-width: 3px; }
+.node.neighbor circle { stroke: var(--text-color); stroke-width: 2px; }
+.link.highlighted { stroke: var(--link-color); stroke-width: 2px; stroke-opacity: 1; }
+
 .visualization-controls {
   position: absolute;
   top: 1rem;

@@ -1,6 +1,8 @@
 ---
 type: equipment
 id: ant-tracking
+created: 2026-12-26T00:53:39.284Z
+modified: 2026-12-26T00:53:39.284Z
 ---
 
 # Ant Tracking System
@@ -21,7 +23,7 @@ id: ant-tracking
 
 ## Relationships
 
-### Incoming
+## Backlinks
 
-- **uses** ← [[ant-colony-study]] (Ant Colony Decision Making Study)
+- [[ant-colony-study|Ant Colony Decision Making Study]] (uses: frequency: Daily, priority: High)
 
