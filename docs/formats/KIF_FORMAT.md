@@ -67,15 +67,32 @@ UltraLink relationships become binary relations in KIF with:
 
 ## Usage
 
-The [KIF exporter](../../src/lib/exporters/kif.js) returns KIF text from
-`ultralink.toKIF()`. UltraLink does not import KIF. Use single KIF symbols
-for IDs and types; keep display names with spaces in string attributes.
+The [KIF exporter](../../src/lib/exporters/kif.js) returns text from
+`ultralink.toKIF()`. UltraLink does not import KIF. Entity IDs and capitalized
+types appear as terms. Simple symbols stay bare. Compound, numeric and
+reserved terms are quoted. String values always use double quotes with
+JSON escaping. Undefined attributes are omitted.
+
+Graph facts use a restricted KIF syntax. Each predicate starts with an
+ASCII letter and continues with letters, digits, underscores or hyphens.
+For example, a link of type `works with` from `My Note` to `x` produces
+`(ul-rel-works_20_with "My Note" x)`. The predicate for `not` becomes
+`ul-rel-not`, leaving logical negation available to the reader.
+
+Simple predicates keep their spelling when available. Reserved words,
+names beginning with `ul-`, unsupported characters and name collisions use
+`ul-rel-` for relationships, `ul-attr-` for entity attributes and `ul-edge-`
+for relationship attributes. In an encoded name each nonalphanumeric
+character becomes its hexadecimal Unicode code point between underscores.
+A hyphen separates the encoded attribute key and relationship type.
+The first distinct predicate to claim a simple spelling keeps it for
+the rest of the export.
 
 ```javascript
 const fs = require('node:fs');
 
-// Export without the optional function or rule definitions.
-const kif = ultralink.toKIF({ includeFunctions: false, includeRules: false });
+// Export only the graph facts and header comments.
+const kif = ultralink.toKIF({ includeMeta: false, includeFunctions: false, includeRules: false });
 fs.writeFileSync('knowledge.kif', kif, 'utf8');
 ```
 
@@ -89,7 +106,11 @@ fs.writeFileSync('knowledge.kif', kif, 'utf8');
 
 ## KIF Syntax
 
-The KIF export follows standard KIF syntax, with knowledge represented as terms and sentences.
+The exporter writes `instance` facts, binary attribute and relationship
+facts, and ternary relationship attribute facts. Optional function and rule
+sections are illustrative extensions. Disable them for readers that accept
+only atomic facts. The examples below illustrate broader KIF modeling
+conventions, including alternative vocabularies.
 
 ### Terms
 

@@ -1,23 +1,32 @@
-# Verification — ultralink-docx
+# Verify UltraLink locally
 
-Run these checks from a clean checkout with Node.js 22+ and Python 3 for the repository-standard contract test:
+GitHub Actions is disabled for this repository. The tracked
+[CI](../.github/workflows/ci.yml) and
+[manuscript workflow](../.github/workflows/manuscript-validation.yml)
+describe jobs that can be run locally. Record the commit and command results
+when reviewing changes.
+
+Use the [full Node.js setup](getting-started/installation-guide.md) for the
+graphics tests and Python 3.10 or later with pytest for the repository
+contract. Run from the checkout root in a disposable output environment.
 
 ```bash
 npm ci
 npm test
 python3 -m pytest -q tests/test_repository_standard.py
+python3 .github/checks/render_manuscript.py --root . --formats md
+python3 .github/checks/render_manuscript.py --root . --check
 ```
 
-| Surface | Verified by |
-| --- | --- |
-| JavaScript library | `npm test` (unit, integration, and system export suites under `tests/`) |
-| Standard contract | `tests/test_repository_standard.py` checks required docs and manuscript config |
-| Manuscript sources | `docs/manuscript/config.yaml` lists `00_abstract.md`, `01_design.md`, `02_methods.md`, `03_results.md`, `04_limits.md`, `99_references.md`; all present and placeholder-free |
-| Documentation | `docs/` index and local links |
-| Versioning | `0.1.0` in `package.json`, `pyproject.toml`, `CITATION.cff`, and `CHANGELOG.md` |
-| CI | `.github/workflows/ci.yml` runs the npm test suite and the repository-standard test |
+- The JavaScript runner exercises the required unit, integration, system,
+  end-to-end and format suites. Performance tests are optional.
+- The [repository contract](../tests/test_repository_standard.py) checks
+  selected documentation, licensing, filenames and manuscript order.
+- The local manuscript commands render Markdown and verify the recorded
+  hashes. Follow the [pinned build](manuscript-build.md) for PDF and HTML.
+- Review the hand-maintained [API reference](api/shipped.md) against the
+  source. The [development guide](contributing/development-setup.md) covers
+  focused tests and prerequisites.
 
-## Expected results
-
-The npm and Python contract suites pass; `check_compliance.py --root .`
-reports all required checks passed.
+A successful local run exits with status zero for each command. Record skips
+and outstanding manual checks separately.

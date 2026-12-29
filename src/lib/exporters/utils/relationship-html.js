@@ -4,14 +4,23 @@
  * This module provides utility functions for rendering relationships as HTML.
  */
 
+const { escapeXML } = require('../../utils');
+const { entityFileStems, entityPageHref } = require('./entity-files');
+
 /**
  * Generate HTML for entity relationships
+ * @param {Object} graph - UltraLink graph (or bind it as the receiver)
  * @param {string} entityId - Entity ID to generate relationships for
  * @returns {string} HTML representation of relationships
  */
-function generateRelationshipHTML(entityId) {
+function generateRelationshipHTML(graph, entityId) {
+  if (arguments.length === 1) {
+    entityId = graph;
+    graph = this;
+  }
   // Get outgoing and incoming relationships for the entity
-  const relationships = Array.isArray(this.relationships) ? this.relationships : [];
+  const stems = entityFileStems(graph.entities);
+  const relationships = Array.from(graph.relationships.values());
   const outgoing = relationships.filter(rel => rel && rel.source === entityId);
   const incoming = relationships.filter(rel => rel && rel.target === entityId);
   
@@ -23,19 +32,19 @@ function generateRelationshipHTML(entityId) {
     html += '<ul class="relationship-list">\n';
     
     for (const rel of outgoing) {
-      const targetEntity = this.entities.get(rel.target);
+      const targetEntity = graph.entities.get(rel.target);
       const targetName = targetEntity ? 
         (targetEntity.attributes && (targetEntity.attributes.name || targetEntity.attributes.title) || rel.target) : 
         rel.target;
       
       html += '<li class="relationship-item">';
-      html += `<a href="${rel.target}.html">${targetName}</a> <strong>${rel.type}</strong>`;
+      html += `<a href="${entityPageHref(stems, rel.target)}">${escapeXML(targetName)}</a> <strong>${escapeXML(rel.type)}</strong>`;
       
       // Add relationship attributes if present
       if (rel.attributes && Object.keys(rel.attributes).length > 0) {
         html += '<div class="relationship-attributes">';
         for (const [key, value] of Object.entries(rel.attributes)) {
-          html += `<small><strong>${key}:</strong> ${value}</small> `;
+          html += `<small><strong>${escapeXML(key)}:</strong> ${escapeXML(value)}</small> `;
         }
         html += '</div>';
       }
@@ -52,19 +61,19 @@ function generateRelationshipHTML(entityId) {
     html += '<ul class="relationship-list">\n';
     
     for (const rel of incoming) {
-      const sourceEntity = this.entities.get(rel.source);
+      const sourceEntity = graph.entities.get(rel.source);
       const sourceName = sourceEntity ? 
         (sourceEntity.attributes && (sourceEntity.attributes.name || sourceEntity.attributes.title) || rel.source) : 
         rel.source;
       
       html += '<li class="relationship-item">';
-      html += `<a href="${rel.source}.html">${sourceName}</a> <strong>${rel.type}</strong> →`;
+      html += `<a href="${entityPageHref(stems, rel.source)}">${escapeXML(sourceName)}</a> <strong>${escapeXML(rel.type)}</strong> →`;
       
       // Add relationship attributes if present
       if (rel.attributes && Object.keys(rel.attributes).length > 0) {
         html += '<div class="relationship-attributes">';
         for (const [key, value] of Object.entries(rel.attributes)) {
-          html += `<small><strong>${key}:</strong> ${value}</small> `;
+          html += `<small><strong>${escapeXML(key)}:</strong> ${escapeXML(value)}</small> `;
         }
         html += '</div>';
       }

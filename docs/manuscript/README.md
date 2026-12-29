@@ -6,11 +6,13 @@ are the authored source. Render PDF and HTML with
 and follow the [manuscript build guide](../manuscript-build.md).
 
 1. [Abstract](00_abstract.md)
-2. [Design](01_design.md)
-3. [Methods](02_methods.md)
-4. [Results](03_results.md)
-5. [Limits](04_limits.md)
-6. [References](99_references.md)
+2. [Introduction](01_introduction.md)
+3. [Design](02_design.md)
+4. [Methods](03_methods.md)
+5. [Results](04_results.md)
+6. [Discussion](05_discussion.md)
+7. [Limits](06_limits.md)
+8. [References](99_references.md)
 
 The renderer takes its settings from [config.yaml](config.yaml) and
 its bibliography entries from [references.bib](references.bib).

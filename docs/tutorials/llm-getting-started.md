@@ -1,13 +1,10 @@
-# Getting Started with LLMs in UltraLink 🚀
+# LLM integration design draft
 
-This tutorial will guide you through the process of integrating and using Large Language Models (LLMs) with UltraLink. By the end, you'll have a functional knowledge graph enhanced with LLM capabilities.
-
-## Prerequisites
-
-- UltraLink installed (version 1.0.0 or higher)
-- Basic familiarity with JavaScript/Node.js
-- An API key for an LLM provider (OpenAI, Anthropic, etc.)
-- A sample dataset or domain to model
+> **Historical design draft.** The proposed `llm` services, `save`, `load` and
+> `getEntities` are unavailable in this checkout. These examples are
+> illustrative. No service credentials are needed to run the
+> [first graph](../getting-started/quick-start.md). See the
+> [API design notes](../api/README.md#design-notes) for the current scope.
 
 ## Step 1: Setting Up LLM Integration
 

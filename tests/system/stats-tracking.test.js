@@ -131,7 +131,7 @@ describe('Statistics Tracking in Render Examples', () => {
 
   test.each([
     {
-      scenario: 'Symbol-valued KIF attribute', stage: 'kif', message: 'replace',
+      scenario: 'Symbol-valued KIF attribute', stage: 'kif', message: 'Unsupported KIF attribute',
       files: [['kif/{system}.kif', 'ERROR-kif.txt']]
     },
     {
@@ -140,7 +140,7 @@ describe('Statistics Tracking in Render Examples', () => {
       files: fullBlobFiles
     },
     {
-      scenario: 'Bayesian entity named constructor', stage: 'bayesian', message: 'includes is not a function', optionalWarnings: 1,
+      scenario: 'unsupported Bayesian output format', stage: 'bayesian', message: 'Unsupported output format: unknown', optionalWarnings: 1,
       files: [['bayesian/{system}-bayesian.json', 'ERROR-bayesian.txt']]
     },
     {
@@ -200,7 +200,6 @@ describe('Statistics Tracking in Render Examples', () => {
             switch (scenario) {
               case 'Symbol-valued KIF attribute':
               case 'Symbol-valued attribute in embedded KIF': attributes.detail = Symbol('unrenderable'); break;
-              case 'Bayesian entity named constructor': id = 'constructor'; break;
               case 'Symbol-valued RxInfer entity type': type = Symbol('unrenderable'); break;
               case 'unprintable Full Blob node label': attributes.name = { toString: null }; break;
               case 'BigInt interactive visualization label':
@@ -221,7 +220,17 @@ describe('Statistics Tracking in Render Examples', () => {
             }
           }
           const entity = graph.addEntity(id, type, attributes);
-          graph.store.entities[id] = entity;
+          if (fail && scenario === 'unsupported Bayesian output format') {
+            const exportNetwork = graph.toBayesianNetwork.bind(graph);
+            graph.toBayesianNetwork = options => exportNetwork(
+              options?.outputFormat ? { ...options, outputFormat: 'unknown' } : options
+            );
+          }
+          if (scenario === 'invalid XML character during PNG conversion') {
+            // The template summarizes a system. Use graph labels for this conversion-failure test.
+            const visualize = graph.toVisualization.bind(graph);
+            graph.toVisualization = options => visualize({ ...options, useSystemTemplate: false });
+          }
           if (fail && scenario === 'missing visualization node attributes') entity.attributes = null;
           return graph;
         };
@@ -271,14 +280,14 @@ describe('Statistics Tracking in Render Examples', () => {
           if (scenario === 'Symbol-valued attribute in embedded KIF') {
             const graph = factory('proposed', true)();
             assert.equal(graph.toFullBlob().kif, '');
-            assert.throws(() => graph.toFullBlob({ throwOnError: true }), /embedded KIF export.*replace/);
+            assert.throws(() => graph.toFullBlob({ throwOnError: true }), /embedded KIF export.*Unsupported KIF attribute/);
           }
           if (scenario === 'invalid XML character during PNG conversion') {
             const graph = factory('proposed', true)();
             const fallback = (await graph.toVisualization({ format: 'png' }))['graph.png'];
             assert.ok(Buffer.isBuffer(fallback));
-            assert.ok(fallback.toString().startsWith('<svg '));
-            assert.ok(fallback.toString().includes('UltraLink Graph Visualization'));
+            assert.equal(fallback.readBigUInt64BE(0), 0x89504e470d0a1a0an);
+            assert.deepEqual([fallback.readUInt32BE(16), fallback.readUInt32BE(20)], [1, 1]);
           }
 
           const recovered = await renderSystem('Rerender', factory('recovered'));

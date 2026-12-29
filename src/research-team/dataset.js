@@ -205,16 +205,6 @@ function createResearchTeamSubset(aspect) {
         }
       }
       
-      // Add project-person relationships
-      for (const [entityId, links] of fullDataset.links.entries()) {
-        if (ultralink.entities.has(entityId)) {
-          for (const link of links) {
-            if (ultralink.entities.has(link.target)) {
-              ultralink.addLink(entityId, link.target, link.type);
-            }
-          }
-        }
-      }
       break;
       
     case 'publications':
@@ -226,22 +216,21 @@ function createResearchTeamSubset(aspect) {
         }
       }
       
-      // Add publication-author relationships
-      for (const [entityId, links] of fullDataset.links.entries()) {
-        if (ultralink.entities.has(entityId)) {
-          for (const link of links) {
-            if (ultralink.entities.has(link.target) && link.type === 'authored') {
-              ultralink.addLink(entityId, link.target, link.type);
-            }
-          }
-        }
-      }
       break;
       
     default:
       throw new Error(`Unknown aspect: ${aspect}`);
   }
   
+  if (aspect !== 'people') {
+    for (const { source, target, type, attributes } of fullDataset.relationships.values()) {
+      if (aspect === 'publications' && type !== 'authored') continue;
+      if (ultralink.entities.has(source) && ultralink.entities.has(target)) {
+        ultralink.addLink(source, target, type, attributes);
+      }
+    }
+  }
+
   return ultralink;
 }
 

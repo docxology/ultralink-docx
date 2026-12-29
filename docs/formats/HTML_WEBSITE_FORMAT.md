@@ -53,7 +53,7 @@ graph TD
 
 Each UltraLink entity becomes:
 
-1. An HTML page named after the entity ID (e.g., `saguaro.html`)
+1. An HTML page with a unique filename derived from its ID (e.g., `saguaro.html`)
 2. An entry in the entity list on the main page
 3. A node in the interactive visualization
 4. A JSON data entry for search and dynamic rendering
@@ -69,7 +69,12 @@ UltraLink relationships are represented as:
 
 ## Usage
 
-The HTML Website exporter is implemented in [src/lib/exporters/html-website.js](../../src/lib/exporters/html-website.js) and can be used as follows:
+The [website exporter](../../src/lib/exporters/html-website.js) returns a
+map of filenames to text. Save each entry with its returned path, creating
+the `styles` directory when needed. Entity pages and links use the same
+flat filenames, with `index.html` reserved. The exporter escapes graph
+values for display. Supply only trusted files to `customCSS` and `customJS`,
+which are copied into the site.
 
 ```javascript
 // Basic export to HTML Website
@@ -81,7 +86,7 @@ const customWebsite = ultralink.toHTMLWebsite({
   description: 'Interactive visualization of desert ecosystem relationships',
   theme: 'academic',
   includeSearch: true,
-  includeVisualization: true
+  includeFilters: true
 });
 ```
 
@@ -90,52 +95,22 @@ const customWebsite = ultralink.toHTMLWebsite({
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
 | `title` | String | `'UltraLink Knowledge Graph'` | Website title |
-| `description` | String | `''` | Website description for metadata |
-| `theme` | String | `'default'` | Visual theme (options: 'default', 'dark', 'light', 'academic', 'ocean') |
+| `description` | String | `'Interactive visualization of knowledge graph'` | Description shown on the index |
+| `theme` | String | `'default'` | Visual theme (options: 'default', 'dark', 'academic', 'corporate') |
 | `includeSearch` | Boolean | `true` | Include search functionality |
-| `includeVisualization` | Boolean | `true` | Include interactive graph visualization |
-| `includeVector` | Boolean | `false` | Include vector embeddings for advanced visualizations |
-| `customCSS` | String | `null` | Path to custom CSS file |
-| `customJS` | String | `null` | Path to custom JavaScript file |
-| `customTemplate` | String | `null` | Path to custom HTML template |
-| `favicon` | String | `null` | Path to custom favicon |
+| `includeFilters` | Boolean | `true` | Include entity type filters |
+| `customCSS` | String | optional | Path to a stylesheet |
+| `customJS` | String | optional | Path to a script |
 
 ## Website Structure
 
-The HTML Website export creates the following files:
-
-```
-output/
-└── website/
-    ├── index.html                  # Main page with visualization and entity list
-    ├── entity-pages/
-    │   ├── saguaro.html            # Individual entity page
-    │   ├── kangaroo-rat.html       # Individual entity page
-    │   └── ...                     # More entity pages
-    ├── assets/
-    │   ├── css/
-    │   │   ├── styles.css          # Main stylesheet
-    │   │   └── themes/
-    │   │       ├── default.css     # Default theme
-    │   │       ├── dark.css        # Dark theme
-    │   │       └── ...             # Other themes
-    │   ├── js/
-    │   │   ├── main.js             # Main application logic
-    │   │   ├── visualization.js    # Graph visualization code
-    │   │   ├── search.js           # Search functionality
-    │   │   └── utils.js            # Utility functions
-    │   ├── data/
-    │   │   ├── entities.json       # Entity data
-    │   │   ├── relationships.json  # Relationship data
-    │   │   └── metadata.json       # Website metadata
-    │   └── images/
-    │       ├── logo.svg            # UltraLink logo
-    │       ├── icons/              # UI icons
-    │       └── favicon.ico         # Website favicon
-    └── search.html                 # Search results page
-```
+The academic example produces `index.html`, one `.html` file per entity,
+`styles.css`, `styles/academic.css`, `graph.js`, `d3@7.min.js` and
+`d3-LICENSE.txt`. The optional custom assets use `custom.css` and `custom.js`.
 
 ## Page Examples
+
+The layouts and asset paths below illustrate alternative designs.
 
 ### Main Page (index.html)
 

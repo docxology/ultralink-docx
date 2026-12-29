@@ -6,9 +6,8 @@
  * common visualization issues.
  */
 
-const sharp = require('sharp');
-const fs = require('fs');
-const path = require('path');
+const { escapeXML } = require('../utils');
+const { fallbackPNG } = require('./utils/fallback-png');
 
 /**
  * Enhanced PNG generation from SVG
@@ -25,11 +24,6 @@ const path = require('path');
  */
 async function enhancedSVGtoPNG(svgString, options = {}) {
   try {
-    console.log(`Converting SVG to PNG with options: ${JSON.stringify(options)}`);
-    
-    // Log SVG size for debugging
-    console.log(`SVG string length: ${svgString.length} bytes`);
-    
     // Extract/parse width and height from SVG if not provided in options
     const width = options.width || extractDimensionFromSVG(svgString, 'width') || 1200;
     const height = options.height || extractDimensionFromSVG(svgString, 'height') || 900;
@@ -57,31 +51,19 @@ async function enhancedSVGtoPNG(svgString, options = {}) {
       const systemName = options.systemName || '';
       
       if (systemName && systemName.toLowerCase() === 'pomdp') {
-        console.log("SVG appears to lack visible elements - creating POMDP visualization");
         // For POMDP system, use the POMDP visualization
         styledSvg = createCompletePOMDPVisualization(width, height, options.style || 'default');
       } else {
-        console.log(`SVG appears to lack visible elements - creating sample visualization for ${systemName || 'unknown system'}`);
         // For non-POMDP systems, create a sample visualization using system name
         styledSvg = addSampleVisualizationContent(styledSvg, width, height, systemName);
       }
-    } else {
-      console.log("SVG already contains visible elements");
-    }
-    
-    // For debugging, save the SVG we're about to convert
-    const debugPath = path.join(process.cwd(), 'debug-visualization.svg');
-    try {
-      fs.writeFileSync(debugPath, styledSvg);
-      console.log(`Debug SVG saved to ${debugPath}`);
-    } catch (e) {
-      console.error('Could not save debug SVG:', e);
     }
     
     // Clean up SVG - ensure it has proper XML declaration and namespace
     const cleanSvg = ensureValidSVG(styledSvg);
     
     // Use Sharp to convert SVG to PNG with high quality settings
+    const sharp = require('sharp');
     const pngBuffer = await sharp(Buffer.from(cleanSvg))
       .resize({
         width: width,
@@ -96,23 +78,11 @@ async function enhancedSVGtoPNG(svgString, options = {}) {
       })
       .toBuffer();
     
-    // Log PNG size for debugging
-    console.log(`Generated PNG buffer size: ${pngBuffer.length} bytes`);
-    
-    // Write a debug file for the PNG as well
-    try {
-      fs.writeFileSync(path.join(process.cwd(), 'debug-visualization.png'), pngBuffer);
-    } catch (e) {
-      console.error('Could not save debug PNG:', e);
-    }
-    
     return pngBuffer;
   } catch (error) {
     if (options.throwOnError) throw error;
     console.error('Error in enhancedSVGtoPNG:', error);
-    // Return a proper fallback PNG
-    return createFallbackPNG(options.width || 1200, options.height || 900, 
-      options.message || 'UltraLink Visualization', options.systemName || '');
+    return createFallbackPNG();
   }
 }
 
@@ -691,26 +661,9 @@ function applyStylingToSVG(svgString, style) {
   }
 }
 
-/**
- * Creates a fallback PNG image with a message
- * This function generates a simple PNG image when the standard visualization process fails
- * 
- * @param {number} width - Width of the image
- * @param {number} height - Height of the image
- * @param {string} message - Message to display in the image
- * @param {string} systemName - Name of the system
- * @returns {Promise<Buffer>} - PNG image buffer
- */
-async function createFallbackPNG(width, height, message, systemName) {
-    // Create a simple SVG with the message
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
-    <rect width="100%" height="100%" fill="#f0f0f0" />
-    <text x="50%" y="50%" font-family="Arial" font-size="20" text-anchor="middle">${message}</text>
-    <text x="50%" y="75%" font-family="Arial" font-size="16" text-anchor="middle">System: ${systemName || 'Unknown'}</text>
-    </svg>`;
-    
-  // Return this as a buffer directly for tests
-  return Buffer.from(svg);
+/** @returns {Promise<Buffer>} A valid PNG without relying on the failing renderer. */
+async function createFallbackPNG() {
+  return fallbackPNG();
 }
 
 /**
@@ -738,12 +691,12 @@ function generateFallbackVisualization(format, systemName, width = 800, height =
   
   switch (format) {
     case 'svg':
-      return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="${escapeXML(width)}" height="${escapeXML(height)}">
         <rect width="100%" height="100%" fill="#f0f0f0" />
-        <text x="50%" y="50%" font-family="Arial" font-size="20" text-anchor="middle">Fallback Visualization for ${name}</text>
+        <text x="50%" y="50%" font-family="Arial" font-size="20" text-anchor="middle">Fallback Visualization for ${escapeXML(name)}</text>
       </svg>`;
     case 'png':
-      return Buffer.from(`Fallback PNG for ${name}`);
+      return fallbackPNG();
     default:
       return `Fallback ${format} visualization for ${name}`;
   }

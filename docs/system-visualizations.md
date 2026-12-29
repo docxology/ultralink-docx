@@ -31,31 +31,33 @@ UltraLink includes built-in templates for the following system types:
 
 ### Basic Usage
 
-To generate a system-specific visualization with a templated summary:
+Use the [full graphics installation](getting-started/installation-guide.md).
+Run the following CommonJS example from the checkout root. The built-in
+template contains illustrative summary data. To render the graph's own
+nodes when supplying `systemName`, set `useSystemTemplate: false`.
 
 ```javascript
-const UltraLink = require('ultralink');
+const { UltraLink } = require('.');
+const fs = require('node:fs');
 
-// Create your UltraLink instance
-const ul = new UltraLink();
+async function render() {
+  const graph = new UltraLink();
+  const files = await graph.toVisualization({
+    format: 'png', systemName: 'car', useSystemTemplate: true,
+    width: 1200, height: 900, throwOnError: true
+  });
+  fs.writeFileSync('car.png', files['graph.png']);
+}
 
-// Add your entities and relationships
-// ...
-
-// Generate system-specific visualization
-const result = await ul.toVisualization({
-  format: 'png',
-  systemName: 'neurofeedback',
-  useSystemTemplate: true,
-  width: 1200,
-  height: 900
+render().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
 });
-
-// result will contain a Buffer with the PNG data in 'graph.png'
-// You can write this to a file
-const fs = require('fs');
-fs.writeFileSync('neurofeedback-visualization.png', result['graph.png']);
 ```
+
+Unknown names use the generic template. By default a conversion error
+returns a transparent 1×1 PNG. Use `throwOnError: true` to reject instead.
+Only the caller writes the result to disk.
 
 ### Command-line Usage
 

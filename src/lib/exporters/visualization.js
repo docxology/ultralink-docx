@@ -23,26 +23,19 @@
  * @param {Object} ultralink - UltraLink instance
  * @param {Object} options - Configuration options for the export
  * @param {string} [options.format='svg'] - Output format ('svg', 'png', 'd3', 'cytoscape')
- * @param {string} [options.layout='force-directed'] - Layout algorithm to use
+ * @param {string} [options.layout='force'] - Layout algorithm to use
  * @param {string} [options.style='default'] - Visual styling to apply
  * @param {number} [options.width=800] - Visualization width
  * @param {number} [options.height=600] - Visualization height
+ * @param {string} [options.systemName] - System to summarize in a template
+ * @param {boolean} [options.useSystemTemplate=false] - Render a template for named PNG exports
  * @param {boolean} [options.throwOnError=false] - Surface generation errors instead of returning fallback visualization content
  * @returns {Object} Object containing visualization files
  */
-// Use dynamic import for d3 (ES Module)
-// We'll import d3 dynamically when needed
-const cytoscape = require('cytoscape');
-const path = require('path');
-const fs = require('fs');
-
-// Import our enhanced visualization helpers
-const { 
-  enhancedSVGtoPNG, 
-  createFallbackPNG 
-} = require('./visualization-helpers');
-
-const { generateSystemVisualization } = require('./system-template-visualizer');
+const { enhancedSVGtoPNG, createFallbackPNG } = require('./visualization-helpers');
+const { generateSystemSVG, getSystemTemplate } = require('./system-template-visualizer');
+const { fallbackPNG } = require('./utils/fallback-png');
+const { scriptData } = require('./utils/script-data');
 
 // Helper function to load d3 dynamically
 async function getD3() {
@@ -76,7 +69,7 @@ async function toVisualization(ultralink, options = {}) {
   const width = options.width || 800;
   const height = options.height || 600;
   const systemName = options.systemName || ''; // Capture system name from options
-  const { throwOnError } = options;
+  const { throwOnError, useSystemTemplate } = options;
   
   try {
     const graphData = getGraphData(ultralink);
@@ -88,10 +81,10 @@ async function toVisualization(ultralink, options = {}) {
           return { 'graph.svg': await generateSVG(graphData, { layout, style, width, height }) };
         case 'png':
           const result = {};
-          const pngOptions = { layout, style, width, height, systemName, throwOnError };
+          const pngOptions = { layout, style, width, height, systemName, useSystemTemplate, throwOnError };
           result['graph.png'] = await generatePNG(graphData, pngOptions);
           if (layout === 'radial' || layout === 'grid' || layout === 'cluster') {
-            result[`graph-${layout}.png`] = await generatePNG(graphData, pngOptions);
+            result[`graph-${layout}.png`] = result['graph.png'];
           }
           return result;
         case 'd3':
@@ -176,51 +169,11 @@ function escapeXML(value) {
  */
 async function generatePNG(graphData, options) {
   try {
-    // Check if we should use the system-specific template visualizer
-    if (options.systemName && options.useSystemTemplate) {
-      // Generate system-specific visualization with templated summary
-      const { enhancedSVGtoPNG } = require('./visualization-helpers');
-      const { generateSystemSVG } = require('./system-template-visualizer');
-      
-      // Get correct parameters
-      const width = options.width || 1200;
-      const height = options.height || 900;
-      const layout = options.layout || 'force';
-      const style = options.style || 'default';
-      const systemName = options.systemName;
-      
-      console.log(`Generating system-specific visualization for ${systemName} with layout ${layout} and style ${style}`);
-      
-      // Generate the system-specific SVG first
-      const svgString = generateSystemSVG(
-        systemName,
-        null, // Let the function lookup the template
-        width,
-        height,
-        layout,
-        style
-      );
-      
-      // Convert SVG to PNG directly without writing temp files
-      const pngBuffer = await enhancedSVGtoPNG(svgString, {
-        width: width,
-        height: height,
-        density: 300,
-        message: 'UltraLink Graph Visualization',
-        style: style,
-        layout: layout,
-        systemName: systemName,
-        throwOnError: options.throwOnError
-      });
-      
-      return pngBuffer;
-    }
-    
-    // If not using system template, use the standard approach
-    // Generate SVG first
-    const svgString = await generateSVG(graphData, options);
-    
-    // Convert SVG to PNG using our enhanced function
+    const { systemName, width, height, layout, style } = options;
+    const svgString = systemName && options.useSystemTemplate
+      ? generateSystemSVG(systemName, getSystemTemplate(systemName), width, height, layout, style)
+      : await generateSVG(graphData, options);
+
     return await enhancedSVGtoPNG(svgString, {
       width: options.width || 800,
       height: options.height || 600,
@@ -234,12 +187,7 @@ async function generatePNG(graphData, options) {
   } catch (error) {
     if (options.throwOnError) throw error;
     console.error('Error generating PNG:', error);
-    // Create a proper fallback PNG with a descriptive message
-    return await createFallbackPNG(
-      options.width || 800, 
-      options.height || 600, 
-      `UltraLink Visualization (${options.style || 'default'} style, ${options.layout || 'force'} layout)`
-    );
+    return createFallbackPNG();
   }
 }
 
@@ -284,7 +232,7 @@ async function generateD3(graphData, options) {
   
   try {
     // Create a JSON representation of the graph data
-    const graphDataJSON = JSON.stringify(graphData, null, 2);
+    const graphDataJSON = scriptData(graphData, 2);
     
     // Create HTML template with D3.js code
     const html = `<!DOCTYPE html>
@@ -310,7 +258,7 @@ async function generateD3(graphData, options) {
       .append('svg')
       .attr('width', '100%')
       .attr('height', '100%')
-      .attr('viewBox', [0, 0, ${width}, ${height}]);
+      .attr('viewBox', [0, 0, ${Number(width)}, ${Number(height)}]);
       
     // Add background
     svg.append('rect')
@@ -412,7 +360,7 @@ async function generateD3(graphData, options) {
 <body>
   <div id="error" style="text-align: center; margin-top: 100px;">
     <h1>Visualization Error</h1>
-    <p>${error.message || 'Unknown error'}</p>
+    <p>${escapeXML(error.message || 'Unknown error')}</p>
   </div>
 </body>
 </html>`;
@@ -477,7 +425,7 @@ function generateCytoscape(graphData, options) {
   <script>
     const cy = cytoscape({
       container: document.getElementById('cy'),
-      elements: ${JSON.stringify(elements)},
+      elements: ${scriptData(elements)},
       style: [
         {
           selector: 'node',
@@ -546,7 +494,8 @@ function escapeXml(unsafe) {
  * @returns {Object} Fallback visualization content
  */
 function generateFallbackVisualization(format, name, width, height) {
-  const fallbackSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
+  name = escapeXML(name);
+  const fallbackSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="${escapeXML(width)}" height="${escapeXML(height)}">
     <style>
       text { font-family: sans-serif; }
       .title { font-size: 24px; fill: #333; }
@@ -562,7 +511,7 @@ function generateFallbackVisualization(format, name, width, height) {
       return { 'graph.svg': fallbackSVG };
     case 'png':
       // Return 1x1 transparent PNG as fallback
-      return { 'graph.png': Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==', 'base64') };
+      return { 'graph.png': fallbackPNG() };
     case 'd3':
       const fallbackD3 = `<!DOCTYPE html>
 <html>

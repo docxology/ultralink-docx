@@ -74,7 +74,7 @@ describe('E2E: Render Examples Script', () => {
             assert.deepEqual(fs.readFileSync(path.join(dir, filename)), Buffer.from(content), filename);
           }
           assert.match(fs.readFileSync(path.join(dir, 'index.md'), 'utf8'), /\\[\\[pomdp_model\\]\\]/);
-          assert.match(fs.readFileSync(path.join(dir, 'pomdp_model.md'), 'utf8'), /^id: pomdp_model$/m);
+          assert.match(fs.readFileSync(path.join(dir, 'pomdp_model.md'), 'utf8'), /^id: "pomdp_model"$/m);
         });
       `);
     });
@@ -121,15 +121,18 @@ describe('E2E: Render Examples Script', () => {
         const create = fixture.createPOMDPDataset;
         fixture.createPOMDPDataset = () => {
           const graph = create();
-          // The standalone renderer supplies a system name; only the embedded export
-          // autodetects it from the legacy store and reads the malformed type.
-          graph.store.entities.pomdp_model = { id: 'pomdp_model', type: 42 };
+          // Only the embedded export omits the explicit system name.
+          const exportNetwork = graph.toBayesianNetwork.bind(graph);
+          graph.toBayesianNetwork = options => {
+            if (!options?.systemName) return exportNetwork({ outputFormat: 'unknown' });
+            return exportNetwork(options);
+          };
           return graph;
         };
       `);
       await expect(runNode('--require', preload, renderer)).rejects.toMatchObject({
         code: 1,
-        stderr: expect.stringMatching(/POMDP \[full-blob\]:.*embedded Bayesian Network export.*split.*\n.*Rendering incomplete for POMDP/),
+        stderr: expect.stringMatching(/POMDP \[full-blob\]:.*embedded Bayesian Network export.*Unsupported output format: unknown.*\n.*Rendering incomplete for POMDP/),
         stdout: expect.not.stringContaining('RENDERING COMPLETE')
       });
       expect(fs.readFileSync(blobPath)).toEqual(before);

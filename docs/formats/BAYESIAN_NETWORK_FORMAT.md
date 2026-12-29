@@ -10,17 +10,47 @@ This document details the Bayesian Network rendering target for UltraLink, its s
 
 ## Overview
 
-The Bayesian Network export transforms UltraLink knowledge graphs into probabilistic graphical models, enabling causal reasoning, inference under uncertainty, and probabilistic analysis. This format represents entities as random variables and relationships as conditional dependencies, with conditional probability tables (CPTs) capturing the probabilistic relationships.
+The [exporter](../../src/lib/exporters/bayesian-network.js) combines system
+variables with the current graph. Each distinct entity ID appears once.
+Relationships supply directed parent-to-child dependencies. Repeated links
+between the same endpoints contribute one dependency.
 
-### Key Features
+## Usage
 
-- **Probabilistic Representation**: Entities and relationships represented with probabilities
-- **Causal Reasoning**: Support for causal inference and reasoning under uncertainty
-- **Multiple Export Formats**: Support for JSON and BIF (Bayesian Interchange Format)
-- **Conditional Dependencies**: Explicit modeling of conditional relationships
-- **Compatibility**: Works with popular Bayesian network tools and libraries
-- **Inferential Capabilities**: Enables answering what-if questions and making predictions
-- **Uncertainty Modeling**: Represents degrees of belief and confidence levels
+```javascript
+const network = ultralink.toBayesianNetwork();
+const xml = ultralink.toBayesianNetwork({ outputFormat: 'bif', systemName: 'ResearchTeam' });
+```
+
+The default `outputFormat: 'json'` returns an object. Set `systemName` to
+select a template explicitly or omit it to infer the system from the graph.
+Only the selected template contributes default dependencies. For example,
+`Generic` adds no edges between `battery` and `electrical_system`. Selecting
+`Car` adds the battery as a parent when both variables are present.
+
+- `metadata` stores the system type and timestamp.
+- `nodes` contains `id`, `type`, `outcomes` and `comment` for each variable.
+- `edges` contains one `{ source, target, probabilities }` per parent. Edges
+  with the same child share its conditional table in memory. Serialization
+  writes a copy on every edge, including in Full Blob.
+- `outputFormat: 'bif'` returns XMLBIF 0.3 with an escaped network `NAME`,
+  `nature` variables, descriptions in `PROPERTY` elements and one
+  `DEFINITION` per variable, including every corresponding `GIVEN` parent.
+  Names containing characters forbidden by XML 1.0 raise `TypeError`.
+
+Each export allows up to 65,536 expanded conditional rows across the graph,
+in variable order. A child with 12 binary parents uses 4,096 rows in XMLBIF
+and 49,152 in JSON because of the 12 copies. When a table would exceed the
+remaining budget, JSON retains all its edges and sets `constant: true` on
+each. Its single row applies to every parent combination. Priors and compact
+rows do not use the expansion budget. XMLBIF requires all rows explicitly
+and raises `RangeError` if the table cannot fit.
+
+The probabilities are illustrative. Templates supply fixed weights, and
+additional graph variables use uniform weights. Check acyclicity and supply
+validated probabilities before using a model for inference.
+
+The remaining diagrams, examples and integrations describe possible modeling approaches beyond the shipped interface.
 
 ## Data Model Mapping
 
@@ -67,44 +97,9 @@ UltraLink relationships become edges (conditional dependencies) in the Bayesian 
 3. Strength of influence encoded in conditional probability tables
 4. Optional meta-information about the dependency type
 
-## Usage
-
-The Bayesian Network exporter is implemented in [src/lib/exporters/bayesian-network.js](../../src/lib/exporters/bayesian-network.js) and can be used as follows:
-
-```javascript
-// Basic export to Bayesian Network
-const bayesianNetwork = ultralink.toBayesianNetwork();
-
-// Export with specific options
-const customBayesianNetwork = ultralink.toBayesianNetwork({
-  outputFormat: 'bif',  // Options: 'json', 'bif'
-  includeParameters: true,
-  nodeTypeMapping: {
-    'person': 'discrete',
-    'event': 'discrete'
-  },
-  defaultStates: {
-    'default': ['true', 'false'],
-    'event': ['occurred', 'not_occurred'],
-    'person': ['present', 'absent']
-  }
-});
-```
-
-### Export Options
-
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `outputFormat` | String | `'json'` | Output format: 'json' or 'bif' (Bayesian Interchange Format) |
-| `includeParameters` | Boolean | `true` | Include parameter estimation details |
-| `nodeTypeMapping` | Object | `{}` | Map entity types to node types |
-| `defaultStates` | Object | `{}` | Default states for different node types |
-| `includeMetadata` | Boolean | `true` | Include metadata in the output |
-| `inferProbabilities` | Boolean | `true` | Automatically infer probabilities from data |
-| `stateMapping` | Function | `null` | Custom function for mapping attributes to states |
-| `probabilityFunction` | Function | `null` | Custom function for calculating probabilities |
-
 ## Output Formats
+
+These conceptual examples use alternative schemas.
 
 ### JSON Format
 
@@ -202,14 +197,14 @@ The BIF output provides an XML-based format widely used in Bayesian network tool
 <NETWORK>
 <NAME>Desert Ecosystem</NAME>
 
-<VARIABLE TYPE="discrete">
+<VARIABLE TYPE="nature">
     <NAME>saguaro</NAME>
     <OUTCOME>true</OUTCOME>
     <OUTCOME>false</OUTCOME>
     <PROPERTY>type = organism</PROPERTY>
 </VARIABLE>
 
-<VARIABLE TYPE="discrete">
+<VARIABLE TYPE="nature">
     <NAME>aridity</NAME>
     <OUTCOME>high</OUTCOME>
     <OUTCOME>medium</OUTCOME>
@@ -217,7 +212,7 @@ The BIF output provides an XML-based format widely used in Bayesian network tool
     <PROPERTY>type = environmental_factor</PROPERTY>
 </VARIABLE>
 
-<VARIABLE TYPE="discrete">
+<VARIABLE TYPE="nature">
     <NAME>saguaro_survival</NAME>
     <OUTCOME>high</OUTCOME>
     <OUTCOME>medium</OUTCOME>
@@ -225,7 +220,7 @@ The BIF output provides an XML-based format widely used in Bayesian network tool
     <PROPERTY>type = outcome</PROPERTY>
 </VARIABLE>
 
-<VARIABLE TYPE="discrete">
+<VARIABLE TYPE="nature">
     <NAME>ecosystem_health</NAME>
     <OUTCOME>good</OUTCOME>
     <OUTCOME>fair</OUTCOME>
@@ -354,11 +349,11 @@ The exported Bayesian networks can be used with various tools:
 ### Python with pgmpy
 
 ```python
-from pgmpy.readwrite import BIFReader
+from pgmpy.readwrite import XMLBIFReader
 from pgmpy.inference import VariableElimination
 
 # Load the Bayesian network from BIF file
-reader = BIFReader("desert-ecosystem.bif")
+reader = XMLBIFReader("desert-ecosystem.bif")
 model = reader.get_model()
 
 # Set up inference algorithm

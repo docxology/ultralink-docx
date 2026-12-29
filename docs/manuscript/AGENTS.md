@@ -8,7 +8,7 @@ When editing the evidence or methods, run the local redwood and grove
 fixture in the [graph walkthrough](../getting-started/quick-start.md).
 Check that JSON, GraphML, and CSV each preserve two entities and the
 directed `grows_at` edge. Record the Node runtime and keep claims within
-the measured scope described in [Limits and reuse](04_limits.md).
+the measured scope described in [Limits and reuse](06_limits.md).
 
 Follow the [pinned build](../manuscript-build.md) in a disposable checkout.
 Run the render and validation stages, then review both PDF and HTML for

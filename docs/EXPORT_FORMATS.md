@@ -142,26 +142,13 @@ alan-turing_studied_at_cambridge,alan-turing,cambridge,studied_at,1931-1934,2023
 
 ## GraphML Format
 
-GraphML is an XML-based file format for graphs, supported by many graph visualization and analysis tools.
+[GraphML](formats/GRAPHML_FORMAT.md) uses separate key IDs for structural
+types and any user attributes named `type`. The exporter returns XML text.
 
 ### Usage
 
 ```javascript
-const graphmlOutput = ultralink.toGraphML(options);
-```
-
-### Options
-
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `includeAttributes` | boolean | `true` | Whether to include entity and relationship attributes |
-| `includeMetadata` | boolean | `false` | Whether to include metadata |
-| `prettyPrint` | boolean | `true` | Whether to format the XML with indentation |
-
-### Example
-
-```javascript
-const graphmlOutput = ultralink.toGraphML({ includeAttributes: true });
+const graphmlOutput = ultralink.toGraphML();
 fs.writeFileSync('knowledge-graph.graphml', graphmlOutput);
 ```
 
@@ -173,7 +160,7 @@ fs.writeFileSync('knowledge-graph.graphml', graphmlOutput);
   <key id="type" for="node" attr.name="type" attr.type="string"/>
   <key id="name" for="node" attr.name="name" attr.type="string"/>
   <key id="birthDate" for="node" attr.name="birthDate" attr.type="string"/>
-  <key id="relationshipType" for="edge" attr.name="type" attr.type="string"/>
+  <key id="relationship_type" for="edge" attr.name="type" attr.type="string"/>
   <key id="years" for="edge" attr.name="years" attr.type="string"/>
   <graph id="G" edgedefault="directed">
     <node id="alan-turing">
@@ -185,8 +172,8 @@ fs.writeFileSync('knowledge-graph.graphml', graphmlOutput);
       <data key="type">institution</data>
       <data key="name">University of Cambridge</data>
     </node>
-    <edge id="alan-turing_studied_at_cambridge" source="alan-turing" target="cambridge">
-      <data key="relationshipType">studied_at</data>
+    <edge source="alan-turing" target="cambridge">
+      <data key="relationship_type">studied_at</data>
       <data key="years">1931-1934</data>
     </edge>
   </graph>
@@ -202,119 +189,26 @@ fs.writeFileSync('knowledge-graph.graphml', graphmlOutput);
 
 ## Obsidian Format
 
-The Obsidian format exports your knowledge graph as a set of interconnected Markdown files for use with the Obsidian knowledge management system.
-
-### Usage
-
-```javascript
-const obsidianOutput = ultralink.toObsidian(options);
-```
-
-### Options
-
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `backlinks` | boolean | `true` | Whether to include backlinks sections |
-| `includeFrontMatter` | boolean | `true` | Whether to include YAML front matter |
-| `includeTags` | boolean | `true` | Whether to include entity types as tags |
-| `template` | string | null | Custom template for entity pages |
-
-### Example
+The [Obsidian exporter](formats/OBSIDIAN_FORMAT.md) returns a map of
+Markdown filenames to contents, including `index.md`. Every note contains
+quoted `type` and `id` fields in its YAML frontmatter. Outgoing links and
+backlinks point to the assigned filenames, even when IDs collide by case.
+The options `backlinks`, `includeMetadata`, `includeAttributes` and
+`includeRelationships` all default to `true`.
 
 ```javascript
-const obsidianOutput = ultralink.toObsidian({ 
-  backlinks: true,
-  includeFrontMatter: true 
-});
-
-// Create directory for Obsidian vault
-const obsidianDir = path.join(__dirname, 'knowledge-base');
-fs.mkdirSync(obsidianDir, { recursive: true });
-
-// Write files
-Object.entries(obsidianOutput).forEach(([id, content]) => {
-  fs.writeFileSync(path.join(obsidianDir, `${id}.md`), content);
-});
+const vault = path.join(__dirname, 'knowledge-base');
+fs.mkdirSync(vault, { recursive: true });
+for (const [filename, content] of Object.entries(ultralink.toObsidian())) {
+  fs.writeFileSync(path.join(vault, filename), content, { encoding: 'utf8', flag: 'wx' });
+}
 ```
-
-### Output Format
-
-#### Alan Turing.md
-```markdown
----
-type: person
-created: 2023-09-01T12:34:56Z
-modified: 2023-09-01T12:34:56Z
-tags: [person, mathematician]
----
-
-# Alan Turing
-
-- **Birth Date**: June 23, 1912
-- **Occupation**: Mathematician
-
-## Relationships
-
-- Studied at [[Cambridge]] (1931-1934)
-
-## Attributes
-
-- **name**: Alan Turing
-- **birthDate**: 1912-06-23
-- **occupation**: Mathematician
-```
-
-#### Cambridge.md
-```markdown
----
-type: institution
-created: 2023-09-01T12:34:57Z
-modified: 2023-09-01T12:34:57Z
-tags: [institution]
----
-
-# Cambridge
-
-## Relationships
-
-## Backlinks
-
-- [[Alan Turing]] studied at Cambridge (1931-1934)
-
-## Attributes
-
-- **name**: University of Cambridge
-```
-
-### Common Applications
-
-- Personal knowledge management
-- Research notes
-- Project documentation
-- Study materials
-- Zettelkasten method
 
 ## HTML Website Format
 
-The HTML Website format exports your knowledge graph as an interactive, browsable website.
-
-### Usage
-
-```javascript
-const htmlOutput = ultralink.toHTMLWebsite(options);
-```
-
-### Options
-
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `title` | string | `'Knowledge Graph'` | Website title |
-| `description` | string | `''` | Website description |
-| `theme` | string | `'light'` | Website theme (`'light'` or `'dark'`) |
-| `includeSearch` | boolean | `true` | Whether to include search functionality |
-| `includeVisualization` | boolean | `true` | Whether to include an interactive visualization |
-| `customCSS` | string | `''` | Custom CSS to include |
-| `customJS` | string | `''` | Custom JavaScript to include |
+The [website exporter](formats/HTML_WEBSITE_FORMAT.md) returns a filename
+map for a standalone website. Use a fresh output directory and keep the
+returned paths, including subdirectories for theme assets.
 
 ### Example
 
@@ -323,7 +217,7 @@ const htmlOutput = ultralink.toHTMLWebsite({
   title: 'Research Knowledge Base',
   description: 'An interactive knowledge base of research topics and connections',
   theme: 'dark',
-  includeVisualization: true
+  includeSearch: true
 });
 
 // Create directory for website
@@ -332,7 +226,9 @@ fs.mkdirSync(websiteDir, { recursive: true });
 
 // Write files
 Object.entries(htmlOutput).forEach(([filename, content]) => {
-  fs.writeFileSync(path.join(websiteDir, filename), content);
+  const file = path.join(websiteDir, filename);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, content, { encoding: 'utf8', flag: 'wx' });
 });
 ```
 
@@ -356,50 +252,14 @@ The HTML Website export produces multiple files:
 
 ## KIF Format
 
-The Knowledge Interchange Format (KIF) exports your knowledge graph in a standardized logical format for knowledge representation.
-
-### Usage
-
-```javascript
-const kifOutput = ultralink.toKIF(options);
-```
-
-### Options
-
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `includeMetaKnowledge` | boolean | `true` | Whether to include meta-knowledge |
-| `includeFunctions` | boolean | `true` | Whether to include functions |
-| `includeRules` | boolean | `false` | Whether to include inference rules |
-
-### Example
+The [KIF exporter](formats/KIF_FORMAT.md) returns text. It quotes compound
+IDs and types, assigns distinct symbols to predicates with delimiters or
+reserved names, and omits undefined attributes. The options
+`includeMeta`, `includeFunctions` and `includeRules` all default to `true`.
 
 ```javascript
-const kifOutput = ultralink.toKIF({ 
-  includeMetaKnowledge: true,
-  includeFunctions: true
-});
+const kifOutput = ultralink.toKIF({ includeFunctions: false, includeRules: false });
 fs.writeFileSync('knowledge-graph.kif', kifOutput);
-```
-
-### Output Format
-
-```lisp
-;; UltraLink Knowledge Graph in KIF Format
-;; Generated: 2023-09-01T15:30:00Z
-
-(defrelation studied_at (?person ?institution) :=> (and (person ?person) (institution ?institution)))
-
-(instance Alan-Turing person)
-(attribute Alan-Turing name "Alan Turing")
-(attribute Alan-Turing birthDate "1912-06-23")
-(attribute Alan-Turing occupation "Mathematician")
-
-(instance Cambridge institution)
-(attribute Cambridge name "University of Cambridge")
-
-(studied_at Alan-Turing Cambridge)
-(attribute studied_at-1 years "1931-1934")
 ```
 
 ### Common Applications
@@ -412,110 +272,17 @@ fs.writeFileSync('knowledge-graph.kif', kifOutput);
 
 ## Bayesian Network Format
 
-The Bayesian Network format exports your knowledge graph as a probabilistic model, supporting both JSON and BIF formats.
-
-### Usage
-
-```javascript
-const bayesianOutput = ultralink.toBayesianNetwork(options);
-```
-
-### Options
-
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `format` | string | `'json'` | Output format (`'json'` or `'bif'`) |
-| `includeMetadata` | boolean | `true` | Whether to include metadata |
-| `computeProbabilities` | boolean | `true` | Whether to compute conditional probabilities |
-
-### Example
+The [Bayesian network exporter](formats/BAYESIAN_NETWORK_FORMAT.md) returns
+an object with `metadata`, `nodes` and directed `edges` by default. Each parent
+points to its child. Set `outputFormat: 'bif'` for XML with one definition
+per variable. The optional `systemName` selects the system template.
+Probabilities are illustrative. The format guide explains table size limits.
 
 ```javascript
-const bayesianOutput = ultralink.toBayesianNetwork({ 
-  format: 'bif',
-  computeProbabilities: true
-});
-fs.writeFileSync('bayesian-network.bif', bayesianOutput);
+const network = ultralink.toBayesianNetwork();
+const xml = ultralink.toBayesianNetwork({ outputFormat: 'bif' });
+fs.writeFileSync('bayesian-network.bif', xml);
 ```
-
-### Output Format
-
-#### JSON Format
-```json
-{
-  "metadata": {
-    "type": "BayesianNetwork",
-    "version": "1.0.0"
-  },
-  "nodes": [
-    {
-      "id": "alan-turing",
-      "name": "Alan Turing",
-      "type": "person",
-      "states": ["present", "absent"],
-      "probability": [0.5, 0.5]
-    },
-    {
-      "id": "cambridge",
-      "name": "Cambridge",
-      "type": "institution",
-      "states": ["present", "absent"],
-      "probability": [0.5, 0.5]
-    }
-  ],
-  "edges": [
-    {
-      "source": "alan-turing",
-      "target": "cambridge",
-      "relationship": "studied_at",
-      "cpt": [
-        {
-          "when": { "alan-turing": "present" },
-          "then": { "cambridge": ["0.9", "0.1"] }
-        },
-        {
-          "when": { "alan-turing": "absent" },
-          "then": { "cambridge": ["0.5", "0.5"] }
-        }
-      ]
-    }
-  ]
-}
-```
-
-#### BIF Format
-```
-network knowledge_graph {
-  property version 1.0;
-}
-
-variable alan_turing {
-  type discrete[2] { present, absent };
-  property entity_type "person";
-}
-
-variable cambridge {
-  type discrete[2] { present, absent };
-  property entity_type "institution";
-}
-
-probability ( alan_turing ) {
-  table 0.5, 0.5;
-}
-
-probability ( cambridge | alan_turing ) {
-  (present) 0.9, 0.1;
-  (absent) 0.5, 0.5;
-}
-```
-
-### Common Applications
-
-- Probabilistic reasoning
-- Machine learning models
-- Decision support systems
-- Risk analysis
-- Predictive analytics
 
 ## RxInfer Format
 

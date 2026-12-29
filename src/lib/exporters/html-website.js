@@ -7,6 +7,9 @@
 
 const fs = require('fs');
 const path = require('path');
+const { escapeXML } = require('../utils');
+const { entityFileStems, entityPageHref } = require('./utils/entity-files');
+const { scriptData } = require('./utils/script-data');
 
 let d3Assets;
 
@@ -85,6 +88,7 @@ function toHTMLWebsite(ultralink, options = {}) {
   if (files[themePath]) stylesheets.push(themePath);
   if (customCSS) stylesheets.push('custom.css');
   const assets = {
+    stems: entityFileStems(ultralink.entities),
     styles: stylesheets.map(file => `<link rel="stylesheet" href="${file}">`).join('\n  '),
     customScript: customJS ? '<script src="custom.js"></script>' : ''
   };
@@ -93,7 +97,7 @@ function toHTMLWebsite(ultralink, options = {}) {
   const entities = Array.from(ultralink.entities.values());
   entities.forEach(entity => {
     const entityHtml = generateEntityPage(entity, ultralink, options, assets);
-    files[`${entity.id}.html`] = entityHtml;
+    files[`${assets.stems.get(entity.id)}.html`] = entityHtml;
   });
   
   // Generate index page
@@ -608,6 +612,11 @@ function generateDarkCSS() {
   `;
 }
 
+function attributeValue(value) {
+  if (typeof value === 'symbol') throw new TypeError('Cannot render a Symbol as an HTML attribute value');
+  return escapeXML(value);
+}
+
 function generateEntityPage(entity, ultralink, options, assets) {
   const { title = 'UltraLink Knowledge Graph' } = options;
   const name = entity.attributes.name || entity.attributes.title || entity.id;
@@ -618,7 +627,7 @@ function generateEntityPage(entity, ultralink, options, assets) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${name} - ${title}</title>
+  <title>${escapeXML(name)} - ${escapeXML(title)}</title>
   ${assets.styles}
   <style>
     .attribute-table th {
@@ -628,7 +637,7 @@ function generateEntityPage(entity, ultralink, options, assets) {
 </head>
 <body>
   <header>
-    <h1>${name}</h1>
+    <h1>${escapeXML(name)}</h1>
     <nav>
       <a href="index.html">Home</a>
       <a href="#" onclick="window.history.back()">Back</a>
@@ -642,25 +651,25 @@ function generateEntityPage(entity, ultralink, options, assets) {
       <table class="attribute-table">
         <tr>
           <th>ID</th>
-          <td>${entity.id}</td>
+          <td>${escapeXML(entity.id)}</td>
         </tr>
         <tr>
           <th>Type</th>
-          <td>${entity.type}</td>
+          <td>${escapeXML(entity.type)}</td>
         </tr>
         ${Object.entries(entity.attributes || {})
           .filter(([key]) => key !== 'name' && key !== 'title')
           .map(([key, value]) => `
             <tr>
-              <th>${key}</th>
-              <td>${value}</td>
+              <th>${escapeXML(key)}</th>
+              <td>${attributeValue(value)}</td>
             </tr>
           `).join('')}
       </table>
       </div>
     </section>
     
-    ${generateRelationshipsSection(entity, ultralink)}
+    ${generateRelationshipsSection(entity, ultralink, assets.stems)}
   </main>
   
   <footer>
@@ -671,7 +680,7 @@ function generateEntityPage(entity, ultralink, options, assets) {
 </html>`;
 }
 
-function generateRelationshipsSection(entity, ultralink) {
+function generateRelationshipsSection(entity, ultralink, stems) {
   const outgoing = Array.from(ultralink.relationships.values())
     .filter(rel => rel.source === entity.id);
   
@@ -684,42 +693,33 @@ function generateRelationshipsSection(entity, ultralink) {
       
       ${outgoing.length > 0 ? `
         <h3>Outgoing Relationships</h3>
-        ${outgoing.map(rel => generateRelationshipItem(rel, ultralink, 'outgoing')).join('')}
+        ${outgoing.map(rel => generateRelationshipItem(rel, ultralink, 'outgoing', stems)).join('')}
       ` : ''}
       
       ${incoming.length > 0 ? `
         <h3>Incoming Relationships</h3>
-        ${incoming.map(rel => generateRelationshipItem(rel, ultralink, 'incoming')).join('')}
+        ${incoming.map(rel => generateRelationshipItem(rel, ultralink, 'incoming', stems)).join('')}
       ` : ''}
     </section>`;
 }
 
-function entityPageHref(id) {
-  return `${String(id).split('/').map(encodeURIComponent).join('/')}.html`;
-}
-
-function escapeAttribute(value) {
-  return String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;')
-    .replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
-
-function generateRelationshipItem(rel, ultralink, direction) {
+function generateRelationshipItem(rel, ultralink, direction, stems) {
   const otherEntityId = direction === 'outgoing' ? rel.target : rel.source;
   const otherEntity = ultralink.entities.get(otherEntityId);
   const otherName = otherEntity?.attributes?.name || otherEntity?.attributes?.title || otherEntityId;
-  const otherHref = entityPageHref(otherEntityId);
+  const otherHref = entityPageHref(stems, otherEntityId);
   
   return `
     <div class="relationship-item">
       ${direction === 'outgoing' ? 
-        `<strong>${rel.type}</strong> → <a href="${otherHref}">${otherName}</a>` :
-        `<a href="${otherHref}">${otherName}</a> → <strong>${rel.type}</strong>`}
+        `<strong>${escapeXML(rel.type)}</strong> → <a href="${otherHref}">${escapeXML(otherName)}</a>` :
+        `<a href="${otherHref}">${escapeXML(otherName)}</a> → <strong>${escapeXML(rel.type)}</strong>`}
       
       ${Object.keys(rel.attributes || {}).length > 0 ? `
         <div class="relationship-attributes">
           ${Object.entries(rel.attributes)
             .map(([key, value]) => `
-              <div><strong>${key}:</strong> ${value}</div>
+              <div><strong>${escapeXML(key)}:</strong> ${attributeValue(value)}</div>
             `).join('')}
         </div>
       ` : ''}
@@ -739,21 +739,21 @@ function generateIndexPage(ultralink, options, assets) {
   const relationshipCount = ultralink.relationships.size;
   
   // Generate entity type list HTML
-  const entityTypesList = generateEntityTypesList(ultralink);
+  const entityTypesList = generateEntityTypesList(ultralink, assets.stems);
   
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${title}</title>
+  <title>${escapeXML(title)}</title>
   ${assets.styles}
   <script src="d3@7.min.js"></script>
 </head>
 <body>
   <header>
-    <h1>${title}</h1>
-    <p>${description}</p>
+    <h1>${escapeXML(title)}</h1>
+    <p>${escapeXML(description)}</p>
     <nav>
       <a href="index.html" class="active">Home</a>
     </nav>
@@ -796,8 +796,8 @@ function generateIndexPage(ultralink, options, assets) {
 </html>`;
 }
 
-function generateEntityTypesList(ultralink) {
-  const entityTypes = {};
+function generateEntityTypesList(ultralink, stems) {
+  const entityTypes = Object.create(null);
   for (const entity of ultralink.entities.values()) {
     if (!entityTypes[entity.type]) {
       entityTypes[entity.type] = [];
@@ -809,12 +809,12 @@ function generateEntityTypesList(ultralink) {
     <div class="entity-type-list">
       ${Object.entries(entityTypes).map(([type, entities]) => `
         <div class="entity-type-group">
-          <h3>${type} (${entities.length})</h3>
+          <h3>${escapeXML(type)} (${entities.length})</h3>
           <div class="entity-list">
             ${entities.map(entity => `
-              <div class="entity-item" data-entity-id="${escapeAttribute(entity.id)}">
-                <a href="${entityPageHref(entity.id)}">
-                  ${entity.attributes.name || entity.attributes.title || entity.id}
+              <div class="entity-item" data-entity-id="${escapeXML(entity.id)}">
+                <a href="${entityPageHref(stems, entity.id)}">
+                  ${escapeXML(entity.attributes.name || entity.attributes.title || entity.id)}
                 </a>
               </div>
             `).join('')}
@@ -832,7 +832,7 @@ function generateVisualizationScript(ultralink) {
     source, target, type, attributes
   }));
 
-  const dataString = JSON.stringify({ nodes, links }, null, 2);
+  const dataString = scriptData({ nodes, links }, 2);
 
   return `// Graph visualization data
 const data = ${dataString};
@@ -851,7 +851,7 @@ function getColorByType(type) {
     default: '#9E9E9E'     // Grey
   };
   
-  return colors[type] || colors.default;
+  return Object.hasOwn(colors, type) ? colors[type] : colors.default;
 }
 
 function appendSearchFields(value, fields) {

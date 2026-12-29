@@ -192,8 +192,9 @@ describe('HTML Website Visualization Tests', () => {
       const [result, unexpected] = search(dom.window, id);
       expect(unexpected).toBeUndefined();
       expect(result.textContent.trim()).toBe('Design Draft');
-      const detailPath = path.join(tempDir, `${id}.html`);
-      expect(fileURLToPath(result.href)).toBe(detailPath);
+      const detailPath = fileURLToPath(result.href);
+      expect(path.dirname(detailPath)).toBe(tempDir);
+      expect(path.basename(detailPath)).not.toContain('"');
       expect(fs.readFileSync(detailPath, 'utf8')).toContain('<h1>Design Draft</h1>');
       expect(search(dom.window, 'NOT IN GRAPH')).toEqual([]);
 

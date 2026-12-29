@@ -66,9 +66,11 @@ UltraLink relationships are represented as wiki-links between notes, with:
 ## Usage
 
 The [Obsidian exporter](../../src/lib/exporters/obsidian.js) returns an object
-keyed by filename: entity notes named `<entity-id>.md` and the generated
-`index.md`. Reserve the entity ID `index` in any case (`Index`, `INDEX`, and
-so on). The exporter does not write files.
+keyed by filename. It reserves `index.md` and assigns a unique, flat `.md`
+filename to each entity. Simple IDs such as `saguaro` produce `saguaro.md`.
+Unsafe characters, long IDs and case collisions can change the filename.
+The index, links and backlinks all use the assigned names. Quoted YAML
+strings preserve the original IDs and types.
 
 ```javascript
 // Basic export to Obsidian
@@ -78,26 +80,13 @@ const obsidian = ultralink.toObsidian();
 const outgoingOnly = ultralink.toObsidian({ backlinks: false });
 ```
 
-To save the default export, use the returned filenames as-is; they already
-end in `.md`. Use trusted, filesystem-safe entity IDs with no path separators,
-and write into a fresh vault directory you control.
-
-The save step checks IDs before creating the vault: their normalized lowercase
-forms must be distinct, and none may be `index`. Each file is created
-exclusively, so a filesystem-level alias cannot replace an existing note.
+Write the returned filenames unchanged to a fresh directory you control.
+Exclusive creation protects existing files. Review the Markdown body before
+opening notes from unfamiliar sources with third-party plugins.
 
 ```javascript
 const fs = require('node:fs');
 const path = require('node:path');
-
-const noteIds = new Set(['index']);
-for (const { id } of ultralink.findEntities()) {
-  const key = String(id).normalize('NFC').toLowerCase();
-  if (noteIds.has(key)) {
-    throw new Error(`Cannot save Obsidian note "${id}": choose an ID distinct from "index" and other note IDs, ignoring case.`);
-  }
-  noteIds.add(key);
-}
 
 const vault = './obsidian-vault';
 fs.mkdirSync(vault, { recursive: true });
@@ -125,10 +114,10 @@ Here's an example of an Obsidian export for an entity:
 
 ```markdown
 ---
-type: organism
-id: saguaro
-created: 2023-06-15T10:30:00Z
-modified: 2023-06-15T10:30:00Z
+type: "organism"
+id: "saguaro"
+created: "2023-06-15T10:30:00Z"
+modified: "2023-06-15T10:30:00Z"
 ---
 
 # Saguaro Cactus

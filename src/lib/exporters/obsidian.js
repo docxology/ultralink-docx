@@ -4,6 +4,8 @@
  * Export UltraLink data to Obsidian markdown format.
  */
 
+const { entityFileStems } = require('./utils/entity-files');
+
 /**
  * Converts knowledge base to Obsidian markdown files
  * @param {Object} ultralink - The UltraLink instance
@@ -18,6 +20,7 @@ function toObsidian(ultralink, options = {}) {
     backlinks = true
   } = options;
   const files = {};
+  const stems = entityFileStems(ultralink.entities);
   const outgoingBySource = includeRelationships ? new Map() : null;
   const incomingByTarget = backlinks ? new Map() : null;
 
@@ -39,17 +42,17 @@ function toObsidian(ultralink, options = {}) {
   // Process each entity
   for (const entity of ultralink.entities.values()) {
     // Create a filename for the entity
-    const filename = `${entity.id}.md`;
+    const filename = `${stems.get(entity.id)}.md`;
     let content = '';
     
     // Add YAML frontmatter
     content += '---\n';
-    content += `type: ${entity.type}\n`;
-    content += `id: ${entity.id}\n`;
+    content += `type: ${yamlString(entity.type)}\n`;
+    content += `id: ${yamlString(entity.id)}\n`;
     if (includeMetadata && entity.metadata) {
       const { created, modified } = entity.metadata;
-      if (created) content += `created: ${created}\n`;
-      if (modified) content += `modified: ${modified}\n`;
+      if (created) content += `created: ${yamlString(created)}\n`;
+      if (modified) content += `modified: ${yamlString(modified)}\n`;
     }
     content += '---\n\n';
 
@@ -77,7 +80,7 @@ function toObsidian(ultralink, options = {}) {
       for (const [type, relationships] of byType) {
         content += `### ${type}\n\n`;
         for (const rel of relationships) {
-          const link = noteLink(ultralink, rel.target);
+          const link = noteLink(ultralink, stems, rel.target);
           const attributes = formatRelationshipAttributes(rel);
           content += `- ${link}${attributes ? ` (${attributes})` : ''}\n`;
         }
@@ -90,7 +93,7 @@ function toObsidian(ultralink, options = {}) {
       content += '## Backlinks\n\n';
       for (const rel of incoming) {
         const attributes = formatRelationshipAttributes(rel);
-        content += `- ${noteLink(ultralink, rel.source)} (${rel.type}${attributes ? `: ${attributes}` : ''})\n`;
+        content += `- ${noteLink(ultralink, stems, rel.source)} (${rel.type}${attributes ? `: ${attributes}` : ''})\n`;
       }
       content += '\n';
     }
@@ -104,7 +107,7 @@ function toObsidian(ultralink, options = {}) {
   indexContent += `## Entities\n\n`;
   
   // Group entities by type
-  const entitiesByType = {};
+  const entitiesByType = Object.create(null);
   for (const entity of ultralink.entities.values()) {
     if (!entitiesByType[entity.type]) {
       entitiesByType[entity.type] = [];
@@ -117,7 +120,7 @@ function toObsidian(ultralink, options = {}) {
     indexContent += `### ${type}\n\n`;
     for (const entity of entities) {
       const name = entity.attributes.name || entity.attributes.title || entity.id;
-      indexContent += `- [[${entity.id}]] (${name})\n`;
+      indexContent += `- [[${stems.get(entity.id)}]] (${name})\n`;
     }
     indexContent += '\n';
   }
@@ -127,16 +130,25 @@ function toObsidian(ultralink, options = {}) {
   return files;
 }
 
+// JSON-quoted strings are YAML scalars. Also escape the Unicode control
+// characters and line breaks that some YAML readers reject or normalize.
+function yamlString(value) {
+  return JSON.stringify(String(value)).replace(/[\u007f-\u009f\u2028\u2029]/g,
+    character => '\\u' + character.charCodeAt(0).toString(16).padStart(4, '0'));
+}
+
 function appendRelationship(groups, key, relationship) {
   const group = groups.get(key);
   if (group) group.push(relationship);
   else groups.set(key, [relationship]);
 }
 
-function noteLink(ultralink, id) {
+function noteLink(ultralink, stems, id) {
+  const stem = stems.get(id);
   const attributes = ultralink.entities.get(id)?.attributes;
   const title = attributes?.name || attributes?.title || id;
-  return title === id ? `[[${id}]]` : `[[${id}|${title}]]`;
+  const alias = String(title).replace(/[\r\n]+/g, ' ').replace(/[|\[\]]/g, c => `&#${c.charCodeAt(0)};`);
+  return title === stem ? `[[${stem}]]` : `[[${stem}|${alias}]]`;
 }
 
 function formatValue(value) {

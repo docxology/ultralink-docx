@@ -108,7 +108,7 @@ try {
   }
   const obsidianData = ultralink.toObsidian();
   for (const [filename, content] of Object.entries(obsidianData)) {
-    fs.writeFileSync(path.join(obsidianOutputDir, `${filename}.md`), content);
+    fs.writeFileSync(path.join(obsidianOutputDir, filename), content);
   }
   console.log(`Exported to Obsidian: ${obsidianOutputDir}`);
 

@@ -21,6 +21,56 @@ describe('UltraLinkParser and EntityStore Integration', () => {
     await store.clear();
   });
   
+  it('creates a working default store and returns wiki links in order', async () => {
+    const result = await new UltraLinkParser().parse('See [[Bob]] and [[Carol]]', 'doc');
+    expect(result.store).toBeInstanceOf(EntityStore);
+    expect(result.links).toEqual([{ source: 'doc', target: 'Bob' }, { source: 'doc', target: 'Carol' }]);
+    expect(result.store.getEntity('doc').links.map(link => link.target)).toEqual(['Bob', 'Carol']);
+  });
+
+  it('scans a non-global expression and makes progress through empty matches', async () => {
+    const mentions = /@([a-z]+)/i;
+    mentions.lastIndex = 2;
+    // A repeated match must fail the test without blocking the Jest worker.
+    const visited = new Set();
+    const record = type => match => {
+      const key = `${type}:${match.index}`;
+      if (visited.has(key)) throw new Error('Parser repeated ' + key);
+      visited.add(key);
+      return { target: match[1] || String(match.index), type };
+    };
+    parser.addCustomParser(mentions, record('mention'));
+    parser.addCustomParser(/(?=@)/gu, record('offset'));
+    const { links } = await parser.parse('@Bob @Carol', 'doc');
+    expect(links).toEqual([]);
+    expect(store.getEntity('doc').links.map(link => link.target)).toEqual(['Bob', 'Carol', '0', '5']);
+    expect(mentions.lastIndex).toBe(2);
+  });
+
+  it('rejects store and handler failures instead of reporting an empty parse', async () => {
+    parser.addCustomParser(/word/, () => { throw new Error('invalid mapping'); });
+    await expect(parser.parse('word', 'doc')).rejects.toThrow('invalid mapping');
+    const broken = { getEntity: () => null, createEntity: () => Promise.reject(new Error('unavailable')) };
+    await expect(new UltraLinkParser(broken).parse('[[Bob]]', 'doc')).rejects.toThrow('unavailable');
+  });
+
+  it('awaits lookups and custom mappings in order and propagates rejected promises', async () => {
+    const remote = {
+      getEntity: async id => store.getEntity(id),
+      createEntity: (...args) => store.createEntity(...args),
+      createLink: (...args) => store.createLink(...args)
+    };
+    const custom = new UltraLinkParser(remote);
+    custom.addCustomParser(/@(\w+)/, async match => ({ target: match[1], type: 'mention' }));
+    await custom.parse('[[Bob]] @Carol @Bob', 'doc');
+    expect(store.getEntity('doc').links.map(link => link.target)).toEqual(['Bob', 'Carol', 'Bob']);
+
+    custom.addCustomParser(/oops/, async () => { throw new Error('bad mapping'); });
+    await expect(custom.parse('oops', 'doc')).rejects.toThrow('bad mapping');
+    remote.getEntity = async () => { throw new Error('lookup failed'); };
+    await expect(custom.parse('[[Bob]]', 'doc')).rejects.toThrow('lookup failed');
+  });
+
   describe('Basic Parsing and Entity Creation', () => {
     it('should parse Obsidian-style links and create corresponding entities', async () => {
       const content = `

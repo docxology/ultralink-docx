@@ -280,8 +280,8 @@ describe('Export Formats Integration', () => {
       
       // Should have YAML frontmatter
       expect(saguaroContent).toContain('---');
-      expect(saguaroContent).toContain('type: organism');
-      expect(saguaroContent).toContain('id: saguaro');
+      expect(saguaroContent).toContain('type: "organism"');
+      expect(saguaroContent).toContain('id: "saguaro"');
       
       // Should have attributes
       expect(saguaroContent).toContain('Carnegiea gigantea');
@@ -643,7 +643,7 @@ describe('Bayesian Network Export', () => {
     expect(bif).toContain('<?xml version="1.0"?>');
     expect(bif).toContain('<BIF VERSION="0.3">');
     expect(bif).toContain('<NETWORK>');
-    expect(bif).toContain('<VARIABLE TYPE="discrete">');
+    expect(bif).toContain('<VARIABLE TYPE="nature">');
     expect(bif).toContain('<NAME>');
     expect(bif).toContain('<OUTCOME>');
     expect(bif).toContain('<DEFINITION>');

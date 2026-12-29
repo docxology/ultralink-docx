@@ -1,62 +1,69 @@
 /**
  * UltraLink Database Export Example
  * 
- * This example demonstrates how to use the database exporter to generate SQL.
+ * Insert exported graph rows into an in-memory SQLite database using Node.js 22.13 or later.
  */
 
 const { UltraLink } = require('../src');
-const fs = require('fs');
+const { DatabaseSync } = require('node:sqlite');
 
 // Create a new UltraLink instance
 const ultralink = new UltraLink();
 
 // Create some entities
-ultralink.createEntity('person', 'Alan Turing', {
+ultralink.addEntity('Alan Turing', 'person', {
   name: 'Alan Turing',
   birthDate: 'June 23, 1912',
   nationality: 'British',
   occupation: 'Mathematician'
 });
 
-ultralink.createEntity('person', 'John von Neumann', {
+ultralink.addEntity('John von Neumann', 'person', {
   name: 'John von Neumann',
   birthDate: 'December 28, 1903',
   nationality: 'Hungarian-American',
   occupation: 'Mathematician'
 });
 
-ultralink.createEntity('concept', 'Computing Machine', {
+ultralink.addEntity('Computing Machine', 'concept', {
   name: 'Computing Machine',
   field: 'Computer Science',
   definition: 'A device that manipulates data according to a set of instructions.'
 });
 
-ultralink.createEntity('place', 'Princeton', {
+ultralink.addEntity('Princeton', 'place', {
   name: 'Princeton',
   location: 'New Jersey, USA',
   country: 'United States'
 });
 
 // Add links between entities
-ultralink.createLink('Alan Turing', 'Computing Machine', 'pioneered');
-ultralink.createLink('John von Neumann', 'Computing Machine', 'developed', { aspect: 'architecture' });
-ultralink.createLink('John von Neumann', 'Princeton', 'worked_at', { years: '1930-1957' });
+ultralink.addLink('Alan Turing', 'Computing Machine', 'pioneered');
+ultralink.addLink('John von Neumann', 'Computing Machine', 'developed', { aspect: 'architecture' });
+ultralink.addLink('John von Neumann', 'Princeton', 'worked_at', { years: '1930-1957' });
 
-// Export all entities to SQL format
-const sqlOutput = ultralink.exportAll('database');
-
-// Write SQL to file
-fs.writeFileSync('ultralink-export.sql', sqlOutput);
-
-console.log('=== DATABASE SQL EXPORT ===');
-console.log('SQL export has been written to ultralink-export.sql');
-
-// Extract just the relationships of a specific type
-console.log('\n=== PIONEERED RELATIONSHIPS (SQL) ===');
-const pioneeredSQL = ultralink.createExporter('database').exportRelationshipType('pioneered');
-console.log(pioneeredSQL);
-
-// Export a single entity
-console.log('\n=== ALAN TURING (SQL) ===');
-const turingSQL = ultralink.exportEntity('Alan Turing', 'database');
-console.log(turingSQL.substring(0, 500) + '...'); // Show just the beginning for brevity 
+// Use the graph's object export and bind data as SQL parameters.
+const { entities, relationships } = ultralink.toJSON({ asString: false });
+const db = new DatabaseSync(':memory:');
+try {
+  db.exec(`
+    CREATE TABLE entities (id TEXT PRIMARY KEY, type TEXT, attributes TEXT);
+    CREATE TABLE relationships (
+      source TEXT REFERENCES entities(id), target TEXT REFERENCES entities(id),
+      type TEXT, attributes TEXT
+    );
+  `);
+  const insertEntity = db.prepare('INSERT INTO entities VALUES (?, ?, ?)');
+  for (const { id, type, attributes } of entities) {
+    insertEntity.run(id, type, JSON.stringify(attributes));
+  }
+  const insertLink = db.prepare('INSERT INTO relationships VALUES (?, ?, ?, ?)');
+  for (const { source, target, type, attributes } of relationships) {
+    insertLink.run(source, target, type, JSON.stringify(attributes));
+  }
+  const links = db.prepare('SELECT source, target FROM relationships WHERE type = ?');
+  console.log('Pioneered', links.all('pioneered'));
+  console.log('Person', db.prepare('SELECT * FROM entities WHERE id = ?').get('Alan Turing'));
+} finally {
+  db.close();
+}

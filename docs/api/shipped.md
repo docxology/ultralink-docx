@@ -7,9 +7,9 @@ exports these names:
 | Export | Responsibility |
 | --- | --- |
 | [`UltraLink`](../../src/ultralink.js) | In-memory graph with directed relationships and format adapters. |
-| [`UltraLinkParser`](../../src/core/parser.js) and [`EntityStore`](../../src/core/types.js) | Pass an `EntityStore` to `new UltraLinkParser(store)` to retain your own store. By default the parser creates the entity manager's store. `parse(text, sourceId)` returns a promise for `{ links, store }`. The `links` array lists wiki-link results. Custom handlers can also insert records into the store. |
+| [`UltraLinkParser`](../../src/core/parser.js) and [`EntityStore`](../../src/core/types.js) | Pass an `EntityStore` to `new UltraLinkParser(store)` to retain your own store. By default the parser creates a fresh `EntityStore`. `parse(text, sourceId)` returns a promise for `{ links, store }`. The `links` array lists wiki-link results. Custom handlers also insert records into the store. Patterns scan all matches, even without the `g` flag. The parser awaits lookups, writes and custom mappings in order. Store and handler errors reject the promise. |
 | [`EntityManager`](../../src/lib/entity-manager.js) and [`RelationshipManager`](../../src/lib/relationship-manager.js) | Graph operations used with the `UltraLink` receiver. Use the methods below from application code. |
-| [`Exporters`](../../src/lib/exporters/index.js), [`Visualizers`](../../src/lib/visualizers.js), and [`Utils`](../../src/lib/utils.js) | Format, visualization, and utility namespaces. Their module exports list the exact member names. |
+| [`Exporters`](../../src/lib/exporters/index.js), [`Visualizers`](../../src/lib/visualizers.js), and [`Utils`](../../src/lib/utils.js) | Format, visualization, and utility namespaces. Call format functions with the graph first, for example `Exporters.toCSV(graph)` or `Exporters.generateRelationshipHTML(graph, id)`. Existing nested calls such as `Exporters.toCSV.toCSV(graph)` and constructors for the Bayesian and RxInfer exporters still work. |
 
 ## Graph methods
 

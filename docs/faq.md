@@ -126,14 +126,10 @@ Yes, UltraLink allows you to define:
 
 ### How do I get started with UltraLink?
 
-To get started:
-1. Install UltraLink: `npm install ultralink`
-2. Create an instance: `const ultralink = new UltraLink()`
-3. Add entities and relationships
-4. Optionally generate vectors
-5. Query, visualize, or export your data
-
-See the [Quick Start Guide](./getting-started/quick-start.md) for a complete getting started tutorial.
+Follow the [source installation guide](getting-started/installation-guide.md)
+to clone the repository and install the locked dependencies with `npm ci`.
+The [first graph walkthrough](getting-started/quick-start.md) shows how to
+load `UltraLink` from the checkout and verify your first exports.
 
 ### How can I contribute to UltraLink?
 
@@ -149,7 +145,7 @@ See the [Contributing Guide](../CONTRIBUTING.md) for more details.
 ### Where can I get help if I'm stuck?
 
 If you need assistance:
-- Check the [Troubleshooting Guide](./troubleshooting/troubleshooting.md)
+- Check the [troubleshooting index](./troubleshooting/README.md)
 - Read the [Community Support guide](./contributing/community-support.md#getting-help) for help resources and what to include in a bug report
 - Open an [issue](https://github.com/docxology/ultralink-docx/issues) to report a bug or request a feature
 

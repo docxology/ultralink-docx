@@ -11,6 +11,10 @@
  * @description Generate visualizations from UltraLink data
  */
 
+const { escapeXML } = require('./utils');
+const { scriptData } = require('./exporters/utils/script-data');
+const { fallbackPNG } = require('./exporters/utils/fallback-png');
+
 const SUPPORTED_FORMATS = ['svg', 'png', 'd3', 'cytoscape'];
 const SUPPORTED_LAYOUTS = ['circular', 'grid', 'linear', 'force'];
 const SUPPORTED_COLOR_SCHEMES = ['blue', 'green', 'red', 'purple', 'orange'];
@@ -199,7 +203,7 @@ function toVisualization(data, options = {}) {
  */
 function calculateLayout(entities, relationships, options) {
   const { layout, width, height } = options;
-  const positions = {};
+  const positions = Object.create(null);
   
   switch (layout) {
     case 'circular':
@@ -220,7 +224,7 @@ function calculateLayout(entities, relationships, options) {
  * @private
  */
 function circularLayout(entities, width, height) {
-  const positions = {};
+  const positions = Object.create(null);
     const centerX = width / 2;
     const centerY = height / 2;
   const radius = Math.min(width, height) * 0.4;
@@ -241,7 +245,7 @@ function circularLayout(entities, width, height) {
  * @private
  */
 function gridLayout(entities, width, height) {
-  const positions = {};
+  const positions = Object.create(null);
     const cols = Math.ceil(Math.sqrt(entities.length));
   const rows = Math.ceil(entities.length / cols);
     const cellWidth = width / cols;
@@ -264,12 +268,12 @@ function gridLayout(entities, width, height) {
  * @private
  */
 function linearLayout(entities, relationships, width, height) {
-  const positions = {};
+  const positions = Object.create(null);
   const centerY = height / 2;
   const spacing = width / (entities.length + 1);
   
   // Sort entities by number of relationships
-  const entityScores = {};
+  const entityScores = Object.create(null);
   entities.forEach(entity => {
     entityScores[entity.id] = relationships.filter(rel => 
       rel.source === entity.id || rel.target === entity.id
@@ -295,7 +299,7 @@ function linearLayout(entities, relationships, width, height) {
  * @private
  */
 function forceLayout(entities, relationships, width, height) {
-  const positions = {};
+  const positions = Object.create(null);
   const centerX = width / 2;
   const centerY = height / 2;
   
@@ -349,8 +353,8 @@ function generateSVG(entities, relationships, options) {
   const positions = calculateLayout(entities, relationships, { width, height, layout });
   
   // Generate SVG content with interactivity and accessibility
-  let svg = `<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg" 
-    aria-labelledby="title desc" role="img" viewBox="0 0 ${width} ${height}">
+  let svg = `<svg width="${escapeXML(width)}" height="${escapeXML(height)}" xmlns="http://www.w3.org/2000/svg"
+    aria-labelledby="title desc" role="img" viewBox="0 0 ${escapeXML(width)} ${escapeXML(height)}">
     <title id="title">UltraLink Graph Visualization</title>
     <desc id="desc">Graph visualization showing ${entities.length} entities and ${relationships.length} relationships</desc>
     
@@ -397,7 +401,7 @@ function generateSVG(entities, relationships, options) {
       }
     </style>
     
-    <rect width="${width}" height="${height}" fill="#f8f9fa" fill-opacity="0.5" />
+    <rect width="${escapeXML(width)}" height="${escapeXML(height)}" fill="#f8f9fa" fill-opacity="0.5" />
     
     <g class="graph-container">
       <!-- Relationships -->
@@ -410,7 +414,9 @@ function generateSVG(entities, relationships, options) {
         const color = getRelationshipColor(rel, colorScheme);
         const sourceEntity = entities.find(e => e.id === rel.source);
         const targetEntity = entities.find(e => e.id === rel.target);
-        const relType = rel.type || 'related';
+        const relType = escapeXML(rel.type || 'related');
+        const sourceLabel = escapeXML(sourceEntity?.name || sourceEntity?.attributes?.name || rel.source);
+        const targetLabel = escapeXML(targetEntity?.name || targetEntity?.attributes?.name || rel.target);
         
         // Create unique ID for potential accessibility and interaction purposes
         const relationshipId = `rel-${index}`;
@@ -437,9 +443,9 @@ function generateSVG(entities, relationships, options) {
               stroke="${color}"
               stroke-width="${strokeWidth}"
               marker-end="url(#${markerId})"
-              aria-label="${sourceEntity?.name || rel.source} ${relType} ${targetEntity?.name || rel.target}"
+              aria-label="${sourceLabel} ${relType} ${targetLabel}"
             >
-              <title>${sourceEntity?.name || rel.source} ${relType} ${targetEntity?.name || rel.target}</title>
+              <title>${sourceLabel} ${relType} ${targetLabel}</title>
             </line>
           `;
         }
@@ -452,9 +458,9 @@ function generateSVG(entities, relationships, options) {
             x2="${target.x}" y2="${target.y}"
             stroke="${color}"
             stroke-width="${strokeWidth}"
-            aria-label="${sourceEntity?.name || rel.source} ${relType} ${targetEntity?.name || rel.target}"
+            aria-label="${sourceLabel} ${relType} ${targetLabel}"
           >
-            <title>${sourceEntity?.name || rel.source} ${relType} ${targetEntity?.name || rel.target}</title>
+            <title>${sourceLabel} ${relType} ${targetLabel}</title>
           </line>
         `;
       }).join('\n')}
@@ -466,8 +472,8 @@ function generateSVG(entities, relationships, options) {
         
         const size = getNodeSize(entity, relationships);
         const color = getColorForEntity(entity, colorScheme);
-        const nodeType = entity.type || 'default';
-        const label = entity.name || entity.id;
+        const nodeType = escapeXML(entity.type || 'default');
+        const label = escapeXML(entity.name || entity.attributes?.name || entity.id);
         const connections = relationships.filter(rel => 
           rel.source === entity.id || rel.target === entity.id
         ).length;
@@ -490,7 +496,7 @@ function generateSVG(entities, relationships, options) {
             
           attributeEntries.forEach(([key, value]) => {
             if (typeof value === 'string' || typeof value === 'number') {
-              tooltipInfo.push(`${key}: ${value}`);
+              tooltipInfo.push(`${escapeXML(key)}: ${escapeXML(value)}`);
             }
           });
         }
@@ -587,10 +593,10 @@ function generateD3Visualization(data, options) {
   <div id="graph"></div>
   <script>
     // Data
-    const data = ${JSON.stringify({
+    const data = ${scriptData({
       nodes: entities.map(entity => ({
         id: entity.id,
-        name: entity.name,
+        name: entity.name || entity.attributes?.name,
         type: entity.type || 'default',
         x: positions[entity.id]?.x || 0,
         y: positions[entity.id]?.y || 0
@@ -604,8 +610,8 @@ function generateD3Visualization(data, options) {
     })};
     
     // Setup
-    const width = ${width};
-    const height = ${height};
+    const width = ${Number(width)};
+    const height = ${Number(height)};
     const svg = d3.select('#graph')
       .append('svg')
       .attr('width', width)
@@ -664,7 +670,11 @@ function generateD3Visualization(data, options) {
       tooltip.transition()
         .duration(200)
         .style('opacity', .9);
-      tooltip.html(\`<strong>\${d.name || d.id}</strong><br/>\${d.type || 'Entity'}\`)
+      tooltip.text('');
+      tooltip.append('strong').text(d.name || d.id);
+      tooltip.append('br');
+      tooltip.append('span').text(d.type || 'Entity');
+      tooltip
         .style('left', (event.pageX + 10) + 'px')
         .style('top', (event.pageY - 28) + 'px');
     })
@@ -815,10 +825,10 @@ function generateCytoscapeVisualization(data, options) {
   <div class="tooltip"></div>
   <script>
     // Data
-    const data = ${JSON.stringify({
+    const data = ${scriptData({
       nodes: entities.map(entity => ({
         id: entity.id,
-        name: entity.name,
+        name: entity.name || entity.attributes?.name,
         type: entity.type || 'default',
         x: positions[entity.id]?.x || 0,
         y: positions[entity.id]?.y || 0
@@ -894,11 +904,11 @@ function generateCytoscapeVisualization(data, options) {
       
       tooltip.style.left = (position.x + 10) + 'px';
       tooltip.style.top = (position.y + 10) + 'px';
-      tooltip.innerHTML = \`
-        <strong>\${node.data('name')}</strong><br>
-        Type: \${node.data('type') || 'Entity'}<br>
-        Connections: \${node.connectedEdges().length}
-      \`;
+      const name = document.createElement('strong');
+      name.textContent = node.data('name');
+      tooltip.replaceChildren(name, document.createElement('br'),
+        'Type: ' + (node.data('type') || 'Entity'), document.createElement('br'),
+        'Connections: ' + node.connectedEdges().length);
       tooltip.style.display = 'block';
     });
     
@@ -1032,7 +1042,8 @@ function getColorForEntity(entity, colorScheme) {
     }
   };
   
-  return (schemes[colorScheme] || schemes.blue)[type] || schemes.blue.default;
+  const palette = schemes[colorScheme] || schemes.blue;
+  return Object.hasOwn(palette, type) ? palette[type] : palette.default;
 }
 
 /**
@@ -1069,7 +1080,8 @@ function getRelationshipColor(relationship, colorScheme) {
     }
   };
   
-  return (schemes[colorScheme] || schemes.blue)[type] || schemes.blue.default;
+  const palette = schemes[colorScheme] || schemes.blue;
+  return Object.hasOwn(palette, type) ? palette[type] : palette.default;
 }
 
 /**
@@ -1112,7 +1124,7 @@ class ForceSimulation {
   constructor(entities, relationships, options = {}) {
     this.entities = entities;
     this.relationships = relationships;
-    this.positions = {};
+    this.positions = Object.create(null);
     
     // Configuration options with defaults
     this.options = {
@@ -1201,7 +1213,7 @@ class ForceSimulation {
   
   step() {
     // Reset forces
-    const forces = {};
+    const forces = Object.create(null);
     for (const id in this.positions) {
       forces[id] = { fx: 0, fy: 0 };
     }
@@ -1537,42 +1549,13 @@ function drawOnCanvas(canvas, entities, relationships, positions, options) {
  * @param {Array} entities - Array of entity objects
  * @param {Array} relationships - Array of relationship objects
  * @param {Object} options - Visualization options
- * @returns {Buffer|string|null} - PNG data as Buffer or fallback SVG string if Canvas not available
+ * @returns {Buffer|string} - PNG bytes in Node or a PNG data URL in a browser
  */
 function generatePNG(data, entities, relationships, options) {
   try {
-    // Try to load the canvas module if available
-    let canvas;
-    let canvasAvailable = false;
-    
-    try {
-      // Check if we're in a browser environment with canvas support
-      if (typeof document !== 'undefined' && document.createElement) {
-        canvas = document.createElement('canvas');
-        canvasAvailable = true;
-      } else {
-        // Try to load the node-canvas module
-        const { createCanvas } = require('canvas');
-        canvas = createCanvas(options.width || 800, options.height || 600);
-        canvasAvailable = true;
-      }
-    } catch (e) {
-      // Canvas is not available, log the error and continue with fallback
-      console.warn('Canvas is not available for PNG generation:', e.message);
-      console.warn('Falling back to SVG generation');
-      
-      // Return SVG with a note about fallback
-      const svgContent = generateSVG(data, entities, relationships, options);
-      return addFallbackNotice(svgContent);
-    }
-    
-    if (!canvasAvailable) {
-      // Return SVG with a note about fallback
-      const svgContent = generateSVG(data, entities, relationships, options);
-      return addFallbackNotice(svgContent);
-    }
-    
-    // Canvas is available, generate PNG
+    const canvas = typeof document !== 'undefined'
+      ? document.createElement('canvas')
+      : require('canvas').createCanvas(options.width || 800, options.height || 600);
     const ctx = canvas.getContext('2d');
     const width = options.width || 800;
     const height = options.height || 600;
@@ -1621,7 +1604,7 @@ function generatePNG(data, entities, relationships, options) {
         // Draw circle
         ctx.beginPath();
         ctx.arc(pos.x, pos.y, radius, 0, Math.PI * 2);
-        ctx.fillStyle = getColorForEntity(entity, options);
+        ctx.fillStyle = getColorForEntity(entity, options.colorScheme);
         ctx.fill();
         ctx.stroke();
         
@@ -1649,42 +1632,8 @@ function generatePNG(data, entities, relationships, options) {
     }
   } catch (error) {
     console.error('Error generating PNG visualization:', error);
-    
-    // Return SVG with a note about fallback
-    try {
-      const svgContent = generateSVG(data, entities, relationships, options);
-      return addFallbackNotice(svgContent);
-    } catch (svgError) {
-      console.error('Error generating fallback SVG:', svgError);
-      return null;
-    }
+    return fallbackPNG(typeof document !== 'undefined');
   }
-}
-
-/**
- * Adds a fallback notice to an SVG string
- * @param {string} svgContent - The SVG content
- * @returns {string} - SVG with fallback notice
- */
-function addFallbackNotice(svgContent) {
-  // Find where to insert the notice (before the closing svg tag)
-  const insertIndex = svgContent.lastIndexOf('</svg>');
-  
-  if (insertIndex === -1) {
-    return svgContent;
-  }
-  
-  const notice = `
-    <g transform="translate(10, 20)">
-      <rect x="0" y="0" width="250" height="40" fill="rgba(255,255,0,0.2)" stroke="#999" />
-      <text x="10" y="15" font-family="Arial" font-size="12" fill="#333">
-        <tspan x="10" y="20">PNG generation not available.</tspan>
-        <tspan x="10" y="35">SVG fallback displayed instead.</tspan>
-      </text>
-    </g>
-  `;
-  
-  return svgContent.substring(0, insertIndex) + notice + svgContent.substring(insertIndex);
 }
 
 /**
@@ -1722,7 +1671,7 @@ function drawArrow(ctx, fromX, fromY, toX, toY) {
  */
 function generateFallbackForFormat(format, errorMessage) {
   const timestamp = new Date().toISOString();
-  const safeErrorMessage = errorMessage || 'Failed to generate visualization';
+  const safeErrorMessage = escapeXML(errorMessage || 'Failed to generate visualization');
   
   switch (format) {
     case 'svg':
@@ -1768,15 +1717,8 @@ function generateFallbackForFormat(format, errorMessage) {
       </svg>`;
       
     case 'png':
-      // Return data URL of error SVG
-      const errorSvg = generateFallbackForFormat('svg', safeErrorMessage);
-      if (typeof Buffer !== 'undefined') {
-        return `data:image/svg+xml;base64,${Buffer.from(errorSvg).toString('base64')}`;
-      } else if (typeof window !== 'undefined') {
-        return `data:image/svg+xml;base64,${window.btoa(unescape(encodeURIComponent(errorSvg)))}`;
-      }
-      return `data:image/svg+xml,${encodeURIComponent(errorSvg)}`;
-      
+      return fallbackPNG(typeof document !== 'undefined');
+
     case 'd3':
       return `<!DOCTYPE html>
 <html>

@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const { scriptData } = require('../lib/exporters/utils/script-data');
 
 // Generate network overview visualization
 function generateNetworkOverview(ultralink, outputDir) {
@@ -18,17 +19,9 @@ function generateDashboard(ultralink, outputDir, dashboardAssetPath) {
 
   const data = {
     entities: Array.from(ultralink.entities.values()),
-    links: Array.from(ultralink.links.entries()).reduce((acc, [source, targets]) => {
-      if (Array.isArray(targets)) {
-        return acc.concat(targets.map(link => ({
-          source,
-          target: link.target,
-          type: link.type,
-          attributes: link.attributes
-        })));
-      }
-      return acc;
-    }, []),
+    links: Array.from(ultralink.relationships.values(), ({ source, target, type, attributes }) => ({
+      source, target, type, attributes
+    })),
     metadata: ultralink.metadata
   };
 
@@ -198,7 +191,7 @@ function generateDashboardHTML(data) {
   </main>
 
   <script>
-    window.researchData = ${JSON.stringify(data)};
+    window.researchData = ${scriptData(data)};
   </script>
   <script src="dashboard.js"></script>
 </body>
