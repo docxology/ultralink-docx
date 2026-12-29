@@ -376,4 +376,5 @@ These core concepts form the foundation of UltraLink's knowledge graph system. U
 
 As you continue with UltraLink, you'll explore more advanced topics like query optimization, custom exporters, and integration patterns, but these fundamentals will remain central to your work with knowledge graphs.
 
-For practical examples of these concepts in action, see the [Getting Started Tutorial](../tutorials/getting-started.md) and the [API User Guide](../guides/api-user-guide.md). 
+For runnable examples, see the [first graph](../getting-started/quick-start.md)
+and the [API usage guide](../API_USAGE.md).

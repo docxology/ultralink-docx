@@ -1,11 +1,9 @@
 # docxology public-repository standard (v0.1.0)
 
-This document is the normative standard for repositories in the `docxology`
-fleet. It is aligned with `docxology/template` (the manuscript-rendering and
-research-codebase meta-repo) and demonstrated by this repository,
-`docxology/template_docxology_public`. The conformance checker in
-`src/template_docxology_public/compliance.py` and `compliance_profile.yaml`
-implement the machine-checkable subset.
+UltraLink applies the docxology public-repository standard to a Node.js
+library. The [profile](../compliance_profile.yaml) lists repository surfaces.
+The [local verification guide](verification.md) describes the available
+checks and their limits. The manuscript also uses [Docxology Template](manuscript-build.md).
 
 Requirement words: **MUST** = required (checker failure if absent),
 **SHOULD** = recommended (checker warning if absent).
@@ -27,14 +25,14 @@ Requirement words: **MUST** = required (checker failure if absent),
 | File | Requirement | Purpose |
 | --- | --- | --- |
 | `README.md` | MUST | Front door; MUST mention docs (`docs/`), tests, license, and citation |
-| `LICENSE` | MUST | OSI-approved license (Apache-2.0 for docxology) |
+| `LICENSE` | MUST | UltraLink uses the [MIT License](../LICENSE) |
 | `CITATION.cff` | MUST | CFF 1.2.0 with `title`, `authors`, `license`, `repository-code`, `version` |
 | `CHANGELOG.md` | MUST | Keep a Changelog format; newest released heading matches the package version; keeps `Unreleased` (SHOULD) |
 | `AGENTS.md` | MUST | Working rules for human and AI contributors |
 | `CONTRIBUTING.md` | MUST | Development setup, contribution workflow, checks, release steps |
 | `pyproject.toml` | MUST | PEP 621 metadata declaring `[project].version` and dependencies (other stacks: equivalent manifest plus documented mapping) |
 | `codemeta.json` | SHOULD | CodeMeta software metadata |
-| `compliance_profile.yaml` | SHOULD | Declarative profile consumed by the conformance checker |
+| `compliance_profile.yaml` | SHOULD | Declarative inventory of project requirements |
 | `run.sh` | SHOULD | Convenience entry point for common checks |
 
 ## 3. `docs/` layout
@@ -76,24 +74,25 @@ Additional rules:
 - Rendered output belongs under `output/manuscript/` (ignored, regenerable) and
   MUST include a deterministic `render_manifest.json` with SHA-256 digests of
   sources, bibliography, config, and outputs.
-- `scripts/render_manuscript.py` (or an equivalent documented script) MUST
+- [The local manuscript checker](../.github/checks/render_manuscript.py) MUST
   validate, render, and verify (`--check`) the manuscript offline.
 - `config.yaml` metadata is compatible with the rendering pipeline in
   `docxology/template`; repositories migrating from the template MUST keep the
   hydrated sources and figure/evidence registries consistent with what the
   rendered manuscript claims.
 
-## 5. `docs/api/` contract
+## 5. API documentation
 
-- `docs/api/README.md` MUST describe how the API documentation is organized and
-  generated.
-- `docs/api/index.md` SHOULD be a complete API reference generated from the
-  package (for Python: modules, public functions, signatures, summaries).
-- Generated API docs MUST be reproducible: `scripts/build_api_docs.py --check`
-  MUST fail when committed docs differ from generator output. Never hand-edit
-  generated API docs.
+The [API index](api/README.md) and [shipped reference](api/shipped.md) are
+maintained by hand. Compare examples with the [package entry](../src/index.js)
+and [graph methods](../src/ultralink.js), then run them in the locked checkout.
+Label proposed interfaces as design drafts.
 
-## 6. Tests and CI contract
+## 6. Tests and local verification
+
+Verification is local. GitHub Actions is disabled for this repository.
+The tracked workflow definitions describe possible jobs and provide no
+evidence that those jobs ran.
 
 - `tests/` MUST contain at least one real test file (`test_*.py` or
   `*_test.py`, or an equivalent documented suite for other stacks).
@@ -112,7 +111,7 @@ Additional rules:
   or calendar versioning (`YYYY.MM.DD` with optional `.N`).
 - The version MUST be consistent across:
   1. `pyproject.toml` → `[project].version`
-  2. package `__version__` (`src/<package>/__init__.py`)
+  2. `package.json` → `version`
   3. `CITATION.cff` → `version`
   4. newest released `CHANGELOG.md` heading
 - `CHANGELOG.md` MUST follow Keep a Changelog and SHOULD keep an `Unreleased`
@@ -125,8 +124,7 @@ Additional rules:
 
 ## 8. Licensing, citation, and integrity
 
-- LICENSE MUST be OSI-approved; docxology defaults to Apache-2.0 for code and
-  mixed public repositories unless a repository declares otherwise.
+- UltraLink’s license metadata must match the [MIT License](../LICENSE).
 - `CITATION.cff` MUST carry accurate title, authors, repository code, license,
   and version; DOIs MUST NOT be invented.
 - `AGENTS.md` MUST prohibit secrets in tracked files, force-pushes, moving
@@ -147,15 +145,11 @@ meta-repo. Compliance with its conventions means, at minimum:
 - repository layout stays composable so the template's pipeline, publishing
   scripts, and fleet sweeps can inspect any repository uniformly.
 
-## 10. Fleet conformance workflow
+## 10. Local checks
 
-Run the checker against one repository or a directory of checkouts:
-
-```bash
-python scripts/check_compliance.py --root /path/to/repo
-python scripts/check_compliance.py --root /path/to/repo --json
-python scripts/check_compliance.py --fleet /Volumes/GitVault/Username/docxology/Public
-```
+Follow [verification](verification.md) for the JavaScript suite, repository
+contract tests and manuscript checks. Review the remaining checklist items
+manually. The contract tests cover selected requirements only.
 
 Discovery issues across the fleet use five severity labels in the title prefix:
 
@@ -173,7 +167,7 @@ Discovery issues across the fleet use five severity labels in the title prefix:
 - [ ] docs/README.md, docs/documentation-index.md, docs/repository-standard.md, docs/verification.md
 - [ ] docs/guides/ (≥2), docs/releases/, docs/manuscript/, docs/api/
 - [ ] docs/manuscript/config.yaml valid; sections and references present; no placeholders
-- [ ] scripts: version check, API docs check, manuscript validate/render/check, compliance check
-- [ ] tests/ with real tests; .github/workflows CI runs tests and checks
+- [ ] Check the version, review the API reference, render the manuscript and verify the manifest
+- [ ] Run the local tests in `tests/` and record the results
 - [ ] Version consistent in pyproject, package, CITATION.cff, CHANGELOG.md
-- [ ] `python scripts/check_compliance.py --root .` passes all required checks
+- [ ] `python3 -m pytest -q tests/test_repository_standard.py` passes

@@ -86,8 +86,8 @@ describe('Obsidian Markdown Export Tests', () => {
     
     // Should have YAML frontmatter
     expect(saguaroContent).toContain('---');
-    expect(saguaroContent).toContain('type: organism');
-    expect(saguaroContent).toContain('id: saguaro');
+    expect(saguaroContent).toContain('type: "organism"');
+    expect(saguaroContent).toContain('id: "saguaro"');
     expect(saguaroContent).toContain('---');
     
     // Should have title and content
@@ -172,8 +172,8 @@ describe('Obsidian Markdown Export Tests', () => {
     
     // Check frontmatter
     expect(projectContent).toContain('---');
-    expect(projectContent).toContain('id: project-a');
-    expect(projectContent).toContain('type: project');
+    expect(projectContent).toContain('id: "project-a"');
+    expect(projectContent).toContain('type: "project"');
     expect(projectContent).toContain('# Project Alpha');
     
     // Check relationships
@@ -188,7 +188,7 @@ describe('Obsidian Markdown Export Tests', () => {
     
     expect(task2Content).toContain('- [[project-a|Project Alpha]] (contains)');
     expect(task2Content).toContain('- [[task-1|Research Requirements]] (precedes)');
-    expect(projectContent).toContain(`created: ${ultralink.getEntity('project-a').metadata.created}`);
+    expect(projectContent).toContain(`created: "${ultralink.getEntity('project-a').metadata.created}"`);
     expect(task2Content).toContain('# Design Architecture');
     expect(task2Content).toContain('priority');
     expect(task2Content).toContain('High');
@@ -199,7 +199,7 @@ describe('Obsidian Markdown Export Tests', () => {
       includeAttributes: false,
       includeRelationships: false
     })['task-2.md'];
-    expect(minimal).toContain('id: task-2');
+    expect(minimal).toContain('id: "task-2"');
     expect(minimal).toContain('# Design Architecture');
     expect(minimal).not.toMatch(/created:|^## |\[\[/m);
     

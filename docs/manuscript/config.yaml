@@ -21,8 +21,10 @@ render:
     epub: false
 files:
   - 00_abstract.md
-  - 01_design.md
-  - 02_methods.md
-  - 03_results.md
-  - 04_limits.md
+  - 01_introduction.md
+  - 02_design.md
+  - 03_methods.md
+  - 04_results.md
+  - 05_discussion.md
+  - 06_limits.md
   - 99_references.md

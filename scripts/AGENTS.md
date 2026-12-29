@@ -24,7 +24,7 @@ delegated call into a `src/` entrypoint.
 | `run-research-team-pipeline.js` | Thin orchestrator | `src/research-team/pipeline.js` | `output/research-team/` silos + `generate-visuals.sh`, `logs/research-team/pipeline.log` |
 | `generate-research-team-dashboard.js` | Thin orchestrator | `src/research-team/dashboard.js`, `src/research-team/dataset-llm.js` | `output/research-team/dashboard/` |
 | `generate-research-team-visuals.js` | Thin orchestrator | `src/research-team/visuals.js` | `output/research-team/visuals/*.png|svg` |
-| `validate-renderers.js` | Thin orchestrator | `src/research-team/dashboard.js`, `src/research-team/output-validator.js`, `src/research-team/dataset-llm.js` | `reports/validation/*.{json,html}` |
+| `validate-renderers.js` | Thin orchestrator | `src/research-team/renderer-validation.js` | `reports/validation/*.{json,html}` |
 | `generate-system-visualizations.js` | Thin orchestrator | `src/lib/exporters/system-template-visualizer.js` | `output/system-visualizations/*.png` |
 | `dashboard.js` | Client-side browser asset (not a CLI script) | consumed via `src/research-team/dashboard.js` copy | loaded by `output/research-team/dashboard/index.html` |
 

@@ -28,6 +28,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Improved visualization robustness across all supported systems
 
 ### Fixed
+- Parse wiki-links with the default store and scan custom patterns safely, including zero-width matches.
+- Export live directed parents and only the chosen template’s dependencies. Bound serialized probability tables and emit one XMLBIF 0.3 definition per variable.
+- Restore callable exporters, encode KIF predicates, quote compound terms, omit undefined KIF attributes and retain GraphML attributes named `type`.
+- Escape graph text in websites and visualizations. Allocate unique page and note filenames and quote Obsidian frontmatter.
+- Honor PNG templates and palettes, return valid fallback images and stop writing debug copies.
+- Keep graph data and links throughout the research-team pipeline, dashboard and subsets. Report failed renderer checks to the CLI.
+- Update the introductory examples, source installation and local verification instructions. Align license metadata with `LICENSE`.
+- Use one spelling per KIF example and the same section order for both manuscript renderers.
 - Preserve both tails of logistic Bernoulli factors for RxInfer containment and dependency links without adding a Julia dependency.
 - Emit keyword-parameterized Gaussian factors for RxInfer 6.1.3 and resolve multivariate Gaussian helpers in the defining module so model variables cannot shadow them.
 - Preserve research graph metadata in JSON and round-trip nested CSV and GraphML attributes.

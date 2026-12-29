@@ -70,16 +70,18 @@ function initializeNetwork() {
     .attr('width', width)
     .attr('height', height);
 
-  // Create force simulation
+  // D3 replaces endpoint IDs with node objects. Preserve the original IDs
+  // for the entity explorer and bind the simulation's copies to the lines.
+  const networkLinks = data.links.map(link => ({ ...link }));
   const simulation = d3.forceSimulation(data.entities)
-    .force('link', d3.forceLink().id(d => d.id))
+    .force('link', d3.forceLink(networkLinks).id(d => d.id))
     .force('charge', d3.forceManyBody().strength(-100))
     .force('center', d3.forceCenter(width / 2, height / 2));
 
   // Add links
   const links = svg.append('g')
     .selectAll('line')
-    .data(Array.from(data.links.values()).flat())
+    .data(networkLinks)
     .enter()
     .append('line')
     .attr('stroke', '#999')
@@ -215,9 +217,9 @@ function initializeVectorSpace() {
 
 function generateHoverText(entity) {
   return `
-    ${entity.id}
-    Type: ${entity.type}
-    Cluster: ${entity.attributes.vector.cluster}
+    ${escapeHTML(entity.id)}
+    Type: ${escapeHTML(entity.type)}
+    Cluster: ${escapeHTML(entity.attributes.vector.cluster)}
     Distance to Centroid: ${entity.attributes.vector.centroid_distance.toFixed(3)}
   `;
 }
@@ -229,7 +231,7 @@ function updateClusterLegend(entities) {
   legend.innerHTML = clusters.map(cluster => `
     <div class="legend-item">
       <span class="color-dot" style="background-color: ${getClusterColor(cluster)}"></span>
-      <span class="cluster-name">${cluster}</span>
+      <span class="cluster-name">${escapeHTML(cluster)}</span>
       <span class="entity-count">(${entities.filter(e => e.attributes.vector.cluster === cluster).length})</span>
     </div>
   `).join('');
@@ -239,16 +241,16 @@ function showVectorDetails(entity) {
   const details = document.getElementById('vector-details');
   
   details.innerHTML = `
-    <h4>${entity.id}</h4>
+    <h4>${escapeHTML(entity.id)}</h4>
     <div class="detail-section">
       <h5>Vector Information</h5>
-      <p><strong>Cluster:</strong> ${entity.attributes.vector.cluster}</p>
+      <p><strong>Cluster:</strong> ${escapeHTML(entity.attributes.vector.cluster)}</p>
       <p><strong>Centroid Distance:</strong> ${entity.attributes.vector.centroid_distance.toFixed(3)}</p>
       ${entity.attributes.vector.similar_concepts ? `
         <h5>Similar Concepts</h5>
         <ul>
           ${entity.attributes.vector.similar_concepts.map(concept => `
-            <li>${concept.id} (similarity: ${concept.similarity.toFixed(3)})</li>
+            <li>${escapeHTML(concept.id)} (similarity: ${concept.similarity.toFixed(3)})</li>
           `).join('')}
         </ul>
       ` : ''}
@@ -259,7 +261,7 @@ function showVectorDetails(entity) {
         <ul>
           ${entity.attributes.llm_insights.key_findings.map(finding => `
             <li>
-              <p><strong>${finding.statement}</strong></p>
+              <p><strong>${escapeHTML(finding.statement)}</strong></p>
               <p>Confidence: ${(finding.confidence * 100).toFixed(1)}%</p>
             </li>
           `).join('')}
@@ -308,7 +310,8 @@ function initializeTimeline() {
   });
 
   slider.addEventListener('input', (e) => {
-    currentFrame = Math.floor((e.target.value / 100) * evolution.length);
+    if (!evolution.length) return;
+    currentFrame = Math.min(evolution.length - 1, Math.floor((e.target.value / 100) * evolution.length));
     updateTimelineFrame(currentFrame);
   });
 }
@@ -352,9 +355,9 @@ function initializeClusters() {
 
   // Create cluster nodes
   const nodes = clusters.map(cluster => ({
-    id: cluster.id,
+    id: cluster.id ?? cluster.name,
     size: cluster.members.length,
-    cohesion: cluster.cohesion_score
+    cohesion: cluster.cohesion_score ?? cluster.coherence
   }));
 
   // Create cluster links based on similarity
@@ -364,8 +367,8 @@ function initializeClusters() {
       const similarity = calculateClusterSimilarity(clusters[i], clusters[j]);
       if (similarity > 0.3) { // Only show strong connections
         links.push({
-          source: clusters[i].id,
-          target: clusters[j].id,
+          source: nodes[i].id,
+          target: nodes[j].id,
           value: similarity
         });
       }
@@ -469,28 +472,31 @@ function initializeEntityExplorer() {
     );
 
     entityList.innerHTML = filtered.map(entity => `
-      <div class="entity-item" data-id="${entity.id}">
-        <span class="entity-type">${entity.type}</span>
-        <span class="entity-id">${entity.id}</span>
+      <div class="entity-item" data-id="${escapeHTML(entity.id)}">
+        <span class="entity-type">${escapeHTML(entity.type)}</span>
+        <span class="entity-id">${escapeHTML(entity.id)}</span>
       </div>
     `).join('');
   }
 
   // Show entity details
   function showEntityDetails(entity) {
+    const incident = data.links.filter(link => link.source === entity.id || link.target === entity.id);
     entityDetails.innerHTML = `
-      <h3>${entity.id}</h3>
-      <div class="entity-type">${entity.type}</div>
+      <h3>${escapeHTML(entity.id)}</h3>
+      <div class="entity-type">${escapeHTML(entity.type)}</div>
       <div class="entity-attributes">
         <h4>Attributes</h4>
-        <pre>${JSON.stringify(entity.attributes, null, 2)}</pre>
+        <pre>${escapeHTML(JSON.stringify(entity.attributes, null, 2))}</pre>
       </div>
       <div class="entity-links">
         <h4>Relationships</h4>
         <ul>
-          ${Array.from(window.researchData.links.get(entity.id) || [])
-            .map(link => `<li>${link.type} → ${link.target}</li>`)
-            .join('')}
+          ${incident.map(link => {
+            const outgoing = link.source === entity.id;
+            const other = outgoing ? link.target : link.source;
+            return `<li>${escapeHTML(link.type)} ${outgoing ? '→' : '←'} ${escapeHTML(other)}</li>`;
+          }).join('')}
         </ul>
       </div>
     `;
@@ -518,6 +524,11 @@ function initializeEntityExplorer() {
 }
 
 // Helper Functions
+function escapeHTML(value) {
+  return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
 function getClusterColor(cluster) {
   const colors = {
     'machine-learning': '#FF6B6B',
@@ -531,7 +542,7 @@ function getClusterColor(cluster) {
     'human-computer-interaction': '#2ECC71',
     'artificial-intelligence': '#E74C3C'
   };
-  return colors[cluster] || '#808080';
+  return Object.hasOwn(colors, cluster) ? colors[cluster] : '#808080';
 }
 
 function calculateClusterSimilarity(cluster1, cluster2) {
@@ -549,36 +560,37 @@ function updateTimelineFrame(frame) {
   
   document.getElementById('timeline-details').innerHTML = `
     <div class="timeline-event">
-      <h4>${event.timeframe}</h4>
+      <h4>${escapeHTML(event.timeframe)}</h4>
       <p>Impact Score: ${event.impact_score.toFixed(2)}</p>
       <ul>
-        ${event.key_developments.map(dev => `<li>${dev}</li>`).join('')}
+        ${event.key_developments.map(dev => `<li>${escapeHTML(dev)}</li>`).join('')}
       </ul>
     </div>
   `;
 }
 
 function showClusterDetails(clusterId) {
-  const cluster = window.researchData.metadata.cluster_analysis.find(c => c.id === clusterId);
+  const cluster = window.researchData.metadata.cluster_analysis.find(c => (c.id ?? c.name) === clusterId);
   const clusterInfo = document.getElementById('cluster-info');
   const clusterMembers = document.getElementById('cluster-members');
 
   clusterInfo.innerHTML = `
-    <h4>${cluster.id}</h4>
+    <h4>${escapeHTML(clusterId)}</h4>
     <p><strong>Size:</strong> ${cluster.members.length} members</p>
-    <p><strong>Cohesion Score:</strong> ${cluster.cohesion_score.toFixed(3)}</p>
-    <p><strong>Key Themes:</strong></p>
-    <ul>
-      ${cluster.key_themes.map(theme => `<li>${theme}</li>`).join('')}
-    </ul>
+    <p><strong>${cluster.cohesion_score == null ? 'Coherence' : 'Cohesion Score'}:</strong>
+      ${(cluster.cohesion_score ?? cluster.coherence).toFixed(3)}</p>
+    ${cluster.key_themes?.length ? `
+      <p><strong>Key Themes:</strong></p>
+      <ul>${cluster.key_themes.map(theme => `<li>${escapeHTML(theme)}</li>`).join('')}</ul>
+    ` : ''}
   `;
 
   clusterMembers.innerHTML = `
     <div class="member-list">
       ${cluster.members.map(member => `
         <div class="member-item">
-          <span class="member-id">${member}</span>
-          <span class="member-type">${getMemberType(member)}</span>
+          <span class="member-id">${escapeHTML(member)}</span>
+          <span class="member-type">${escapeHTML(getMemberType(member))}</span>
         </div>
       `).join('')}
     </div>

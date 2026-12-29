@@ -56,116 +56,82 @@ function toKIF(ultralink, options = {}) {
     kif += `        (well-adapted ?x ?y)))\n`;
   }
   
+  const predicate = createPredicateNamer();
+
   // Add entities and their attributes
   kif += `\n;; Entities and their attributes\n`;
   for (const entity of ultralink.entities.values()) {
-    // Define the entity as an instance of its type
-    // Capitalize the first letter of the type
-    const capitalizedType = entity.type.charAt(0).toUpperCase() + entity.type.slice(1);
-    kif += `(instance ${entity.id} ${capitalizedType})\n`;
-    
-    // Add entity attributes
-    for (const [key, value] of Object.entries(entity.attributes || {})) {
-      if (key !== 'type') {
-        // Format the value based on its type
-        let formattedValue;
-        if (typeof value === 'string') {
-          formattedValue = `"${value.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
-        } else if (typeof value === 'number') {
-          formattedValue = value;
-        } else if (typeof value === 'boolean') {
-          formattedValue = value ? 'true' : 'false';
-        } else {
-          formattedValue = `"${JSON.stringify(value).replace(/"/g, '\\"')}"`;
-        }
-        
-        kif += `(${key} ${entity.id} ${formattedValue})\n`;
-      }
-    }
-    kif += `\n`;
+    const id = formatTerm(entity.id);
+    const type = entity.type.charAt(0).toUpperCase() + entity.type.slice(1);
+    kif += `(instance ${id} ${formatTerm(type)})\n`;
+    kif += attributeFacts(entity.attributes, id, predicate);
+    kif += '\n';
   }
-  
-  // Add relationships
+
   kif += `;; Relationships\n`;
   for (const rel of ultralink.relationships.values()) {
-    // Define the relationship
-    kif += `(${rel.type} ${rel.source} ${rel.target})\n`;
-    
-    // Add relationship attributes
-    for (const [key, value] of Object.entries(rel.attributes || {})) {
-      if (key !== 'type') {
-        // Format the value based on its type
-        let formattedValue;
-        if (typeof value === 'string') {
-          formattedValue = `"${value.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
-        } else if (typeof value === 'number') {
-          formattedValue = value;
-        } else if (typeof value === 'boolean') {
-          formattedValue = value ? 'true' : 'false';
-        } else {
-          formattedValue = `"${JSON.stringify(value).replace(/"/g, '\\"')}"`;
-        }
-        
-        // Format relationship attributes without = prefix
-        kif += `(${key}-${rel.type} ${rel.source} ${rel.target} ${formattedValue})\n`;
-      }
-    }
-    kif += `\n`;
+    const endpoints = `${formatTerm(rel.source)} ${formatTerm(rel.target)}`;
+    kif += `(${predicate('rel', rel.type)} ${endpoints})\n`;
+    kif += attributeFacts(rel.attributes, endpoints, predicate, rel.type);
+    kif += '\n';
   }
-  
+
   return kif;
 }
 
-/**
- * Format a string for KIF
- * @param {string} str - String to format
- * @returns {string} Formatted string for KIF
- */
-function formatKIFString(str) {
-  if (str === null || str === undefined) return 'nil';
-  
-  str = String(str);
-  
-  // If it contains spaces, special characters, or is a number, wrap in quotes
-  if (/\s/.test(str) || 
-      str.includes('(') || 
-      str.includes(')') || 
-      str.includes(',') || 
-      str.includes('.') || 
-      !isNaN(Number(str))) {
-    return `"${str.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
-  }
-  return str;
+// Use a conservative set of bare KIF words. Operator and quantifier names
+// have syntax of their own, even when they look like ordinary identifiers.
+const RESERVED = new Set([
+  'not', 'and', 'or', 'xor', 'implies', 'iff', 'forall', 'exists', 'if', 'then', 'else', 'cond',
+  'quote', 'unquote', 'listof', 'setof', 'setofall', 'kappa', 'lambda', 'the', 'that',
+  'holds', 'value', 'apply', 'equal', 'distinct', 'true', 'false', 'nil',
+  'defobject', 'deffunction', 'defrelation', 'deflogical', 'defrule', 'defining-axiom',
+  'conservative-axiom', 'assert', 'eq'
+]);
+
+function isSymbol(text) {
+  return /^[A-Za-z][A-Za-z0-9_-]*$/.test(text) && !RESERVED.has(text.toLowerCase());
 }
 
-/**
- * Format any value as a KIF atom
- * @param {any} value - Value to format
- * @returns {string} Formatted value for KIF
- */
-function formatKIFAtom(value) {
-  if (typeof value === 'string') {
-    return formatKIFString(value);
-  } else if (typeof value === 'number') {
-    return value.toString();
-  } else if (typeof value === 'boolean') {
-    return value ? 'true' : 'false';
-  } else if (value === null || value === undefined) {
-    return 'nil';
-  } else if (Array.isArray(value)) {
-    // Format array as a list
-    return `(list ${value.map(formatKIFAtom).join(' ')})`;
-  } else if (typeof value === 'object') {
-    // Format object as a property list
-    const pairs = [];
-    for (const [k, v] of Object.entries(value)) {
-      pairs.push(formatKIFString(k));
-      pairs.push(formatKIFAtom(v));
+function formatTerm(value) {
+  const text = String(value);
+  return isSymbol(text) ? text : JSON.stringify(text);
+}
+
+// A predicate must be a symbol. Preserve unambiguous familiar spellings
+// and reserve ul- for encoded names. Escape underscores and hyphens too so
+// neither a literal escape nor a boundary between key and type can collide.
+function createPredicateNamer() {
+  const claimed = new Map(['instance', 'creationDate', 'entityCount', 'relationshipCount']
+    .map(name => [name, null]));
+  function encode(part) {
+    return String(part).replace(/[^A-Za-z0-9]/gu, ch => '_' + ch.codePointAt(0).toString(16) + '_');
+  }
+  return (kind, ...parts) => {
+    const name = parts.join('-');
+    if (isSymbol(name) && !name.startsWith('ul-')) {
+      const identity = JSON.stringify([kind, ...parts]);
+      if (!claimed.has(name)) claimed.set(name, identity);
+      if (claimed.get(name) === identity) return name;
     }
-    return `(plist ${pairs.join(' ')})`;
-  } else {
-    return formatKIFString(String(value));
-  }
+    return ['ul', kind, ...parts.map(encode)].join('-');
+  };
 }
 
-module.exports = { toKIF }; 
+function attributeFacts(attributes, subjects, predicate, relationshipType) {
+  let facts = '';
+  for (const [key, value] of Object.entries(attributes || {})) {
+    if (key === 'type' || value === undefined) continue;
+    const text = typeof value === 'object' ? JSON.stringify(value) : value;
+    if (text === undefined) continue;
+    const atom = JSON.stringify(text);
+    if (atom === undefined) throw new TypeError(`Unsupported KIF attribute: ${key}`);
+    const name = relationshipType === undefined
+      ? predicate('attr', key)
+      : predicate('edge', key, relationshipType);
+    facts += `(${name} ${subjects} ${atom})\n`;
+  }
+  return facts;
+}
+
+module.exports = { toKIF };

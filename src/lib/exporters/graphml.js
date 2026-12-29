@@ -50,7 +50,7 @@ function collectAttributeKeys(records, usedIds) {
 
   for (const { attributes } of records) {
     for (const name of Object.keys(attributes || {})) {
-      if (name === 'type' || keys.has(name)) continue;
+      if (keys.has(name)) continue;
 
       // Retain usable attribute names as IDs when they do not collide.
       let id = name;

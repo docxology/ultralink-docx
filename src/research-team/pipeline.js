@@ -1,38 +1,28 @@
 const fs = require('fs');
 const path = require('path');
+const { escapeXML } = require('../lib/utils');
 const { createEnhancedResearchTeamDataset } = require('./dataset-llm');
 
 // Repo-root-relative output locations (module lives at <root>/src/research-team)
 const BASE_OUTPUT_DIR = path.join(__dirname, '../../output/research-team');
 const LOGS_DIR = path.join(__dirname, '../../logs/research-team');
 
-// Define output silos
-const OUTPUT_SILOS = {
-  raw: path.join(BASE_OUTPUT_DIR, 'raw'),           // Raw data exports (JSON, CSV)
-  graph: path.join(BASE_OUTPUT_DIR, 'graph'),       // Graph visualizations
-  documents: path.join(BASE_OUTPUT_DIR, 'docs'),    // Document formats (PDF, HTML)
-  knowledge: path.join(BASE_OUTPUT_DIR, 'knowledge'),// Knowledge base (Obsidian)
-  visuals: path.join(BASE_OUTPUT_DIR, 'visuals'),   // Visual exports (PNG, SVG)
-  temporal: path.join(BASE_OUTPUT_DIR, 'temporal')  // Temporal analysis outputs
-};
-
-// Create all output directories if they don't exist
-function ensureDirectories() {
-  [LOGS_DIR, ...Object.values(OUTPUT_SILOS)].forEach(dir => {
-    if (!fs.existsSync(dir)) {
-      fs.mkdirSync(dir, { recursive: true });
-    }
-  });
+function outputSilos(outputDir) {
+  return {
+    raw: path.join(outputDir, 'raw'),
+    graph: path.join(outputDir, 'graph'),
+    documents: path.join(outputDir, 'docs'),
+    knowledge: path.join(outputDir, 'knowledge'),
+    visuals: path.join(outputDir, 'visuals'),
+    temporal: path.join(outputDir, 'temporal')
+  };
 }
 
-// Initialize timestamped logging (file + console)
-function createLogger() {
-  const logStream = fs.createWriteStream(path.join(LOGS_DIR, 'pipeline.log'), { flags: 'a' });
-  return (message) => {
-    const timestamp = new Date().toISOString();
-    const logMessage = `[${timestamp}] ${message}\n`;
-    logStream.write(logMessage);
-    console.log(logMessage);
+function createLogger(logDir) {
+  return message => {
+    const line = `[${new Date().toISOString()}] ${message}\n`;
+    fs.appendFileSync(path.join(logDir, 'pipeline.log'), line);
+    console.log(line);
   };
 }
 
@@ -54,18 +44,18 @@ const generateHtml = (data) => `
   <h1>Research Team Knowledge Graph</h1>
   ${data.entities.map(entity => `
     <div class="entity">
-      <h2>${entity.id}</h2>
-      <p>Type: ${entity.type}</p>
+      <h2>${escapeXML(entity.id)}</h2>
+      <p>Type: ${escapeXML(entity.type)}</p>
       ${entity.attributes.vector ? `
         <div class="vector-viz">
           <h3>Vector Embedding</h3>
-          <pre>${JSON.stringify(entity.attributes.vector, null, 2)}</pre>
+          <pre>${escapeXML(JSON.stringify(entity.attributes.vector, null, 2))}</pre>
         </div>
       ` : ''}
       ${entity.attributes.llm_insights ? `
         <div class="llm-insight">
           <h3>LLM Insights</h3>
-          <pre>${JSON.stringify(entity.attributes.llm_insights, null, 2)}</pre>
+          <pre>${escapeXML(JSON.stringify(entity.attributes.llm_insights, null, 2))}</pre>
         </div>
       ` : ''}
     </div>
@@ -78,20 +68,18 @@ const generateDot = (ultralink) => `
 digraph ResearchTeam {
   rankdir=LR;
   node [shape=box, style=rounded];
-  ${Array.from(ultralink.entities.values()).map(e => 
-    `"${e.id}" [label="${e.id}\\n(${e.type})"];`
+  ${Array.from(ultralink.entities.values(), ({ id, type }) =>
+    `${JSON.stringify(id)} [label=${JSON.stringify(`${id}\n(${type})`)}];`
   ).join('\n  ')}
-  ${Array.from(ultralink.entities.keys()).flatMap(sourceId => {
-    const links = ultralink.getLinks(sourceId);
-    return Array.from(links).map(link => 
-      `"${sourceId}" -> "${link.target}" [label="${link.type}"];`
-    );
-  }).join('\n  ')}
+  ${Array.from(ultralink.relationships.values(), ({ source, target, type }) =>
+    `${JSON.stringify(source)} -> ${JSON.stringify(target)} [label=${JSON.stringify(type)}];`
+  ).join('\n  ')}
 }`;
 
-async function runPipeline() {
-  ensureDirectories();
-  const log = createLogger();
+async function runPipeline({ outputDir = BASE_OUTPUT_DIR, logDir = LOGS_DIR } = {}) {
+  const silos = outputSilos(outputDir);
+  for (const dir of [logDir, ...Object.values(silos)]) fs.mkdirSync(dir, { recursive: true });
+  const log = createLogger(logDir);
   try {
     log('Starting Research Team Pipeline');
     
@@ -103,33 +91,32 @@ async function runPipeline() {
     log('Generating raw data exports');
     
     // JSON Export
-    const jsonOutput = ultralink.toJSON();
+    const jsonOutput = ultralink.toJSON({ asString: false });
     fs.writeFileSync(
-      path.join(OUTPUT_SILOS.raw, 'research-team.json'),
+      path.join(silos.raw, 'research-team.json'),
       JSON.stringify(jsonOutput, null, 2)
     );
     
     // CSV Export
     const csvOutput = ultralink.toCSV();
-    fs.writeFileSync(
-      path.join(OUTPUT_SILOS.raw, 'research-team.csv'),
-      csvOutput
-    );
-    
+    for (const filename of ['entities.csv', 'relationships.csv']) {
+      fs.writeFileSync(path.join(silos.raw, filename), csvOutput[filename]);
+    }
+
     // 2. Graph Exports
     log('Generating graph exports');
     
     // GraphML Export
     const graphmlOutput = ultralink.toGraphML();
     fs.writeFileSync(
-      path.join(OUTPUT_SILOS.graph, 'research-team.graphml'),
+      path.join(silos.graph, 'research-team.graphml'),
       graphmlOutput
     );
     
     // DOT Export for visualization
     const dotOutput = generateDot(ultralink);
     fs.writeFileSync(
-      path.join(OUTPUT_SILOS.graph, 'research-team.dot'),
+      path.join(silos.graph, 'research-team.dot'),
       dotOutput
     );
     
@@ -139,7 +126,7 @@ async function runPipeline() {
     // HTML Export
     const htmlOutput = generateHtml(jsonOutput);
     fs.writeFileSync(
-      path.join(OUTPUT_SILOS.documents, 'research-team.html'),
+      path.join(silos.documents, 'research-team.html'),
       htmlOutput
     );
     
@@ -148,14 +135,14 @@ async function runPipeline() {
     
     // Obsidian Export
     const obsidianOutput = ultralink.toObsidian();
-    const obsidianDir = path.join(OUTPUT_SILOS.knowledge, 'obsidian');
+    const obsidianDir = path.join(silos.knowledge, 'obsidian');
     if (!fs.existsSync(obsidianDir)) {
       fs.mkdirSync(obsidianDir);
     }
     
     for (const [filename, content] of Object.entries(obsidianOutput)) {
       fs.writeFileSync(
-        path.join(obsidianDir, `${filename}.md`),
+        path.join(obsidianDir, filename),
         content
       );
     }
@@ -173,7 +160,7 @@ async function runPipeline() {
     };
     
     fs.writeFileSync(
-      path.join(OUTPUT_SILOS.temporal, 'timeline.json'),
+      path.join(silos.temporal, 'timeline.json'),
       JSON.stringify(timeline, null, 2)
     );
     
@@ -192,10 +179,10 @@ async function runPipeline() {
       <div class="timeline">
         ${timeline.events.map(event => `
           <div class="event">
-            <h3>${event.timeframe}</h3>
-            <p>Impact Score: ${event.impact_score}</p>
+            <h3>${escapeXML(event.timeframe)}</h3>
+            <p>Impact Score: ${escapeXML(event.impact_score)}</p>
             <ul>
-              ${event.key_developments.map(dev => `<li>${dev}</li>`).join('')}
+              ${event.key_developments.map(dev => `<li>${escapeXML(dev)}</li>`).join('')}
             </ul>
           </div>
         `).join('')}
@@ -204,7 +191,7 @@ async function runPipeline() {
     </html>`;
     
     fs.writeFileSync(
-      path.join(OUTPUT_SILOS.temporal, 'timeline.html'),
+      path.join(silos.temporal, 'timeline.html'),
       timelineHtml
     );
     
@@ -212,19 +199,19 @@ async function runPipeline() {
     // This script will use external tools to generate PNG and PDF outputs
     const visualizationScript = `#!/bin/bash
 # Generate PNG from DOT
-dot -Tpng "${path.join(OUTPUT_SILOS.graph, 'research-team.dot')}" -o "${path.join(OUTPUT_SILOS.visuals, 'research-team-graph.png')}"
+dot -Tpng "${path.join(silos.graph, 'research-team.dot')}" -o "${path.join(silos.visuals, 'research-team-graph.png')}"
 
 # Generate PDF from HTML (requires wkhtmltopdf)
-wkhtmltopdf "${path.join(OUTPUT_SILOS.documents, 'research-team.html')}" "${path.join(OUTPUT_SILOS.documents, 'research-team.pdf')}"
-wkhtmltopdf "${path.join(OUTPUT_SILOS.temporal, 'timeline.html')}" "${path.join(OUTPUT_SILOS.temporal, 'timeline.pdf')}"
+wkhtmltopdf "${path.join(silos.documents, 'research-team.html')}" "${path.join(silos.documents, 'research-team.pdf')}"
+wkhtmltopdf "${path.join(silos.temporal, 'timeline.html')}" "${path.join(silos.temporal, 'timeline.pdf')}"
 
 # Generate PNG from HTML (requires wkhtmltoimage)
-wkhtmltoimage "${path.join(OUTPUT_SILOS.documents, 'research-team.html')}" "${path.join(OUTPUT_SILOS.visuals, 'research-team.png')}"
-wkhtmltoimage "${path.join(OUTPUT_SILOS.temporal, 'timeline.html')}" "${path.join(OUTPUT_SILOS.visuals, 'timeline.png')}"
+wkhtmltoimage "${path.join(silos.documents, 'research-team.html')}" "${path.join(silos.visuals, 'research-team.png')}"
+wkhtmltoimage "${path.join(silos.temporal, 'timeline.html')}" "${path.join(silos.visuals, 'timeline.png')}"
 `;
     
     fs.writeFileSync(
-      path.join(BASE_OUTPUT_DIR, 'generate-visuals.sh'),
+      path.join(outputDir, 'generate-visuals.sh'),
       visualizationScript,
       { mode: 0o755 }
     );
@@ -235,12 +222,12 @@ wkhtmltoimage "${path.join(OUTPUT_SILOS.temporal, 'timeline.html')}" "${path.joi
   } catch (error) {
     log(`Error in pipeline: ${error.message}`);
     log(error.stack);
-    process.exit(1);
+    throw error;
   }
 }
 module.exports = {
   runPipeline,
   generateHtml,
   generateDot,
-  OUTPUT_SILOS
+  OUTPUT_SILOS: outputSilos(BASE_OUTPUT_DIR)
 };

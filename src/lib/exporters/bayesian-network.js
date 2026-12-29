@@ -1,4 +1,61 @@
-const { getEntityType } = require("../utils");
+const { escapeXML } = require('../utils');
+
+// Budget across an entire export, counting each serialized copy of a table.
+// Priors and compact single rows cost only linear space in the graph.
+const MAX_EXPANDED_ROWS = 65536;
+
+const SYSTEM_DEPENDENCIES = new Map([
+  ['Car', {
+    engine_system: ['fuel_injection', 'engine_block', 'cooling_system'],
+    electrical_system: ['battery', 'alternator'],
+    hvac_system: ['electrical_system'],
+    airbag_system: ['electrical_system'],
+    brake_system: ['electrical_system']
+  }],
+  ['ResearchTeam', {
+    project_success: ['researcher_productivity', 'team_collaboration', 'resource_availability'],
+    publication_output: ['researcher_productivity', 'project_success']
+  }],
+  ['DesertEcosystem', {
+    biodiversity: ['temperature', 'rainfall', 'soil_quality'],
+    vegetation_cover: ['rainfall', 'soil_quality']
+  }],
+  ['ActiveInferenceLab', {
+    model_performance: ['data_quality', 'computational_resources'],
+    experiment_success: ['model_performance', 'data_quality'],
+    algorithm_convergence: ['computational_resources', 'model_performance']
+  }],
+  ['USAHistory', {
+    economic_growth: ['political_stability', 'technological_advancement'],
+    social_change: ['economic_growth', 'political_stability'],
+    international_relations: ['political_stability', 'economic_growth']
+  }],
+  ['NeurofeedbackResearch', {
+    feedback_accuracy: ['brain_activity', 'signal_quality'],
+    patient_progress: ['feedback_accuracy', 'treatment_adherence']
+  }],
+  ['HumanAnatomy', {
+    system_health: ['organ_function', 'cellular_activity'],
+    tissue_integrity: ['cellular_activity', 'metabolic_rate'],
+    organ_function: ['cellular_activity', 'metabolic_rate']
+  }]
+]);
+
+// The graph owns the live Maps. Older standalone exporters accepted a plain store.
+function records(graph, key) {
+  const map = graph[key];
+  return map instanceof Map ? Array.from(map.values()) : Object.values(graph.store?.[key] || {});
+}
+
+function xmlText(value) {
+  const text = String(value);
+  // XML 1.0 forbids these code points even in character references. Refuse
+  // malformed input rather than merging distinct names by removing characters.
+  if (/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uD800-\uDFFF\uFFFE\uFFFF]/u.test(text)) {
+    throw new TypeError('XMLBIF names and descriptions require XML 1.0 characters');
+  }
+  return escapeXML(text).replace(/\r/g, '&#13;');
+}
 
 class BayesianNetworkExporter {
   constructor(ultralink) {
@@ -13,27 +70,22 @@ class BayesianNetworkExporter {
    * @returns {string|Object} The Bayesian network representation
    */
   export(options = {}) {
-    const { 
-      outputFormat = 'json',
-      systemName  
-    } = options;
-    
-    // Get system type from options or determine from entities if not provided
-    const entities = Object.values(this.ultralink.store.entities || {});
-    const systemType = systemName || this._determineSystemType(entities);
-    
-    // Generate variables from both predefined system variables and actual entities
-    const systemVariables = this._generateSystemVariables(systemName || systemType);
-    const entityVariables = this._generateEntityVariables(entities);
+    const { outputFormat = 'json', systemName } = options;
+    const entities = records(this.ultralink, 'entities');
+    const links = records(this.ultralink, 'relationships');
+    const systemType = systemName || this._determineSystemType(entities, links);
+
+    // A graph ID may already be represented by a system variable.
+    const systemVariables = this._generateSystemVariables(systemType);
+    const systemIds = new Set(systemVariables.map(variable => variable.name));
+    const entityVariables = this._generateEntityVariables(entities.filter(entity => !systemIds.has(entity.id)));
     const variables = [...systemVariables, ...entityVariables];
-    
-    // Generate relationships
-    const relationships = this._generateRelationships(variables);
+    const relationships = this._generateRelationships(systemType, variables, links, outputFormat);
 
     if (outputFormat === 'json') {
       return {
         metadata: {
-          type: systemName || systemType,
+          type: systemType,
           timestamp: new Date().toISOString()
         },
         nodes: variables.map(v => ({
@@ -42,41 +94,41 @@ class BayesianNetworkExporter {
           outcomes: v.outcomes,
           comment: v.comment
         })),
-        edges: relationships.map(r => ({
-          source: r.for,
-          target: r.given ? r.given[0] : null,
-          probabilities: Array.isArray(r.table[0]) 
-            ? r.table.map(row => row.map(p => parseFloat(p.toFixed(5))))
-            : r.table.map(p => parseFloat(p.toFixed(5)))
-        })).filter(e => e.target !== null)
+        edges: relationships.flatMap(({ for: target, given, row, rows, constant }) => {
+          if (!given.length) return [];
+          const rounded = row.map(p => Number(p.toFixed(5)));
+          const probabilities = Array.from({ length: rows }, () => rounded.slice());
+          return given.map(source => ({
+            source, target, probabilities, ...(constant && { constant: true })
+          }));
+        })
       };
     } else if (outputFormat === 'bif') {
-      return this._generateBIF(systemName || systemType, variables, relationships);
+      return this._generateBIF(systemType, variables, relationships);
     } else {
       throw new Error(`Unsupported output format: ${outputFormat}`);
     }
   }
 
-  _determineSystemType(entities) {
+  _determineSystemType(entities, relationships) {
     if (entities.length === 0) return 'Generic';
 
     // First try to get the system type from the first entity's type
     const firstEntity = entities[0];
     if (firstEntity && firstEntity.type) {
-      const systemType = firstEntity.type.split('/')[0];
-      if (['Car', 'ResearchTeam', 'DesertEcosystem', 'ActiveInferenceLab', 'USAHistory', 'NeurofeedbackResearch', 'HumanAnatomy'].includes(systemType)) {
+      const systemType = String(firstEntity.type).split('/')[0];
+      if (SYSTEM_DEPENDENCIES.has(systemType)) {
         return systemType;
       }
     }
 
     // Try to determine from entity types and IDs
-    const types = entities.map(e => getEntityType(e).toLowerCase());
-    const ids = entities.map(e => e.id.toLowerCase());
+    const types = entities.map(e => String(e.type || '').toLowerCase());
+    const ids = entities.map(e => String(e.id).toLowerCase());
     const allText = [...types, ...ids].join(' ');
 
     // Try to determine from relationships
-    const relationships = Object.values(this.ultralink.store.relationships || {});
-    const relTypes = relationships.map(r => r.type.toLowerCase());
+    const relTypes = relationships.map(r => String(r.type || '').toLowerCase());
     const relText = relTypes.join(' ');
 
     // Check for specific system types
@@ -117,7 +169,7 @@ class BayesianNetworkExporter {
 
     // If no specific system type is found, try to determine from the first entity's type
     if (firstEntity && firstEntity.type) {
-      const baseType = firstEntity.type.split('/')[0];
+      const baseType = String(firstEntity.type).split('/')[0];
       if (baseType && baseType !== 'entity') {
         return baseType;
       }
@@ -313,132 +365,43 @@ class BayesianNetworkExporter {
     }));
   }
 
-  _generateRelationships(variables) {
-    const relationships = [];
-    
-    // Add base relationship for each variable
-    variables.forEach(variable => {
-      const relationship = {
-        for: variable.name,
-        given: null,
-        table: []
-      };
-      
-      // Generate probabilities based on variable type
-      relationship.table = this._generateBaseProbabilities(variable);
-      
-      // Normalize probabilities to sum to 1
-      if (Array.isArray(relationship.table[0])) {
-        // Multi-dimensional table
-        for (let i = 0; i < relationship.table.length; i++) {
-          const sum = relationship.table[i].reduce((a, b) => a + b, 0);
-          relationship.table[i] = relationship.table[i].map(p => p / sum);
+  _generateRelationships(systemType, variables, links, outputFormat) {
+    const byName = new Map(variables.map(variable => [variable.name, variable]));
+    const parents = new Map();
+    function addParent(child, parent) {
+      if (!byName.has(child) || !byName.has(parent)) return;
+      if (!parents.has(child)) parents.set(child, new Set());
+      parents.get(child).add(byName.get(parent));
+    }
+
+    const dependencies = SYSTEM_DEPENDENCIES.get(systemType) || {};
+    for (const [child, names] of Object.entries(dependencies)) {
+      for (const name of names) addParent(child, name);
+    }
+    for (const { source, target } of links) addParent(target, source);
+
+    // XMLBIF emits one table per child. JSON.stringify writes the same table
+    // once per incoming edge, even though the edges share an array in memory.
+    let remaining = MAX_EXPANDED_ROWS;
+    return variables.map(variable => {
+      const related = Array.from(parents.get(variable.name) || []);
+      const given = related.map(parent => parent.name);
+      const row = this._generateBaseProbabilities(variable);
+      const copies = outputFormat === 'bif' ? 1 : given.length;
+      let rows = 1;
+      for (const parent of related) {
+        rows *= parent.outcomes.length;
+        if (rows * copies > remaining) {
+          if (outputFormat === 'bif') {
+            throw new RangeError(`BIF conditional tables exceed ${MAX_EXPANDED_ROWS} rows at ${variable.name}`);
+          }
+          // Each combination uses the same illustrative distribution.
+          return { for: variable.name, given, row, rows: 1, constant: true };
         }
-      } else {
-        // One-dimensional table
-        const sum = relationship.table.reduce((a, b) => a + b, 0);
-        relationship.table = relationship.table.map(p => p / sum);
       }
-      
-      relationships.push(relationship);
+      if (given.length) remaining -= rows * copies;
+      return { for: variable.name, given, row, rows };
     });
-    
-    // Add relationships between variables
-    variables.forEach(variable => {
-      const related = this._findRelatedVariables(variable, variables);
-      if (related.length > 0) {
-        relationships.push({
-          for: variable.name,
-          given: related.map(r => r.name),
-          table: this._generateProbabilityTable(variable, related)
-        });
-      }
-    });
-
-    return relationships;
-  }
-
-  _findRelatedVariables(variable, variables) {
-    // System-specific relationships
-    const relationships = {
-      // Car system
-      engine_system: ['fuel_injection', 'engine_block', 'cooling_system'],
-      electrical_system: ['battery', 'alternator'],
-      hvac_system: ['electrical_system'],
-      airbag_system: ['electrical_system'],
-      brake_system: ['electrical_system'],
-
-      // Research team
-      project_success: ['researcher_productivity', 'team_collaboration', 'resource_availability'],
-      publication_output: ['researcher_productivity', 'project_success'],
-
-      // Desert ecosystem
-      biodiversity: ['temperature', 'rainfall', 'soil_quality'],
-      vegetation_cover: ['rainfall', 'soil_quality'],
-
-      // Active inference lab
-      model_performance: ['data_quality', 'computational_resources'],
-      experiment_success: ['model_performance', 'data_quality'],
-      algorithm_convergence: ['computational_resources', 'model_performance'],
-
-      // USA History
-      economic_growth: ['political_stability', 'technological_advancement'],
-      social_change: ['economic_growth', 'political_stability'],
-      international_relations: ['political_stability', 'economic_growth'],
-
-      // Neurofeedback research
-      feedback_accuracy: ['brain_activity', 'signal_quality'],
-      patient_progress: ['feedback_accuracy', 'treatment_adherence'],
-
-      // Human anatomy
-      system_health: ['organ_function', 'cellular_activity'],
-      tissue_integrity: ['cellular_activity', 'metabolic_rate'],
-      organ_function: ['cellular_activity', 'metabolic_rate']
-    };
-
-    // Add relationships from actual entities
-    const entityRelationships = Object.values(this.ultralink.store.relationships || {});
-    entityRelationships.forEach(rel => {
-      if (!relationships[rel.source]) {
-        relationships[rel.source] = [];
-      }
-      relationships[rel.source].push(rel.target);
-    });
-
-    return variables.filter(v => 
-      relationships[variable.name]?.includes(v.name)
-    );
-  }
-
-  _generateProbabilityTable(variable, givenVariables = []) {
-    // Get base probabilities for the variable
-    const baseProbabilities = this._generateBaseProbabilities(variable);
-    
-    if (givenVariables.length === 0) {
-      // Normalize probabilities to sum to 1
-      const sum = baseProbabilities.reduce((a, b) => a + b, 0);
-      return baseProbabilities.map(p => p / sum);
-    }
-    
-    // Calculate table size based on given variables
-    const tableSize = this._calculateTableSize(givenVariables);
-    const table = [];
-    
-    // Generate probability table for each combination of given variables
-    for (let i = 0; i < tableSize; i++) {
-      // Create a row of probabilities
-      const row = baseProbabilities.map(p => {
-        // Add some variation based on the combination index
-        const variation = (Math.sin(i * 0.5) * 0.1) + 1;
-        return p * variation;
-      });
-      
-      // Normalize row to sum to 1
-      const rowSum = row.reduce((a, b) => a + b, 0);
-      table.push(row.map(p => p / rowSum));
-    }
-    
-    return table;
   }
 
   _generateBaseProbabilities(variable) {
@@ -460,22 +423,14 @@ class BayesianNetworkExporter {
         probabilities = [0.9, 0.1]; // true, false
         break;
       default:
-        // Generate random probabilities that sum to approximately 1
-        probabilities = [];
-        const numOutcomes = variable.outcomes?.length || 2;
-        for (let i = 0; i < numOutcomes; i++) {
-          probabilities.push(Math.random());
-        }
+        // The graph supplies dependencies but no fitted probabilities.
+        // Uniform weights keep the same graph reproducible in Full Blob.
+        probabilities = Array(variable.outcomes.length).fill(1);
     }
     
     // Normalize probabilities to sum to 1
     const sum = probabilities.reduce((a, b) => a + b, 0);
     return probabilities.map(p => p / sum);
-  }
-
-  _calculateTableSize(givenVariables) {
-    return givenVariables.reduce((size, variable) => 
-      size * variable.outcomes.length, 1);
   }
 
   _generateBIF(systemName, variables, relationships) {
@@ -484,8 +439,8 @@ class BayesianNetworkExporter {
       '<?xml version="1.0"?>',
       '<BIF VERSION="0.3">',
       '<NETWORK>',
-      `<n>${systemName}</n>`,
-      `<COMMENT>Bayesian Network representing ${systemName} system components and their dependencies</COMMENT>`,
+      `<NAME>${xmlText(systemName)}</NAME>`,
+      `<PROPERTY>description = Bayesian Network representing ${xmlText(systemName)} system components and their dependencies</PROPERTY>`,
       '',
       '<!-- Variables -->',
     ];
@@ -510,39 +465,29 @@ class BayesianNetworkExporter {
   }
 
   _formatVariable(variable) {
-    return `<VARIABLE TYPE="discrete">
-    <NAME>${variable.name}</NAME>
-    ${variable.outcomes.map(outcome => `    <OUTCOME>${outcome}</OUTCOME>`).join('\n')}
-    <COMMENT>${variable.comment || ''}</COMMENT>
+    return `<VARIABLE TYPE="nature">
+    <NAME>${xmlText(variable.name)}</NAME>
+${variable.outcomes.map(outcome => `    <OUTCOME>${xmlText(outcome)}</OUTCOME>`).join('\n')}
+    <PROPERTY>description = ${xmlText(variable.comment)}</PROPERTY>
 </VARIABLE>`;
   }
 
   _formatDefinition(relationship) {
     const lines = [
       '<DEFINITION>',
-      `    <FOR>${relationship.for}</FOR>`
+      `    <FOR>${xmlText(relationship.for)}</FOR>`
     ];
     
     // Add given variables if any
     if (relationship.given && relationship.given.length > 0) {
       relationship.given.forEach(given => {
-        lines.push(`    <GIVEN>${given}</GIVEN>`);
+        lines.push(`    <GIVEN>${xmlText(given)}</GIVEN>`);
       });
     }
     
-    // Add probability table
-    if (Array.isArray(relationship.table[0])) {
-      // Multi-dimensional table
-      const tableLines = relationship.table.map(row => 
-        row.map(p => p.toFixed(5)).join(' ')
-      );
-      lines.push(`    <TABLE>${tableLines.join(' ')}</TABLE>`);
-    } else {
-      // One-dimensional table
-      const tableValues = relationship.table.map(p => p.toFixed(5)).join(' ');
-      lines.push(`    <TABLE>${tableValues}</TABLE>`);
-    }
-    
+    const row = relationship.row.map(p => p.toFixed(5)).join(' ');
+    lines.push(`    <TABLE>${Array(relationship.rows).fill(row).join(' ')}</TABLE>`);
+
     lines.push('</DEFINITION>');
     return lines.join('\n');
   }

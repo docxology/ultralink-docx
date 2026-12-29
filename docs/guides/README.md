@@ -7,7 +7,7 @@ flowchart TD
     UL[UltraLink Guides]
     
     subgraph Core[Core Usage]
-        API[API User Guide]
+        API[Shipped JavaScript API]
         Formats[Export Formats]
         Choosing[Choosing Format]
         Perf[Performance]
@@ -38,8 +38,9 @@ flowchart TD
 
 ## Core Usage Guides
 
-### [API User Guide](./api-user-guide.md)
-A comprehensive guide to using the UltraLink API, with examples and best practices for creating and managing knowledge graphs.
+### [Shipped JavaScript API](../api/shipped.md)
+Use the [API usage guide](../API_USAGE.md) for runnable code. The earlier
+[API design draft](api-user-guide.md) includes unimplemented proposals.
 
 ### [Export Formats Guide](../formats/README.md)
 Learn about the various export formats supported by UltraLink and how to use them effectively.
@@ -77,9 +78,9 @@ Instructions for creating custom exporters to support new formats or specialized
 
 ## Getting Started
 
-If you're new to UltraLink, we recommend starting with the [API User Guide](./api-user-guide.md) to learn the basics of creating and managing knowledge graphs. Then, explore the [Export Formats Guide](../formats/README.md) to understand how to share your knowledge in different formats.
-
-For AI-enhanced knowledge graphs, check out the [LLM Integration Guide](./llm-integration.md) to learn how to leverage language models with UltraLink.
+Start with the [first graph](../getting-started/quick-start.md), then
+choose an [export format](../formats/README.md). The LLM and extension
+guides describe [design proposals](../api/README.md#design-notes).
 
 ## Related Documentation
 

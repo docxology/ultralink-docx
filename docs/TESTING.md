@@ -1,12 +1,8 @@
 # UltraLink Testing Guide
 
-> **Freshness note (2026-08-31):** the "Continuous Integration" section below
-> describes CI that is NOT present in this repository (no `.github/workflows/`
-> exists as of 2026-08-31). Treat that section as aspirational/upstream
-> boilerplate. The authoritative local verify command is
-> `npm install && npx jest --ci --silent`; canonical backlog lives in
-> [TODO.md](../TODO.md).
-
+Use the [local verification guide](verification.md) for the locked setup,
+the required commands and the current status of automation. See the
+[backlog](../TODO.md) for planned test coverage.
 
 This guide provides detailed information on how to run, extend, and understand the UltraLink test suite.
 
@@ -15,7 +11,7 @@ This guide provides detailed information on how to run, extend, and understand t
 1. [Testing Overview](#testing-overview)
 2. [Test Categories](#test-categories)
 3. [Running Tests](#running-tests)
-4. [Continuous Integration](#continuous-integration)
+4. [Local verification](#local-verification)
 5. [Adding New Tests](#adding-new-tests)
 6. [Mocking and Fixtures](#mocking-and-fixtures)
 7. [Test Code Coverage](#test-code-coverage)
@@ -141,19 +137,11 @@ For more advanced options, see the test help:
 npm run test:help
 ```
 
-## Continuous Integration
+## Local verification
 
-UltraLink uses continuous integration (CI) workflows to run the test suite automatically on each commit and pull request. The CI configuration is defined in `.github/workflows/test.yml`.
-
-The CI workflow includes:
-
-1. Setting up multiple Node.js environments
-2. Installing dependencies
-3. Running the test suite
-4. Reporting test coverage
-5. Publishing test artifacts
-
-To see the latest CI results, check the GitHub Actions tab in the repository.
+GitHub Actions is disabled for this repository. Follow the
+[local verification guide](verification.md) and record the results for the
+commit under review. The tracked workflows are reference configurations.
 
 ## Adding New Tests
 

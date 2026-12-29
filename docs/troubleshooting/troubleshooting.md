@@ -1,6 +1,10 @@
-# UltraLink Troubleshooting Guide
+# Troubleshooting notes for earlier API designs
 
-This guide helps you diagnose and resolve common issues when working with UltraLink.
+> **Historical design draft.** Some examples assume proposed methods such as
+> `addEntitiesBatch`, `enableIndexing` and `dispose` that are unavailable in this
+> checkout. For current guidance, see the [troubleshooting index](README.md),
+> [installation guide](../getting-started/installation-guide.md) and
+> [shipped JavaScript interfaces](../api/shipped.md).
 
 ## Table of Contents
 

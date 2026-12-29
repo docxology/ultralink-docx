@@ -27,15 +27,10 @@ flowchart TD
 
 ## Troubleshooting Resources
 
-### [Main Troubleshooting Guide](./troubleshooting.md)
-
-A comprehensive guide to diagnosing and resolving common issues:
-
-- General troubleshooting approach
-- Error code reference
-- Common pitfalls and solutions
-- Configuration troubleshooting
-- Environment-specific issues
+For dependency errors, check the [source installation guide](../getting-started/installation-guide.md).
+For an unknown method, compare your call with the [shipped API](../api/shipped.md)
+and [first graph](../getting-started/quick-start.md). The earlier
+[troubleshooting draft](troubleshooting.md) also discusses proposed interfaces.
 
 ### [HTML Website Export Troubleshooting](./html-website-export.md)
 

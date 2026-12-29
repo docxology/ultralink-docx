@@ -5,7 +5,7 @@
  * with embedded templated summaries and system-specific content.
  */
 
-const sharp = require('sharp');
+const { escapeXML } = require('../utils');
 const fs = require('fs');
 const path = require('path');
 
@@ -162,7 +162,7 @@ async function generateSystemVisualization(systemType, options = {}) {
     return outputPath;
   } else {
     // Get template for the system type (default if not found)
-    const template = SYSTEM_TEMPLATES[normalizedSystemType] || SYSTEM_TEMPLATES.default;
+    const template = getSystemTemplate(systemType);
     
     // Set defaults
     const width = options.width || 1200;
@@ -175,6 +175,7 @@ async function generateSystemVisualization(systemType, options = {}) {
     const svgString = generateSystemSVG(systemType, template, width, height, layout, style);
     
     // Convert SVG to PNG
+    const sharp = require('sharp');
     const pngBuffer = await sharp(Buffer.from(svgString))
       .resize({
         width: width,
@@ -201,6 +202,11 @@ async function generateSystemVisualization(systemType, options = {}) {
   }
 }
 
+function getSystemTemplate(systemType) {
+  const name = String(systemType).toLowerCase();
+  return Object.hasOwn(SYSTEM_TEMPLATES, name) ? SYSTEM_TEMPLATES[name] : SYSTEM_TEMPLATES.default;
+}
+
 /**
  * Generate SVG string with system-specific visualization and templated summary
  * 
@@ -213,8 +219,7 @@ async function generateSystemVisualization(systemType, options = {}) {
  * @returns {string} SVG string
  */
 function generateSystemSVG(systemType, template, width, height, layout = 'force', style = 'default') {
-  // Normalize system type for display
-  const displaySystemType = systemType.charAt(0).toUpperCase() + systemType.slice(1).toLowerCase();
+  template ??= getSystemTemplate(systemType);
   
   // Adjust colors based on style
   let colorScheme = [...template.colorScheme];
@@ -261,8 +266,8 @@ function generateSystemSVG(systemType, template, width, height, layout = 'force'
   
   <!-- System date and info -->
   <text x="${width-60}" y="80" text-anchor="end" font-size="14" fill="#666">Generated: ${new Date().toLocaleDateString()}</text>
-  <text x="${width-60}" y="100" text-anchor="end" font-size="14" fill="#666">System ID: ${systemType.toUpperCase()}-${Math.floor(Math.random()*10000).toString().padStart(4, '0')}</text>
-  <text x="${width-60}" y="120" text-anchor="end" font-size="14" fill="#666">Layout: ${layout} / Style: ${style}</text>
+  <text x="${width-60}" y="100" text-anchor="end" font-size="14" fill="#666">System ID: ${escapeXML(systemType.toUpperCase())}-${Math.floor(Math.random()*10000).toString().padStart(4, '0')}</text>
+  <text x="${width-60}" y="120" text-anchor="end" font-size="14" fill="#666">Layout: ${escapeXML(layout)} / Style: ${escapeXML(style)}</text>
   
   <!-- Visualization area -->
   <g transform="translate(0, 50)">`;
@@ -657,8 +662,7 @@ async function generateAllSystemVisualizations(options = {}) {
  */
 function generateSystemHTML(systemType, options = {}) {
   // Get template and generate SVG
-  const normalizedSystemType = systemType.toLowerCase();
-  const template = SYSTEM_TEMPLATES[normalizedSystemType] || SYSTEM_TEMPLATES.default;
+  const template = getSystemTemplate(systemType);
   const width = options.width || 1200;
   const height = options.height || 900;
   const layout = options.layout || 'force';
@@ -861,6 +865,7 @@ module.exports = {
   generateSystemVisualization,
   generateAllSystemVisualizations,
   generateSystemSVG,
+  getSystemTemplate,
   generateSystemHTML,
   SYSTEM_TEMPLATES,
   testHTMLVisualization: async function(systemType = 'neurofeedback', options = {}) {

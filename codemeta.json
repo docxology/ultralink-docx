@@ -4,7 +4,7 @@
   "name": "ultralink-docx",
   "description": "UltraLink is a JavaScript library for representing entities, typed directed relationships, and their metadata in a knowledge graph. The library provides data exports including JSON, GraphML and CSV, along with graph views and additional format integrations.",
   "version": "0.1.0",
-  "license": "https://spdx.org/licenses/Apache-2.0",
+  "license": "https://spdx.org/licenses/MIT",
   "codeRepository": "https://github.com/docxology/ultralink-docx",
   "author": [
     {

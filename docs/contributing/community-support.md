@@ -8,7 +8,7 @@ Start with the project documentation. Use the issue tracker to report bugs or pr
 
 - [Getting Started from Source](../getting-started/quick-start.md) — install from the checkout and build a first graph
 - [Creating Entities](../API_USAGE.md#creating-entities)
-- [Troubleshooting Guide](../troubleshooting/troubleshooting.md)
+- [Troubleshooting](../troubleshooting/README.md)
 - [FAQ](../faq.md)
 
 ### GitHub Issues

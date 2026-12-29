@@ -64,7 +64,7 @@ async function runResearchTeamRenderTests() {
 
     // Test JSON export
     logger.log('Testing JSON export');
-    const json = ultralink.toJSON();
+    const json = ultralink.toJSON({ asString: false });
     await fs.writeFile(
       path.join(OUTPUT_DIR, 'research-team.json'),
       JSON.stringify(json, null, 2)
@@ -77,12 +77,12 @@ async function runResearchTeamRenderTests() {
     // Test CSV export
     logger.log('Testing CSV export');
     const csv = ultralink.toCSV();
-    await fs.writeFile(
-      path.join(OUTPUT_DIR, 'research-team.csv'),
-      csv
-    );
+    for (const filename of ['entities.csv', 'relationships.csv']) {
+      await fs.writeFile(path.join(OUTPUT_DIR, filename), csv[filename]);
+    }
     logger.log('CSV export completed', {
-      lineCount: csv.split('\n').length,
+      entityCount: ultralink.entities.size,
+      relationshipCount: ultralink.relationships.size,
       format: 'CSV'
     });
 
@@ -106,7 +106,7 @@ async function runResearchTeamRenderTests() {
     const obsidianFiles = ultralink.toObsidian();
     for (const [filename, content] of Object.entries(obsidianFiles)) {
       await fs.writeFile(
-        path.join(obsidianDir, `${filename}.md`),
+        path.join(obsidianDir, filename),
         content
       );
     }
@@ -122,7 +122,7 @@ async function runResearchTeamRenderTests() {
       const subset = createEnhancedResearchTeamSubset(aspect);
       
       // Export subset to JSON
-      const subsetJson = subset.toJSON();
+      const subsetJson = subset.toJSON({ asString: false });
       await fs.writeFile(
         path.join(OUTPUT_DIR, `research-team-${aspect}.json`),
         JSON.stringify(subsetJson, null, 2)

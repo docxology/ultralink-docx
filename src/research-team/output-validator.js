@@ -2,6 +2,23 @@ const fs = require('fs');
 const path = require('path');
 const assert = require('assert').strict;
 const xml2js = require('xml2js');
+const { Readable } = require('node:stream');
+const csvParser = require('csv-parser');
+
+function validateVector(vector) {
+  assert(Array.isArray(vector.embedding) && vector.embedding.length, 'Vector embedding should be a non-empty array');
+  assert(typeof vector.cluster === 'string', 'Vector cluster should be a string');
+  assert(Number.isFinite(vector.centroid_distance), 'Centroid distance should be a number');
+}
+
+function validateLinks(entities, links) {
+  assert(Array.isArray(entities) && entities.length, 'Expected research entities');
+  assert(Array.isArray(links) && links.length, 'Expected research relationships');
+  const ids = new Set(entities.map(entity => entity.id));
+  for (const link of links) {
+    assert(link.type && ids.has(link.source) && ids.has(link.target), 'Expected typed links between known entities');
+  }
+}
 
 class OutputValidator {
   constructor(outputDir) {
@@ -27,13 +44,43 @@ class OutputValidator {
     });
   }
 
+  async validatePipeline() {
+    const file = name => path.join(this.outputDir, name);
+    await this.validateJSON(file('raw/research-team.json'));
+    await this.validateCSV(file('raw/entities.csv'));
+    await this.validateCSV(file('raw/relationships.csv'));
+    await this.validateGraphML(file('graph/research-team.graphml'));
+    await this.validateHTML(file('docs/research-team.html'));
+    await this.validateObsidian(file('knowledge/obsidian'));
+    await this.validateTimeline(file('temporal/timeline.json'));
+    return this.generateReport();
+  }
+
+  async validateDashboard(dirPath) {
+    try {
+      const html = await fs.promises.readFile(path.join(dirPath, 'index.html'), 'utf8');
+      assert(html.includes('id="network-viz"') && html.includes('id="entity-details"'), 'Missing dashboard views');
+      assert(html.includes('src="dashboard.js"') && html.includes('href="styles.css"'), 'Missing dashboard assets');
+      for (const file of ['dashboard.js', 'styles.css']) {
+        assert((await fs.promises.stat(path.join(dirPath, file))).size > 0, 'Empty ' + file);
+      }
+      const match = html.match(/window\.researchData = (.*);/);
+      assert(match, 'Expected embedded dashboard data');
+      const { entities, links } = JSON.parse(match[1]);
+      validateLinks(entities, links);
+      this.addResult('Dashboard Validation', true, { entityCount: entities.length, linkCount: links.length });
+    } catch (error) {
+      this.addResult('Dashboard Validation', false, { error: error.message });
+    }
+  }
+
   async validateJSON(filePath) {
     try {
       const content = await fs.promises.readFile(filePath, 'utf8');
       const data = JSON.parse(content);
       
       // Validate structure
-      assert(Array.isArray(data.entities), 'Entities should be an array');
+      validateLinks(data.entities, data.relationships);
       assert(data.metadata, 'Metadata should exist');
       
       // Validate required metadata
@@ -53,12 +100,8 @@ class OutputValidator {
         assert(entity.attributes, 'Entity should have attributes');
         
         // Validate vector data if present
-        if (entity.attributes.vector) {
-          assert(Array.isArray(entity.attributes.vector.embedding), 'Vector embedding should be an array');
-          assert(typeof entity.attributes.vector.cluster === 'string', 'Vector cluster should be a string');
-          assert(typeof entity.attributes.vector.centroid_distance === 'number', 'Centroid distance should be a number');
-        }
-        
+        if (entity.attributes.vector) validateVector(entity.attributes.vector);
+
         // Validate LLM insights if present
         if (entity.attributes.llm_insights) {
           assert(Array.isArray(entity.attributes.llm_insights.key_findings), 'Key findings should be an array');
@@ -103,25 +146,31 @@ class OutputValidator {
       const keys = result.graphml.key;
       const keyIds = keys.map(k => k.$.id);
       
-      // Validate required attributes
-      assert(keyIds.includes('vector_embedding'), 'Should have vector embedding key');
-      assert(keyIds.includes('vector_cluster'), 'Should have vector cluster key');
-      assert(keyIds.includes('type'), 'Should have type key');
-      
-      // Validate node data
+      assert.equal(new Set(keyIds).size, keyIds.length, 'GraphML key IDs should be unique');
+      assert(keyIds.includes('type') && keyIds.includes('relationship_type'), 'Missing structural type keys');
+      const vector = keys.find(({ $ }) => $.for === 'node' && $['attr.name'] === 'vector');
+      assert(vector, 'Should have a node vector key');
+      let vectorCount = 0;
       for (const node of graph.node) {
         assert(node.$.id, 'Node should have ID');
-        if (node.data) {
-          const dataKeys = node.data.map(d => d.$.key);
-          assert(dataKeys.length > 0, 'Node should have data attributes');
+        assert(node.data?.some(item => item.$.key === 'type' && item._), 'Missing node type');
+        const data = node.data.find(item => item.$.key === vector.$.id);
+        if (data) {
+          validateVector(JSON.parse(data._));
+          vectorCount++;
         }
+      }
+      assert(vectorCount, 'Expected at least one vector');
+      for (const edge of graph.edge) {
+        assert(edge.$.source && edge.$.target, 'Missing edge endpoints');
+        assert(edge.data?.some(item => item.$.key === 'relationship_type' && item._), 'Missing edge type');
       }
 
       this.addResult('GraphML Validation', true, {
         nodeCount: graph.node.length,
         edgeCount: graph.edge.length,
         attributeKeys: keyIds,
-        hasMetadataNode: graph.node.some(n => n.$.id === 'metadata')
+        vectorCount
       });
     } catch (error) {
       this.addResult('GraphML Validation', false, {
@@ -131,87 +180,75 @@ class OutputValidator {
   }
 
   async validateCSV(filePath) {
+    const edges = path.basename(filePath) === 'relationships.csv';
+    const name = edges ? 'Relationship CSV Validation' : 'CSV Validation';
     try {
-      const content = await fs.promises.readFile(filePath, 'utf8');
-      const lines = content.split('\n');
-      
-      // Validate header
-      const header = lines[0].split(',');
-      assert(header.includes('id'), 'Should have ID column');
-      assert(header.includes('type'), 'Should have type column');
-      
-      // Validate required columns
-      const requiredPrefixes = ['vector_', 'temporal_', 'llm_insights_', 'metadata_'];
-      for (const prefix of requiredPrefixes) {
-        assert(header.some(col => col.startsWith(prefix)), `Should have ${prefix} columns`);
+      const content = await fs.promises.readFile(filePath);
+      const rows = [];
+      for await (const row of Readable.from([content]).pipe(csvParser({ strict: true }))) {
+        rows.push(row);
       }
-      
-      // Validate data rows
-      const dataRows = lines.slice(1).filter(line => line.trim());
-      for (const row of dataRows) {
-        const cells = row.split(',');
-        assert(cells.length === header.length, 'Row should have same number of columns as header');
-        assert(cells[0], 'Row should have non-empty ID');
+      assert(rows.length, 'Expected CSV data rows');
+      const header = Object.keys(rows[0]);
+      const required = edges ? ['source', 'target', 'type'] : ['id', 'type', 'vector', 'llm_insights'];
+      for (const field of required) assert(header.includes(field), `Missing CSV column ${field}`);
+      for (const row of rows) {
+        assert(row.type, 'Missing CSV type');
+        if (edges) {
+          assert(row.source && row.target, 'Missing CSV endpoint');
+        } else {
+          assert(row.id, 'Missing CSV ID');
+          if (row.vector) validateVector(JSON.parse(row.vector));
+          if (row.llm_insights) assert(Array.isArray(JSON.parse(row.llm_insights).key_findings), 'Missing key findings');
+        }
       }
-
-      // Analyze column categories
-      const columnCategories = {
-        vector: header.filter(h => h.startsWith('vector_')),
-        temporal: header.filter(h => h.startsWith('temporal_')),
-        llm: header.filter(h => h.startsWith('llm_insights_')),
-        metadata: header.filter(h => h.startsWith('metadata_'))
-      };
-
-      this.addResult('CSV Validation', true, {
+      if (!edges) {
+        assert(rows.some(row => row.vector) && rows.some(row => row.llm_insights), 'Missing research attributes');
+      }
+      this.addResult(name, true, {
         columnCount: header.length,
-        rowCount: dataRows.length,
-        columnCategories,
-        uniqueTypes: [...new Set(dataRows.map(row => row.split(',')[header.indexOf('type')]))]
+        rowCount: rows.length,
+        uniqueTypes: [...new Set(rows.map(row => row.type))]
       });
     } catch (error) {
-      this.addResult('CSV Validation', false, {
-        error: error.message
-      });
+      this.addResult(name, false, { error: error.message });
     }
   }
 
   async validateObsidian(dirPath) {
     try {
-      const files = await fs.promises.readdir(dirPath);
-      assert(files.length > 0, 'Should have markdown files');
-      
+      const files = (await fs.promises.readdir(dirPath)).filter(file => file.endsWith('.md'));
+      assert(files.includes('index.md') && files.length > 1, 'Expected an index and entity notes');
+      const names = new Set(files.map(file => file.slice(0, -3)));
       const validations = await Promise.all(files.map(async file => {
         const content = await fs.promises.readFile(path.join(dirPath, file), 'utf8');
-        
-        // Basic structure validation
-        const hasTitle = content.includes('# ');
-        const hasLinks = content.includes('[[');
-        const hasVector = content.includes('vector');
-        const hasMetadata = content.includes('## Metadata');
-        
-        // Section validation
-        const sections = content.split('\n## ').map(s => s.split('\n')[0]);
-        
+        const sections = [...content.matchAll(/^## (.+)$/gm)].map(match => match[1]);
+        const links = [...content.matchAll(/\[\[([^\]|]+)(?:\|[^\]]*)?\]\]/g)].map(match => match[1]);
+        assert(/^# .+/m.test(content), `Missing title in ${file}`);
+        assert(links.every(name => names.has(name)), `Broken note link in ${file}`);
+        if (file === 'index.md') {
+          assert(sections.includes('Entities'), 'Missing index entity list');
+          const listed = new Set(links);
+          for (const name of names) assert(name === 'index' || listed.has(name), `Unlisted note ${name}`);
+        } else {
+          assert(content.startsWith('---\n') && /^id: .+/m.test(content) && /^type: .+/m.test(content),
+            `Missing frontmatter in ${file}`);
+          for (const heading of ['Metadata', 'Attributes', 'Relationships']) {
+            assert(sections.includes(heading), `Missing ${heading} in ${file}`);
+          }
+        }
         return {
-          file,
-          valid: hasTitle && hasLinks && hasVector && hasMetadata,
-          sections: sections.filter(Boolean),
-          linkCount: (content.match(/\[\[.*?\]\]/g) || []).length,
-          hasVectorData: content.includes('Vector Metadata'),
-          hasLLMInsights: content.includes('LLM Insights')
+          file, valid: true, sections, linkCount: links.length,
+          hasVectorData: content.includes('**vector**:'),
+          hasLLMInsights: content.includes('**llm_insights**:')
         };
       }));
-
       this.addResult('Obsidian Validation', true, {
-        fileCount: files.length,
-        validations,
-        allValid: validations.every(v => v.valid),
-        averageLinkCount: validations.reduce((acc, v) => acc + v.linkCount, 0) / validations.length
+        fileCount: files.length, validations, allValid: true,
+        averageLinkCount: validations.reduce((sum, item) => sum + item.linkCount, 0) / files.length
       });
     } catch (error) {
-      this.addResult('Obsidian Validation', false, {
-        error: error.message
-      });
+      this.addResult('Obsidian Validation', false, { error: error.message, allValid: false });
     }
   }
 
@@ -222,8 +259,7 @@ class OutputValidator {
       // Basic structure validation
       assert(content.includes('<!DOCTYPE html>'), 'Should be HTML5');
       assert(content.includes('<title>'), 'Should have title');
-      assert(content.includes('vector-viz'), 'Should include vector visualization');
-      assert(content.includes('llm-insight'), 'Should include LLM insights');
+
       
       // Style validation
       const hasStyles = content.includes('<style>');
@@ -234,6 +270,7 @@ class OutputValidator {
       const vectorVizCount = (content.match(/<div class="vector-viz">/g) || []).length;
       const llmInsightCount = (content.match(/<div class="llm-insight">/g) || []).length;
 
+      assert(entityCount && vectorVizCount && llmInsightCount, 'Missing entity, vector or insight sections');
       this.addResult('HTML Validation', true, {
         size: content.length,
         hasStyles,
@@ -256,7 +293,7 @@ class OutputValidator {
       const data = JSON.parse(content);
       
       // Structure validation
-      assert(Array.isArray(data.events), 'Should have events array');
+      assert(Array.isArray(data.events) && data.events.length, 'Should have timeline events');
       assert(data.metadata, 'Should have timeline metadata');
       assert(data.metadata.start_date, 'Should have start date');
       assert(data.metadata.end_date, 'Should have end date');
@@ -295,7 +332,7 @@ class OutputValidator {
         total: this.results.total,
         passed: this.results.passed,
         failed: this.results.failed,
-        successRate: `${((this.results.passed / this.results.total) * 100).toFixed(2)}%`
+        successRate: `${((this.results.passed / (this.results.total || 1)) * 100).toFixed(2)}%`
       },
       tests: this.results.tests
     };

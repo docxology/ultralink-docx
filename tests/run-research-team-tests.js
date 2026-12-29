@@ -64,23 +64,9 @@ class TestReportGenerator {
   async validateOutputs() {
     const validator = new OutputValidator(OUTPUT_DIR);
     
-    // Validate raw data outputs
-    await validator.validateJSON(path.join(OUTPUT_DIR, 'raw/research-team.json'));
-    await validator.validateCSV(path.join(OUTPUT_DIR, 'raw/research-team.csv'));
-    
-    // Validate graph outputs
-    await validator.validateGraphML(path.join(OUTPUT_DIR, 'graph/research-team.graphml'));
-    
-    // Validate document outputs
-    await validator.validateHTML(path.join(OUTPUT_DIR, 'docs/research-team.html'));
-    
-    // Validate knowledge base
-    await validator.validateObsidian(path.join(OUTPUT_DIR, 'knowledge/obsidian'));
-    
-    // Validate temporal analysis
-    await validator.validateTimeline(path.join(OUTPUT_DIR, 'temporal/timeline.json'));
-    
-    this.results.outputValidation = validator.generateReport();
+    this.results.outputValidation = await validator.validatePipeline();
+    const { total, failed } = this.results.outputValidation.summary;
+    this.addTestSuite('Output Validation', total > 0 && failed === 0, this.results.outputValidation.summary);
   }
 
   async generateReport() {
@@ -231,6 +217,7 @@ async function runAllTests() {
 
     // Generate and save report
     const { reportFile, htmlFile } = await reporter.generateReport();
+    if (reporter.results.failedTests) process.exitCode = 1;
     console.log(`
 Test execution completed!
 JSON Report: ${reportFile}

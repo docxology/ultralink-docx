@@ -1,6 +1,10 @@
-# UltraLink API User Guide
+# UltraLink API design draft
 
-This guide provides a comprehensive overview of UltraLink's API, featuring examples and best practices for effective implementation.
+> **Historical design draft.** This page includes proposed methods such as
+> `hasEntity`, `patchEntity` and `removeEntity`. Its examples require interfaces
+> that the current package does not implement. Start with the
+> [first graph walkthrough](../getting-started/quick-start.md), then use the
+> [shipped methods](../api/shipped.md) and [API usage guide](../API_USAGE.md).
 
 ## Table of Contents
 
@@ -46,18 +50,13 @@ graph TD
 
 ### Installation
 
-```bash
-npm install ultralink
-# or
-yarn add ultralink
-```
+Use the [source checkout instructions](../getting-started/installation-guide.md)
+for the current library. The remaining sections illustrate the proposed API.
 
 ### Basic Usage
 
 ```javascript
-const { UltraLink } = require('ultralink');
-// or using ES modules
-// import { UltraLink } from 'ultralink';
+const { UltraLink } = require('.');
 
 // Create a new UltraLink instance
 const ultralink = new UltraLink();

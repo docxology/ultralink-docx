@@ -236,11 +236,11 @@ describe('UltraLink Data Export', () => {
       
       // Verify complex attributes are properly escaped
       expect(kif).toContain('(instance test-entity Complex_type)');
-      expect(kif).toContain('(name with spaces test-entity "Test Entity")');
+      expect(kif).toContain('(ul-attr-name_20_with_20_spaces test-entity "Test Entity")');
       expect(kif).toContain('(numeric test-entity 42)');
       expect(kif).toContain('(boolean test-entity true)');
-      expect(kif).toContain('(nested.property test-entity "nested value")');
-      expect(kif).toContain('(special"characters test-entity "value with \\"quotes\\"")');
+      expect(kif).toContain('(ul-attr-nested_2e_property test-entity "nested value")');
+      expect(kif).toContain('(ul-attr-special_22_characters test-entity "value with \\"quotes\\"")');
     });
   });
 }); 

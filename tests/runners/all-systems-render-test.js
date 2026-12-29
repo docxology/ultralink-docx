@@ -162,8 +162,8 @@ async function renderSystem(systemName, system, logger) {
           await fs.mkdir(obsidianDir, { recursive: true });
           
           // Write each file to the obsidian directory
-          for (const [id, content] of Object.entries(obsidianFiles)) {
-            const filePath = path.join(obsidianDir, `${id}.md`);
+          for (const [filename, content] of Object.entries(obsidianFiles)) {
+            const filePath = path.join(obsidianDir, filename);
             await fs.writeFile(filePath, content);
           }
           
@@ -175,10 +175,7 @@ async function renderSystem(systemName, system, logger) {
           await fs.mkdir(bayesianDir, { recursive: true });
           
           // Generate Bayesian Network representation
-          output = await system.toBayesianNetwork({ 
-            format: 'json', 
-            includeParameters: true 
-          });
+          output = await system.toBayesianNetwork({ outputFormat: 'json', systemName });
           outputPath = path.join(bayesianDir, `${systemName}-bayesian.json`);
           
           if (typeof output !== 'string') {
@@ -187,7 +184,7 @@ async function renderSystem(systemName, system, logger) {
           await fs.writeFile(outputPath, output);
           
           // Additionally generate BIF format for interoperability
-          const bifOutput = await system.toBayesianNetwork({ format: 'bif' });
+          const bifOutput = await system.toBayesianNetwork({ outputFormat: 'bif', systemName });
           await fs.writeFile(path.join(bayesianDir, `${systemName}.bif`), bifOutput);
           
           outputPath = bayesianDir;

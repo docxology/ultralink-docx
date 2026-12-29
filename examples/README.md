@@ -6,10 +6,12 @@ This directory contains various examples demonstrating the capabilities of the U
 
 To run these examples, you'll need to have UltraLink installed. If you haven't installed it yet, follow the instructions in the main [README.md](../README.md) file.
 
-All examples can be run with Node.js:
+Run the introductory examples from the root of a source checkout with Node.js 22.15 or later.
 
 ```bash
 node examples/basic-usage.js
+node examples/database-export.js
+node examples/integrity-checking.js
 ```
 
 ## Available Examples
@@ -23,7 +25,6 @@ This example demonstrates the fundamental features of UltraLink:
 - Establishing relationships between entities
 - Parsing text documents with Obsidian-style links
 - Exporting entities to Obsidian format
-- Using custom formatters
 - Adding custom parsers for different link formats
 - Querying relationships by type
 
@@ -33,29 +34,18 @@ This is a great starting point if you're new to UltraLink.
 
 **File**: [database-export.js](./database-export.js)
 
-This example shows how to export UltraLink data to SQL format:
-- Creating entities and relationships
-- Generating SQL statements for the entire knowledge base
-- Exporting specific relationship types
-- Exporting individual entities to SQL
-
-Use this example if you need to integrate UltraLink with a relational database.
+This example uses `toJSON({ asString: false })` and Node’s built-in
+`node:sqlite` module. It binds entities and directed relationships to
+SQL statements, then prints a relationship query and a person record.
+The database lives in memory for the duration of the example.
 
 ### Integrity Checking
 
 **File**: [integrity-checking.js](./integrity-checking.js)
 
-This example demonstrates UltraLink's data integrity features:
-- Creating valid and invalid entities
-- Establishing proper and improper relationships
-- Running various integrity checks:
-  - Link targets validation
-  - Bidirectional relationship validation
-  - Entity attribute validation
-- Fixing integrity issues
-- Re-running checks after fixes
-
-Use this example to understand how to ensure data quality in your UltraLink knowledge base.
+The example passes an `EntityStore` to the [integrity checker](../src/integrity/checker.js).
+It checks valid records, reports a missing target, adds the missing place and
+prints the result of the final check.
 
 ### Visualization Example
 
@@ -131,7 +121,7 @@ SVG or text returned in place of a PNG is a format failure and is not saved
 under a PNG filename.
 
 Each system's `obsidian` directory uses the filenames returned by `toObsidian`,
-including `index.md` and one `<entity-id>.md` per entity, so links such as
+including `index.md` and a safe filename per entity. For example, links such as
 `[[saguaro]]` resolve to `saguaro.md`. Use a fresh output tree when regenerating
 a vault that contains old `.md.md` files; the renderer does not remove them.
 

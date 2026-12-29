@@ -340,7 +340,7 @@ async function toYAML(options = {}) {
 
 All contributions go through a review process:
 
-1. Automated checks: CI runs linting and tests on pull requests
+1. Run the [local verification checks](../verification.md) and record the results for review
 2. Code review: At least one maintainer reviews the code
 3. Feedback: You may be asked to make changes to your contribution
 4. Approval: Once approved, a maintainer will merge your contribution

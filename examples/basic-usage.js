@@ -4,13 +4,13 @@
  * This example demonstrates the basic functionality of the UltraLink system.
  */
 
-const { UltraLink } = require('../src');
+const { UltraLink, UltraLinkParser } = require('../src');
 
 // Create a new UltraLink instance
 const ultralink = new UltraLink();
 
 // Create some entities
-const alanTuring = ultralink.addEntity('Alan Turing', 'person', {
+ultralink.addEntity('Alan Turing', 'person', {
   name: 'Alan Turing',
   birthDate: 'June 23, 1912',
   deathDate: 'June 7, 1954',
@@ -19,7 +19,7 @@ const alanTuring = ultralink.addEntity('Alan Turing', 'person', {
   bio: 'Alan Mathison Turing OBE FRS was an English mathematician, computer scientist, logician, cryptanalyst, philosopher, and theoretical biologist. Turing was highly influential in the development of theoretical computer science, providing a formalization of the concepts of algorithm and computation with the Turing machine, which can be considered a model of a general-purpose computer. Turing is widely considered to be the father of theoretical computer science and artificial intelligence.'
 });
 
-const cambridge = ultralink.addEntity('Cambridge', 'place', {
+ultralink.addEntity('Cambridge', 'place', {
   name: 'Cambridge',
   location: 'East of England',
   country: 'United Kingdom',
@@ -27,7 +27,7 @@ const cambridge = ultralink.addEntity('Cambridge', 'place', {
   description: 'Cambridge is a university city and the county town of Cambridgeshire, England, on the River Cam approximately 55 miles (89 km) north of London.'
 });
 
-const computingMachine = ultralink.addEntity('Computing Machine', 'concept', {
+ultralink.addEntity('Computing Machine', 'concept', {
   name: 'Computing Machine',
   field: 'Computer Science',
   definition: 'A device that manipulates data according to a set of instructions.',
@@ -50,52 +50,35 @@ His work on the [[Computing Machine]] laid the groundwork for modern computers.
 Other notable figures include [[John von Neumann]] and [[Claude Shannon]].
 `;
 
-// Parse the document
-ultralink.parse(documentContent, 'The Birth of Computer Science');
+async function main() {
+  const parser = new UltraLinkParser();
+  parser.addCustomParser(/@([a-zA-Z0-9_]+)/, match => ({
+    target: match[1], type: 'mention', metadata: { format: 'at-mention' }
+  }));
+  await parser.parse(documentContent, 'The Birth of Computer Science');
+  const { store } = await parser.parse('See @AlanTuring and @JohnVonNeumann.', 'Social Post');
 
-// Export entities to Obsidian format
-const obsidianOutput = ultralink.toObsidian();
-
-// Print the exported content for one entity
-console.log('=== ALAN TURING (OBSIDIAN FORMAT) ===');
-console.log(obsidianOutput['Alan Turing']);
-
-console.log('\n=== COMPUTING MACHINE (OBSIDIAN FORMAT) ===');
-console.log(obsidianOutput['Computing Machine']);
-
-console.log('\n=== THE BIRTH OF COMPUTER SCIENCE (OBSIDIAN FORMAT) ===');
-console.log(obsidianOutput['The Birth of Computer Science']);
-
-// Using custom formatters
-console.log('\n=== ALAN TURING (TEMPLATE FORMAT) ===');
-console.log(ultralink.formatEntity('Alan Turing'));
-
-// Add a custom parser for a different link format
-ultralink.addCustomParser(/@([a-zA-Z0-9_]+)/g, (match) => ({
-  target: match[1],
-  type: 'mention',
-  metadata: { format: 'at-mention' }
-}));
-
-// Parse content with the custom format
-const socialContent = `
-Check out @AlanTuring's pioneering work on computation.
-Also worth reading: @JohnVonNeumann and @ClaudeShannon.
-`;
-
-ultralink.parse(socialContent, 'Social Post');
-
-console.log('\n=== SOCIAL POST (OBSIDIAN FORMAT) ===');
-console.log(obsidianOutput['Social Post']);
-
-// Get all links of a specific type
-const studiedAtLinks = Object.entries(ultralink.store.entities).reduce((acc, [id, entity]) => {
-  const relevantLinks = entity.links.filter(link => link.type === 'studied_at');
-  if (relevantLinks.length > 0) {
-    acc[id] = relevantLinks;
+  // The parser has its own store. Add missing entities before linking them,
+  // keeping the original attributes of people and places already in the graph.
+  for (const entity of store.entities.values()) {
+    if (!ultralink.getEntity(entity.id)) {
+      ultralink.addEntity(entity.id, entity.type, entity.attributes);
+    }
   }
-  return acc;
-}, {});
+  for (const entity of store.entities.values()) {
+    for (const link of entity.links) {
+      ultralink.addLink(entity.id, link.target, link.type, link.metadata);
+    }
+  }
 
-console.log('\n=== STUDIED AT RELATIONSHIPS ===');
-console.log(JSON.stringify(studiedAtLinks, null, 2)); 
+  const notes = ultralink.toObsidian();
+  for (const file of ['Alan Turing.md', 'Computing Machine.md', 'The Birth of Computer Science.md', 'Social Post.md']) {
+    console.log(notes[file]);
+  }
+  console.log('Study history', ultralink.findRelationships({ type: 'studied_at' }));
+}
+
+main().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

@@ -359,11 +359,12 @@ describe('System-Specific Rendering', () => {
         const { BIF } = await parseStringPromise(bifOutput);
         expect(BIF.$.VERSION).to.equal('0.3');
         const [network] = BIF.NETWORK;
-        expect(network.n).to.deep.equal([systemName]);
+        expect(network.NAME).to.deep.equal([systemName]);
         expect(network.VARIABLE.map(variable => variable.NAME[0])).to.include.members(variables);
         expect(network.DEFINITION.map(definition => definition.FOR[0])).to.include.members(variables);
         for (const variable of network.VARIABLE) {
-          expect(variable.$.TYPE).to.equal('discrete');
+          expect(variable.$.TYPE).to.equal('nature');
+          expect(variable.PROPERTY[0]).to.match(/^description = /);
           expect(variable.OUTCOME).to.be.a('array').that.is.not.empty;
         }
         for (const definition of network.DEFINITION) {
@@ -375,7 +376,7 @@ describe('System-Specific Rendering', () => {
 
     it('uses the Generic BIF network when no system is specified for an empty graph', async () => {
       const { BIF } = await parseStringPromise(new UltraLink().toBayesianNetwork({ outputFormat: 'bif' }));
-      expect(BIF.NETWORK[0].n).to.deep.equal(['Generic']);
+      expect(BIF.NETWORK[0].NAME).to.deep.equal(['Generic']);
     });
   });
 

@@ -38,7 +38,7 @@ graph TD
     E --> E4[data key=attributes...]
 
     F --> F1[edge source/target]
-    F --> F2[data key=type]
+    F --> F2[data key=relationship_type]
     F --> F3[data key=attributes...]
 ```
 
@@ -62,7 +62,7 @@ Each UltraLink relationship becomes a GraphML edge:
 
 ```xml
 <edge source="saguaro" target="aridity">
-  <data key="type">adapts_to</data>
+  <data key="relationship_type">adapts_to</data>
   <data key="mechanism">Water storage in stem</data>
   <data key="efficiency">0.95</data>
 </edge>
@@ -70,31 +70,21 @@ Each UltraLink relationship becomes a GraphML edge:
 
 ## Usage
 
-The GraphML exporter is implemented in [src/lib/exporters/graphml.js](../../src/lib/exporters/graphml.js) and can be used as follows:
+The [GraphML exporter](../../src/lib/exporters/graphml.js) returns an XML
+string with structural keys `type` for nodes and `relationship_type` for
+edges. Entity and relationship attributes use separate key IDs. If an
+attribute is also named `type`, read the generated key with `attr.name="type"`
+for the matching scope. Use its ID to distinguish it from the structural
+value. Objects are serialized as JSON and undefined values are omitted.
 
 ```javascript
-// Basic export to GraphML
 const graphml = ultralink.toGraphML();
-
-// Export with specific options
-const detailedGraphML = ultralink.toGraphML({
-  includeAllAttributes: true,
-  includeVisualProperties: true
-});
 ```
-
-### Export Options
-
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `includeAllAttributes` | Boolean | `true` | Include all entity and relationship attributes |
-| `includeVisualProperties` | Boolean | `false` | Include visual styling information |
-| `prettyPrint` | Boolean | `true` | Format XML with indentation for readability |
-| `attributeFilter` | Function | `null` | Custom function to filter which attributes to include |
 
 ## Complete Example
 
-An example of a complete UltraLink GraphML export:
+This schematic GraphML document includes optional styling supplied by
+visualization tools. The exporter emits string attributes.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -113,7 +103,7 @@ An example of a complete UltraLink GraphML export:
   <key id="annualRainfall" for="node" attr.name="annualRainfall" attr.type="string"/>
   
   <!-- Key definitions for edge (relationship) attributes -->
-  <key id="type" for="edge" attr.name="type" attr.type="string"/>
+  <key id="relationship_type" for="edge" attr.name="type" attr.type="string"/>
   <key id="mechanism" for="edge" attr.name="mechanism" attr.type="string"/>
   <key id="efficiency" for="edge" attr.name="efficiency" attr.type="double"/>
   <key id="proximity" for="edge" attr.name="proximity" attr.type="string"/>
@@ -167,7 +157,7 @@ An example of a complete UltraLink GraphML export:
     
     <!-- Edges (Relationships) -->
     <edge source="saguaro" target="aridity">
-      <data key="type">adapts_to</data>
+      <data key="relationship_type">adapts_to</data>
       <data key="mechanism">Water storage in stem</data>
       <data key="efficiency">0.95</data>
       <!-- Visual properties when enabled -->
@@ -175,7 +165,7 @@ An example of a complete UltraLink GraphML export:
     </edge>
     
     <edge source="kangaroo-rat" target="aridity">
-      <data key="type">adapts_to</data>
+      <data key="relationship_type">adapts_to</data>
       <data key="mechanism">Metabolic water production</data>
       <data key="efficiency">0.88</data>
       <!-- Visual properties when enabled -->
@@ -183,7 +173,7 @@ An example of a complete UltraLink GraphML export:
     </edge>
     
     <edge source="kangaroo-rat" target="saguaro">
-      <data key="type">shares_habitat</data>
+      <data key="relationship_type">shares_habitat</data>
       <data key="proximity">close</data>
       <data key="interaction_frequency">occasional</data>
       <!-- Visual properties when enabled -->
