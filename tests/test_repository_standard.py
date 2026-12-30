@@ -1,5 +1,6 @@
 """Repository-standard sanity tests for compliance-ultralink-docx."""
 
+from hashlib import sha256
 import json
 import re
 from pathlib import Path
@@ -76,3 +77,54 @@ def test_current_guide_points_to_source_and_local_checks() -> None:
     for path in ("docs/verification.md", "docs/repository-standard.md", "compliance_profile.yaml"):
         text = (ROOT / path).read_text(encoding="utf-8")
         assert "check_compliance.py" not in text and "build_api_docs.py" not in text
+
+
+def test_archived_guide_inventory() -> None:
+    """Preserve the historical sources and account for every reference separately."""
+    archive = ROOT / "docs/archive/guides"
+    original = {
+        "EXAMPLES.md": "3de520e3e3e2ec18de210275b9f51f9404794970d3b300f1f4c7a616c6573469",
+        "INSTALLATION.md": "e9c0705a852aaaee09263ff5bec993baa081e6e87e213556c99f01304574eb8d",
+    }
+    profile = (ROOT / "compliance_profile.yaml").read_text(encoding="utf-8")
+    sections = re.findall(r"^links:\n((?:[ \t]+[^\n]*\n)+)", profile, re.MULTILINE)
+    assert sections == ["  exclude:\n" + "".join(f"    - docs/archive/guides/{name}\n" for name in original)]
+
+    missing = set()
+    for name, digest in original.items():
+        text = (archive / name).read_text(encoding="utf-8")
+        assert sha256(text.encode("utf-8")).hexdigest() == digest, name
+        targets = re.findall(r"!?\[[^\]\n]*\]\(([^)\n]+)\)", text)
+        if name == "EXAMPLES.md":
+            assert len(targets) == 34
+            assert sum(t.startswith("examples/images/") and t.endswith(".png") for t in targets) == 28
+            assert sum(t.startswith("./examples/templates/") and t.endswith(".js") for t in targets) == 4
+            assert {"./examples/", "./examples/README.md"} <= set(targets)
+            missing.update(targets)
+        else:
+            assert len(targets) == 11
+            headings = re.findall(r"^#{2,3} (.+)$", text, re.MULTILINE)
+            anchors = {"#" + heading.lower().replace(".", "").replace(" ", "-") for heading in headings}
+            assert len(set(targets[:8])) == 8 and set(targets[:8]) <= anchors
+            assert targets[8:] == [
+                "https://nodejs.org/",
+                "docs/troubleshooting/troubleshooting.md",
+                "https://github.com/docxology/ultralink-docx/issues",
+            ]
+            missing.add(targets[9])
+            assert "has no published\nbrowser bundle (`dist/`)" in text
+
+    assert len(missing) == 35
+    for target in missing:
+        path = archive / target
+        assert not path.exists() and not path.is_symlink(), f"Review restored archive target: {target}"
+
+    index = (archive / "README.md").read_text(encoding="utf-8")
+    for target in (
+        "../../examples/README.md",
+        "../../../examples/README.md",
+        "../../troubleshooting/README.md",
+        "../../troubleshooting/troubleshooting.md",
+        "../../getting-started/installation-guide.md",
+    ):
+        assert f"]({target})" in index and (archive / target).is_file()

@@ -57,7 +57,7 @@ This allows UltraLink to support exporting to both single files and multiple fil
 
 ## Supported Export Formats
 
-The UltraLink library supports the following export formats, as described in detail in the [RENDERING_TARGETS.md](../../../RENDERING_TARGETS.md) document:
+The UltraLink library supports the following export formats, as described in detail in the [RENDERING_TARGETS.md](../../../docs/formats/RENDERING_TARGETS.md) document:
 
 1. **JSON** - Universal data exchange format for API integration and system interoperability
 2. **GraphML** - XML-based graph format for visualization tools like Gephi and Cytoscape
@@ -69,4 +69,4 @@ The UltraLink library supports the following export formats, as described in det
 8. **KIF** - Knowledge Interchange Format for AI and knowledge-based systems
 9. **Full Blob** - Complete serialization of all formats for backup and transfer
 
-See the [RENDERING_TARGETS.md](../../../RENDERING_TARGETS.md) document for comprehensive documentation of all supported formats, their purpose, and usage examples. 
+See the [RENDERING_TARGETS.md](../../../docs/formats/RENDERING_TARGETS.md) document for comprehensive documentation of all supported formats, their purpose, and usage examples.
