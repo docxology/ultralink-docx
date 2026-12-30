@@ -65,3 +65,10 @@ severity_levels:
   - medium
   - minor
   - ambitious
+
+# The two original guides are immutable under docs/archive/guides/AGENTS.md.
+# tests/test_repository_standard.py verifies their bytes, links and gaps.
+links:
+  exclude:
+    - docs/archive/guides/EXAMPLES.md
+    - docs/archive/guides/INSTALLATION.md
