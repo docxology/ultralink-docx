@@ -1,6 +1,6 @@
 [project]
 name = "ultralink-docx"
-version = "0.1.0"
+version = "2026.12.29"
 description = "UltraLink knowledge-graph management library: entities, typed relationships, temporal versioning, embeddings, and multi-format exports."
 readme = "README.md"
 requires-python = ">=3.10"
