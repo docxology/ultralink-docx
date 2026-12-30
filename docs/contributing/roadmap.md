@@ -372,6 +372,6 @@ graph TB
 
 This roadmap is dynamic and we value community input to help prioritize features. Please share your feedback:
 
-- 💬 [GitHub Discussions](https://github.com/docxology/ultralink/discussions/categories/roadmap)
-- 🐞 [Feature Requests](https://github.com/docxology/ultralink/issues/new?template=feature_request.md)
+- 💬 [Open issues and roadmap discussion](https://github.com/docxology/ultralink-docx/issues)
+- 🐞 [Feature Requests](https://github.com/docxology/ultralink-docx/issues/new)
 - 📧 [Email Feedback](mailto:DanielAriFriedman@gmail.com)
