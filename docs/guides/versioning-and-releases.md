@@ -1,11 +1,16 @@
 # Versioning and releases
 
-`ultralink-docx` uses Semantic Versioning (or CalVer `YYYY.MM.DD[.N]`). The version
-must agree in `pyproject.toml`, the package `__version__` when present,
-`CITATION.cff`, and the newest released `CHANGELOG.md` heading.
+UltraLink uses CalVer for new development. The current candidate is
+`2026.12.29`. The calendar format is `YYYY.MM.DD`. In npm and Python
+package versions, omit leading zeroes from the month and day. For example,
+January 3, 2027 becomes `2027.1.3`. Use the same numeric date throughout
+the metadata. Reserve zero padding for display dates. For intermediate npm
+builds use a prerelease suffix such as `-rc.1`.
 
-Current version: `0.1.0`.
+Synchronize the npm package and lockfile root, Python metadata, CodeMeta,
+citation, manuscript configuration and planned changelog entry. Leave all
+dependency versions and existing release identities intact during a date change.
 
-Before release: regenerate derived docs, run tests, add release notes under
-`docs/releases/`, and tag only with maintainer authorization. Never move or
-delete tags or minted DOIs.
+Before release, regenerate the documentation and run the tests. Add notes under
+`docs/releases/` and tag only with maintainer authorization. Preserve published
+tags and DOIs, including the original [0.1.0 release notes](../releases/v0.1.0.md).

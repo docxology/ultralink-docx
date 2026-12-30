@@ -3,7 +3,7 @@
 All notable changes to UltraLink will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+and this project adheres to [Calendar Versioning](https://calver.org/).
 
 ## [Unreleased]
 
@@ -85,6 +85,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed visualization testing issues related to D3.js integration
 - Resolved UltraLink constructor issues in testing environment
 - Added proper cleanup for async operations in tests
+
+## [2026.12.29] (planned)
+
+### Changed
+
+- Use calendar versions for new development across the npm package, Python
+  metadata, citation and manuscript. The dependency graph is unchanged.
 
 ## [0.1.0] - 2025-03-03
 

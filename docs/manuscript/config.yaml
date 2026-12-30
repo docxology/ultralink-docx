@@ -1,7 +1,7 @@
 paper:
   title: "UltraLink graph export fidelity"
   subtitle: "Software architecture and a verified multi-format example"
-  version: "0.1.0"
+  version: "2026.12.29"
 authors:
   - name: Daniel Ari Friedman
     orcid: "0000-0001-6232-9096"
