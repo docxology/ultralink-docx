@@ -29,6 +29,9 @@ exports these names:
   `toKIF()` returns KIF text. `toBayesianNetwork({ outputFormat: 'json' })` returns an object.
   Set `outputFormat: 'bif'` for BIF XML. `toRxInfer()` returns Julia source and
   `toManim()` returns Python source. See the [format guides](../formats/README.md).
+- The legacy `Visualizers.toBayesianNetwork.call(graph)` JSON helper labels
+  generated tables with `cptSynthetic`. A true value identifies its uniform
+  placeholder. A false value identifies a table derived from relationship strength.
 - Await `toVisualization(options)` for a map of visualization assets.
   Set `throwOnError: true` to reject unsupported formats and rendering errors.
   `files.fallback === true` identifies error fallback content or a sample
