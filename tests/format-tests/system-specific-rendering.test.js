@@ -7,6 +7,9 @@
 
 const { expect } = require('chai');
 const { parseStringPromise } = require('xml2js');
+const {
+  generatePlaceholderBIF, generatePlaceholderCompressedBlob
+} = require('../../examples/render-examples');
 
 const UltraLink = require('../../src/ultralink');
 const { createProjectCollaborationDataset } = require('../fixtures/Systems/ProjectCollaboration/project-collaboration');
@@ -26,236 +29,28 @@ const BAYESIAN_VARIABLES = {
   ResearchTeam: ['system_state', 'researcher_productivity', 'project_success', 'team_collaboration']
 };
 
-// Copy of the functions from render-examples.js for testing purposes
-function generatePlaceholderBIF(systemName) {
-  const systemSpecificConfig = {
-    'ProjectCollaboration': {
-      variables: [
-        { name: 'collaboration_effectiveness', outcomes: ['high', 'medium', 'low'] },
-        { name: 'documentation_quality', outcomes: ['excellent', 'good', 'poor'] },
-        { name: 'project_success', outcomes: ['successful', 'partial', 'unsuccessful'] },
-        { name: 'stakeholder_engagement', outcomes: ['active', 'moderate', 'minimal'] }
-      ],
-      relationships: [
-        { for: 'collaboration_effectiveness', table: [0.4, 0.4, 0.2] },
-        { for: 'documentation_quality', given: 'collaboration_effectiveness', table: [0.7, 0.2, 0.1, 0.3, 0.5, 0.2, 0.1, 0.3, 0.6] },
-        { for: 'project_success', given: 'documentation_quality', table: [0.8, 0.15, 0.05, 0.4, 0.4, 0.2, 0.1, 0.3, 0.6] },
-        { for: 'stakeholder_engagement', given: 'collaboration_effectiveness', table: [0.7, 0.2, 0.1, 0.4, 0.4, 0.2, 0.2, 0.3, 0.5] }
-      ]
-    },
-    'DesertEcosystem': {
-      variables: [
-        { name: 'temperature', outcomes: ['high', 'moderate', 'low'] },
-        { name: 'rainfall', outcomes: ['abundant', 'moderate', 'scarce'] },
-        { name: 'biodiversity', outcomes: ['high', 'medium', 'low'] },
-        { name: 'plant_survival', outcomes: ['thriving', 'surviving', 'struggling'] }
-      ],
-      relationships: [
-        { for: 'temperature', table: [0.6, 0.3, 0.1] },
-        { for: 'rainfall', table: [0.1, 0.3, 0.6] },
-        { for: 'biodiversity', given: ['rainfall', 'temperature'], table: [0.7, 0.2, 0.1, 0.4, 0.4, 0.2, 0.1, 0.3, 0.6] },
-        { for: 'plant_survival', given: ['rainfall'], table: [0.8, 0.15, 0.05, 0.5, 0.3, 0.2, 0.1, 0.3, 0.6] }
-      ]
-    },
-    'ResearchTeam': {
-      variables: [
-        { name: 'researcher_productivity', outcomes: ['high', 'medium', 'low'] },
-        { name: 'funding', outcomes: ['abundant', 'adequate', 'limited'] },
-        { name: 'publication_rate', outcomes: ['frequent', 'moderate', 'rare'] },
-        { name: 'research_quality', outcomes: ['excellent', 'good', 'poor'] }
-      ],
-      relationships: [
-        { for: 'researcher_productivity', table: [0.3, 0.5, 0.2] },
-        { for: 'funding', table: [0.2, 0.5, 0.3] },
-        { for: 'publication_rate', given: 'researcher_productivity', table: [0.8, 0.15, 0.05, 0.4, 0.5, 0.1, 0.1, 0.4, 0.5] },
-        { for: 'research_quality', given: ['researcher_productivity', 'funding'], table: [0.9, 0.1, 0.0, 0.6, 0.3, 0.1, 0.2, 0.5, 0.3] }
-      ]
-    }
-  };
-
-  // Default configuration for unknown systems
-  const defaultConfig = {
-    variables: [
-      { name: 'variable1', outcomes: ['true', 'false'] },
-      { name: 'variable2', outcomes: ['high', 'medium', 'low'] }
-    ],
-    relationships: [
-      { for: 'variable1', table: [0.5, 0.5] },
-      { for: 'variable2', given: 'variable1', table: [0.7, 0.2, 0.1, 0.1, 0.3, 0.6] }
-    ]
-  };
-
-  // Use system-specific config if available, otherwise use default
-  const config = systemSpecificConfig[systemName] || defaultConfig;
-
-  // Generate BIF XML with system-specific or default variables and relationships
-  let bif = `<?xml version="1.0"?>
-<!-- System-specific Bayesian Network BIF File for ${systemName} -->
-<BIF VERSION="0.3">
-<NETWORK>
-<n>${systemName}</n>
-<COMMENT>This is a system-specific BIF file with placeholder data modeled for this particular system.</COMMENT>
-
-<!-- System Variables -->
-`;
-
-  // Add variables
-  config.variables.forEach(variable => {
-    bif += `<VARIABLE TYPE="discrete">
-    <n>${variable.name}</n>
-`;
-    
-    variable.outcomes.forEach(outcome => {
-      bif += `    <OUTCOME>${outcome}</OUTCOME>\n`;
-    });
-    
-    bif += `    <COMMENT>${systemName} variable: ${variable.name}</COMMENT>
-</VARIABLE>
-
-`;
-  });
-
-  bif += `<!-- Probability Distributions -->
-`;
-
-  // Add relationships and probability tables
-  config.relationships.forEach(relationship => {
-    bif += `<DEFINITION>
-    <FOR>${relationship.for}</FOR>
-`;
-    
-    if (relationship.given) {
-      if (Array.isArray(relationship.given)) {
-        relationship.given.forEach(given => {
-          bif += `    <GIVEN>${given}</GIVEN>\n`;
-        });
-      } else {
-        bif += `    <GIVEN>${relationship.given}</GIVEN>\n`;
-      }
-    }
-    
-    bif += `    <TABLE>${Array.isArray(relationship.table) ? relationship.table.join(' ') : relationship.table}</TABLE>
-</DEFINITION>
-
-`;
-  });
-
-  bif += `</NETWORK>
-</BIF>`;
-
-  return bif;
-}
-
-function generatePlaceholderCompressedBlob(systemName) {
-  // Create a system-specific placeholder metadata
-  const metadata = {
-    system: systemName,
-    timestamp: new Date().toISOString(),
-    format: 'compressed-blob',
-    compression: 'lz4',
-    version: '1.0'
-  };
-  
-  // Basic system-specific template data based on the system name
-  const systemSpecificData = {
-    'ProjectCollaboration': {
-      entities: [
-        { id: 'emilie', type: 'person', attributes: { name: 'Emilie', role: 'Team Lead' }},
-        { id: 'taylor', type: 'person', attributes: { name: 'Taylor', role: 'Documentation Specialist' }},
-        { id: 'peter', type: 'person', attributes: { name: 'Peter', role: 'Licensing Specialist' }},
-        { id: 'sam', type: 'person', attributes: { name: 'Sam', role: 'Documentation Lead' }}
-      ],
-      relationships: [
-        { source: 'sam', target: 'proceedings', type: 'leads' },
-        { source: 'peter', target: 'licensing-task', type: 'leads' }
-      ]
-    },
-    'DesertEcosystem': {
-      entities: [
-        { id: 'saguaro', type: 'organism', attributes: { name: 'Saguaro Cactus' }},
-        { id: 'kangaroo-rat', type: 'organism', attributes: { name: 'Kangaroo Rat' }},
-        { id: 'aridity', type: 'environmental_factor', attributes: { name: 'Aridity' }}
-      ],
-      relationships: [
-        { source: 'saguaro', target: 'aridity', type: 'adapts_to' },
-        { source: 'kangaroo-rat', target: 'aridity', type: 'adapts_to' }
-      ]
-    },
-    'ResearchTeam': {
-      entities: [
-        { id: 'alice-chen', type: 'person', attributes: { name: 'Alice Chen', title: 'Principal Investigator' }},
-        { id: 'bob-smith', type: 'person', attributes: { name: 'Bob Smith', title: 'Senior Researcher' }},
-        { id: 'computer-vision-project', type: 'project', attributes: { title: 'Advanced Computer Vision Systems' }}
-      ],
-      relationships: [
-        { source: 'alice-chen', target: 'computer-vision-project', type: 'leads' },
-        { source: 'bob-smith', target: 'alice-chen', type: 'reports_to' }
-      ]
-    }
-  };
-  
-  // Default template for unknown systems
-  const defaultTemplate = {
-    entities: [
-      { id: 'entity1', type: 'default', attributes: { name: 'Entity 1' }},
-      { id: 'entity2', type: 'default', attributes: { name: 'Entity 2' }}
-    ],
-    relationships: [
-      { source: 'entity1', target: 'entity2', type: 'related_to' }
-    ]
-  };
-  
-  // Use system-specific data if available, otherwise use default
-  const templateData = systemSpecificData[systemName] || defaultTemplate;
-  
-  // Create placeholder compressed data with system info
-  const placeholderData = {
-    metadata: metadata,
-    systemTemplate: templateData,
-    message: `This is a system-specific placeholder for compressed data for the ${systemName} system`
-  };
-  
-  // Convert to JSON and create a buffer
-  const jsonData = JSON.stringify(placeholderData, null, 2);
-  
-  // Create header and data buffers
-  const header = Buffer.from('ULTRALINK-COMPRESSED-PLACEHOLDER');
-  const systemNameBuffer = Buffer.from(systemName || 'unknown');
-  const data = Buffer.from(jsonData);
-  
-  // Combine the buffers with separators
-  return Buffer.concat([
-    header, 
-    Buffer.from([0x00]), 
-    systemNameBuffer,
-    Buffer.from([0x00]), 
-    data
-  ]);
-}
-
 describe('System-Specific Rendering', () => {
   // Test placeholder BIF generation
   describe('BIF Placeholder Generation', () => {
-    Object.entries(SYSTEMS).forEach(([systemName, createDatasetFn]) => {
-      it(`should generate system-specific BIF placeholder for ${systemName}`, () => {
+    Object.keys(SYSTEMS).forEach(systemName => {
+      it(`should generate a named BIF placeholder for ${systemName}`, () => {
         const bif = generatePlaceholderBIF(systemName);
         
         // The BIF should include the system name
         expect(bif).to.include(`<n>${systemName}</n>`);
         
-        // The BIF should include system-specific variables
+        // ProjectCollaboration uses the generic BIF template.
         if (systemName === 'ProjectCollaboration') {
-          expect(bif).to.include('collaboration_effectiveness');
-          expect(bif).to.include('documentation_quality');
-          expect(bif).to.include('project_success');
+          expect(bif).to.include('<n>variable_a</n>');
+          expect(bif).to.include('<n>variable_e</n>');
         } else if (systemName === 'DesertEcosystem') {
-          expect(bif).to.include('temperature');
-          expect(bif).to.include('rainfall');
-          expect(bif).to.include('biodiversity');
+          expect(bif).to.include('<n>temperature</n>');
+          expect(bif).to.include('<n>rainfall</n>');
+          expect(bif).to.include('<n>species_abundance</n>');
         } else if (systemName === 'ResearchTeam') {
-          expect(bif).to.include('researcher_productivity');
-          expect(bif).to.include('funding');
-          expect(bif).to.include('publication_rate');
+          expect(bif).to.include('<n>team_size</n>');
+          expect(bif).to.include('<n>funding_level</n>');
+          expect(bif).to.include('<n>publication_impact</n>');
         }
         
         // Should include proper XML structure
@@ -279,7 +74,7 @@ describe('System-Specific Rendering', () => {
   
   // Test compressed blob placeholder generation
   describe('Compressed Blob Placeholder Generation', () => {
-    Object.entries(SYSTEMS).forEach(([systemName, createDatasetFn]) => {
+    Object.keys(SYSTEMS).forEach(systemName => {
       it(`should generate system-specific compressed blob placeholder for ${systemName}`, () => {
         const blob = generatePlaceholderCompressedBlob(systemName);
         
