@@ -1,14 +1,35 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { JSDOM } = require('jsdom');
+const { UltraLink } = require('../../src');
 const { createEnhancedResearchTeamDataset } = require('../../src/research-team/dataset-llm');
 const { createResearchTeamDataset, createResearchTeamSubset } = require('../../src/research-team/dataset');
-const { runPipeline } = require('../../src/research-team/pipeline');
+const { runPipeline, generateDot, generateHtml } = require('../../src/research-team/pipeline');
 const { generateDashboard } = require('../../src/research-team/dashboard');
 const OutputValidator = require('../../src/research-team/output-validator');
 const { withNativeRenderer } = require('../utils/native-example-renderer');
 
 const client = require.resolve('../../scripts/dashboard.js');
+
+test('research-team DOT and HTML exports preserve quoted labels and punctuation', () => {
+  const label = 'Plan "A" \\ draft';
+  const graph = new UltraLink();
+  graph.addEntity(label, 'notes & plans');
+  graph.addEntity('index', 'item');
+  graph.addLink(label, 'index', 'follows "review"');
+
+  const dot = generateDot(graph);
+  expect(dot).toContain('"Plan \\"A\\" \\\\ draft" -> "index" [label="follows \\"review\\""];');
+  expect(dot).toContain('[label="Plan \\"A\\" \\\\ draft\\n(notes & plans)"];');
+
+  const { window } = new JSDOM(generateHtml(graph.toJSON({ asString: false })));
+  try {
+    expect(window.document.querySelector('.entity h2').textContent).toBe(label);
+    expect(window.document.querySelector('.entity p').textContent).toBe('Type: notes & plans');
+  } finally {
+    window.close();
+  }
+});
 
 test.each(['projects', 'publications'])('%s retains the applicable edges in source order', aspect => {
   const full = createResearchTeamDataset();
