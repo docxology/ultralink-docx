@@ -68,19 +68,21 @@ Reviewed against base `85af3994`. Bounded packet (18 source excerpts of 105 cand
   - Acceptance probe (from repo root): `node -e "const {UltraLink}=require('./src'); const ul=new UltraLink(); ul.addEntity('a\"b','t<1>',{}); ul.addEntity('c','t',{}); ul.addLink('a\"b','c','r\"s',{}); const {runPipeline}=require('./src/research-team/pipeline');" ` then a focused unit check that `generateDot`/`generateHtml` output round-trips: the emitted `.dot` parses under `dot -Tcanon` (if graphviz installed) and the emitted HTML does not contain a raw `<1>` element. Minimal check: `node -e "const p=require('./src/research-team/pipeline'); /* re-export generateDot for the probe */"` and assert no unescaped `"` appears inside a quoted label.
   - Constraint: `generateDot` / `generateHtml` are currently module-private; export them (or extract into a small module) so the probe can call them directly instead of running the whole pipeline.
 
-### P2 — `toBayesianNetwork` / network builder emits a hard-coded placeholder CPT of `{true: 0.5, false: 0.5}` presented as real parameters
+### P2 — Legacy Bayesian JSON omitted the source of uniform tables
 
-- [x] **WL-2026-11-10-03** (P2) `src/lib/visualizers.js:1338-1343` — under `if (includeParameters) { network.nodes[nodeId].cpt = { 'true': 0.5, 'false': 0.5 }; }` with the comment `// Generate placeholder CPT if parameters requested`. The consumer asked for parameters and receives a fabricated uniform prior with no marker that it is synthetic; downstream Bayesian exporters (`src/lib/exporters/bayesian-network.js`, `rxinfer.js`) will serialize this as if it were a learned CPT. The same file at lines 325-329 silently substitutes `Math.random()` positions when an entity has no layout position, and lines 334-338 silently degrade force layout to grid — these are acceptable render fallbacks but the CPT case is data, not layout.
-  - Files: `src/lib/visualizers.js`, `src/lib/exporters/bayesian-network.js`
-  - Outcome: when `includeParameters` is requested and no real CPT is known, the node carries `cpt: null` plus `cptSynthetic: true` (or the field is omitted entirely) so exporters can refuse or annotate, rather than emitting `0.5/0.5` as if observed.
-  - Acceptance probe (from repo root): `node -e "const v=require('./src/lib/visualizers'); /* build the network for a 2-node graph with includeParameters:true and assert node.cpt is null or node.cptSynthetic===true, and that JSON.stringify(node) no longer contains '\\\"true\\\":0.5' unless source data supplied it */"` — must not emit a bare `{true:0.5,false:0.5}` CPT for an entity whose attributes carry no probability data.
-  - Depends on: none. Constraint: layout-only fallbacks at lines 325-338 are fine and must be left as-is; this item is scoped strictly to the placeholder CPT.
-
-  - Resolved 2027-01-02 for the legacy JSON helper. Uniform placeholders carry `cptSynthetic: true`; relationship-derived tables carry `cptSynthetic: false`. The shipped Bayesian and RxInfer methods use separate exporters.
+- [x] **WL-2026-11-10-03** (P2) The legacy `Visualizers.toBayesianNetwork.call(graph)`
+  helper generated a uniform CPT for each node when parameters were requested.
+  A relationship could then supply a strength that the helper used to derive
+  a replacement table. Both paths could produce the same numbers.
+  - Resolved 2027-01-02. Generated placeholders carry `cptSynthetic: true`;
+    relationship-derived tables carry `cptSynthetic: false`. The regression
+    checks identical uniform weights from each source and the parameter opt-out.
+  - Run `npx jest --runTestsByPath tests/integration/visualization-boundaries.test.js -t "legacy Bayesian JSON"`.
+  - The shipped Bayesian and RxInfer methods use separate exporters.
 
 ### P2 — `tests/system/placeholder.test.js` is an always-green suite that masks an empty system-test directory
 
-- [x] **WL-2026-11-10-04** (P2) `tests/system/placeholder.test.js:1-13` — the file's own header says it "exists to ensure the system tests suite doesn't fail due to missing tests", and the only assertion is `expect(true).toBe(true)`. With `jest.config.js` matching `**/tests/**/*.test.js`, this suite is picked up by the gate and increments the pass count while testing nothing, diluting the signal that TODO.md's Major section (lines 35-46, "11 suites failed, 17 passed") is tracking.
+- [x] **WL-2026-11-10-04** (P2) `tests/system/placeholder.test.js:1-13` — the file's own header says it "exists to ensure the system tests suite doesn't fail due to missing tests", and the only assertion is `expect(true).toBe(true)`. The system runner picked up the file through Jest's default discovery, which increased the pass count without checking any behavior, diluting the signal that TODO.md's Major section (lines 35-46, "11 suites failed, 17 passed") is tracking.
   - Files: `tests/system/placeholder.test.js`, `jest.config.js`, `TODO.md`
   - Outcome: either delete the placeholder (and let Jest's own "no tests found" handling apply only if the directory is genuinely empty), or replace the body with a skipped-todo (`test.todo`) so it is reported as pending rather than passing.
   - Resolved 2027-01-02. The legacy placeholder uses `test.todo`. Run `npx jest --runTestsByPath tests/system/placeholder.test.js --ci` to observe one pending case. The rendering and stats-tracking system suites provide the behavioral checks.
