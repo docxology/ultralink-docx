@@ -1,8 +1,8 @@
 # Install from source
 
-The focused data checks and first-graph walkthrough were verified with
-Node.js 22.15.0 and npm 10.9.2. Install Node and npm with your usual version
-manager. For the full environment, run:
+The locked dependencies require Node.js 22.22.2 or later on the 22.x line,
+Node.js 24.15.0 or later on the 24.x line, or Node.js 26.0.0 or later. Install
+Node and npm with your usual version manager. For the full environment, run:
 
 ```bash
 git clone https://github.com/docxology/ultralink-docx.git
