@@ -1374,11 +1374,12 @@ function toBayesianNetwork(options = {}) {
       
       if (sourceNode && targetNode) {
         // Update target CPT based on relationship
-        if (rel.attributes.strength) {
+        const { strength } = rel.attributes;
+        if (strength || strength === 0) {
           targetNode.cptSynthetic = false;
           targetNode.cpt = {
-            'true': rel.attributes.strength,
-            'false': 1 - rel.attributes.strength
+            'true': strength,
+            'false': 1 - strength
           };
         }
       }
@@ -1415,7 +1416,7 @@ function convertToBIF(network) {
     // Write CPT values
     if (node.cpt) {
       bif += '  table ';
-      bif += node.states.map(state => node.cpt[state] || 0.5).join(' ');
+      bif += node.states.map(state => node.cpt[state] ?? 0.5).join(' ');
       bif += ';\n';
     } else {
       // Default uniform distribution

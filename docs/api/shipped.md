@@ -32,6 +32,7 @@ exports these names:
 - The legacy `Visualizers.toBayesianNetwork.call(graph)` JSON helper labels
   generated tables with `cptSynthetic`. A true value identifies its uniform
   placeholder. A false value identifies a table derived from relationship strength.
+  The legacy JSON and BIF outputs preserve explicit zero probabilities.
 - Await `toVisualization(options)` for a map of visualization assets.
   Set `throwOnError: true` to reject unsupported formats and rendering errors.
   `files.fallback === true` identifies error fallback content or a sample
