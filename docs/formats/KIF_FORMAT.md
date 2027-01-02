@@ -71,7 +71,8 @@ The [KIF exporter](../../src/lib/exporters/kif.js) returns text from
 `ultralink.toKIF()`. UltraLink does not import KIF. Entity IDs and capitalized
 types appear as terms. Simple symbols stay bare. Compound, numeric and
 reserved terms are quoted. String values always use double quotes with
-JSON escaping. Undefined attributes are omitted.
+JSON escaping. Undefined attributes are omitted. A defined custom `type`
+attribute is emitted as a separate fact from the entity or relationship type.
 
 Graph facts use a restricted KIF syntax. Each predicate starts with an
 ASCII letter and continues with letters, digits, underscores or hyphens.

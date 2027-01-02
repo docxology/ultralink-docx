@@ -121,7 +121,7 @@ function createPredicateNamer() {
 function attributeFacts(attributes, subjects, predicate, relationshipType) {
   let facts = '';
   for (const [key, value] of Object.entries(attributes || {})) {
-    if (key === 'type' || value === undefined) continue;
+    if (value === undefined) continue;
     const text = typeof value === 'object' ? JSON.stringify(value) : value;
     if (text === undefined) continue;
     const atom = JSON.stringify(text);
