@@ -12,7 +12,7 @@
  */
 function toCSV(ultralink, options = {}) {
   // Prepare entities CSV
-  let entitiesCSV = 'id,type';
+  const entityColumns = ['id', 'type'];
   
   // Collect all attribute fields across entities
   const allAttributeFields = new Set();
@@ -21,10 +21,8 @@ function toCSV(ultralink, options = {}) {
     Object.keys(entity.attributes || {}).forEach(attr => allAttributeFields.add(attr));
   }
   
-  // Add all attribute fields to the header
-  for (const field of allAttributeFields) {
-    entitiesCSV += `,${encodeCell(field)}`;
-  }
+  const entityHeaders = attributeHeaders(allAttributeFields, entityColumns);
+  let entitiesCSV = [...entityColumns, ...entityHeaders.map(encodeCell)].join(',');
   
   // Add entity rows
   for (const entity of ultralink.entities.values()) {
@@ -39,23 +37,17 @@ function toCSV(ultralink, options = {}) {
   }
   
   // Prepare relationships CSV
-  let relationshipsCSV = 'source,target,type';
+  const relationshipColumns = ['source', 'target', 'type'];
   
   // Collect all relationship attribute fields
   const allRelationshipFields = new Set();
   
   for (const relationship of ultralink.relationships.values()) {
-    Object.keys(relationship.attributes || {}).forEach(attr => {
-      if (attr !== 'type') {
-        allRelationshipFields.add(attr);
-      }
-    });
+    Object.keys(relationship.attributes || {}).forEach(attr => allRelationshipFields.add(attr));
   }
   
-  // Add all relationship attribute fields to the header
-  for (const field of allRelationshipFields) {
-    relationshipsCSV += `,${encodeCell(field)}`;
-  }
+  const relationshipHeaders = attributeHeaders(allRelationshipFields, relationshipColumns);
+  let relationshipsCSV = [...relationshipColumns, ...relationshipHeaders.map(encodeCell)].join(',');
   
   // Add relationship rows
   for (const relationship of ultralink.relationships.values()) {
@@ -80,6 +72,21 @@ function toCSV(ultralink, options = {}) {
   result.relationships = relationshipsCSV;
   
   return result;
+}
+
+function attributeHeaders(fields, reserved) {
+  const structural = new Set(reserved);
+  const used = new Set([...reserved, ...fields]);
+  return Array.from(fields, field => {
+    if (!structural.has(field)) return field;
+    const prefix = `attribute.${field}`;
+    let header = prefix;
+    for (let suffix = 2; used.has(header); suffix++) {
+      header = `${prefix}.${suffix}`;
+    }
+    used.add(header);
+    return header;
+  });
 }
 
 function encodeAttribute(attributes, field) {

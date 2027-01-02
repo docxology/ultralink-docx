@@ -44,6 +44,26 @@ test('existing nested export methods and constructed exporter identities still w
   expect(html).toBe(Exporters.generateRelationshipHTML.call(graph, 'start'));
 });
 
+test('CSV preserves conflicting attributes without shadowing ordinary headers', () => {
+  const graph = new UltraLink();
+  graph.addEntity('start', 'point', { type: 'node attribute', 'attribute.type': 'existing header' });
+  graph.addEntity('finish', 'point');
+  graph.addLink('start', 'finish', 'path', { type: 'edge attribute', source: 'source attribute' });
+
+  const csv = Exporters.toCSV(graph);
+  expect(csv['entities.csv'].split('\n')).toEqual([
+    'id,type,attribute.type.2,attribute.type',
+    'start,point,node attribute,existing header',
+    'finish,point,,'
+  ]);
+  expect(csv['relationships.csv'].split('\n')).toEqual([
+    'source,target,type,attribute.type,attribute.source',
+    'start,finish,path,edge attribute,source attribute'
+  ]);
+  expect(csv.entities).toBe(csv['entities.csv']);
+  expect(csv.relationships).toBe(csv['relationships.csv']);
+});
+
 test('GraphML preserves both structural and user type values with distinct IDs', async () => {
   const { graphml } = await parseStringPromise(sample().toGraphML());
   const keys = graphml.key.map(key => key.$);

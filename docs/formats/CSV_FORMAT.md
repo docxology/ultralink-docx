@@ -56,6 +56,12 @@ The relationships CSV file contains one row per relationship, with columns for:
 - Relationship type
 - All relationship attributes
 
+Structural headers retain their names. An attribute named `id` or `type` in
+the entity table, or `source`, `target`, or `type` in the relationship table,
+uses an `attribute.` prefix. If that header already belongs to another
+attribute, the exporter appends the first available numeric suffix starting
+at `.2`. Other attribute headers retain their original names.
+
 ## Usage
 
 The CSV exporter is implemented in [src/lib/exporters/csv.js](../../src/lib/exporters/csv.js) and can be used as follows:
