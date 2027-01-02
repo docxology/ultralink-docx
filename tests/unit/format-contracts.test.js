@@ -115,6 +115,19 @@ function checkFacts(graph, expected) {
   expect(readFacts(embedded.slice(start))).toEqual(expected);
 }
 
+test('KIF keeps custom type attributes alongside structural types', () => {
+  const symbol = name => ({ symbol: name });
+  checkFacts(sample(), [
+    ['instance', symbol('start'), symbol('Point')],
+    ['type', symbol('start'), 'custom node'],
+    ['d2', symbol('start'), 'taken'],
+    ['instance', symbol('finish'), symbol('Point')],
+    ['path', symbol('start'), symbol('finish')],
+    ['type-path', symbol('start'), symbol('finish'), 'custom edge'],
+    ['relationship_type-path', symbol('start'), symbol('finish'), 'trail']
+  ]);
+});
+
 test('KIF keeps compound terms, predicate arity and literal values in direct and embedded facts', () => {
   const graph = new UltraLink();
   graph.addEntity('My (Note)', 'note type', {
