@@ -25,6 +25,20 @@ test('strict visualization rejects an unsupported format', async () => {
     .rejects.toThrow('Unsupported visualization format: unsupported');
 });
 
+test('the unsupported-format fallback exposes its status outside the filename list', async () => {
+  const files = await new UltraLink().toVisualization({ format: 'unsupported' });
+  expect(files.fallback).toBe(true);
+  expect(Object.keys(files)).toEqual(['graph.txt']);
+});
+
+test.each(['d3', 'cytoscape'])('%s marks a fallback for an unserializable label', async format => {
+  const graph = new UltraLink();
+  graph.addEntity('node', 'item', { name: 1n });
+  const files = await graph.toVisualization({ format });
+  expect(files.fallback).toBe(true);
+  expect(Object.keys(files)).toEqual([`graph-${format}.html`]);
+});
+
 test('SVG escapes labels, types, attributes and both edge directions exactly once', async () => {
   const svg = Visualizers.toVisualization({
     ...data, relationships: [...data.relationships, { source: label, target: 'a', type: 'see <draft>' }]
@@ -115,11 +129,21 @@ test('PNG passes a selected system template to the renderer and honors an explic
   expect(generateSystemSVG('unknown', null, 1200, 900)).toContain('Knowledge Graph System');
   const files = await graph.toVisualization({ ...options, useSystemTemplate: true });
   expect(files['graph.png']).toEqual(files['graph-grid.png']);
+  expect(files.fallback).toBeUndefined();
   expect(sharp.mock.calls[0][0].toString()).toContain('Automotive System Model');
   await graph.toVisualization({ ...options, useSystemTemplate: false });
   const input = sharp.mock.calls.at(-1)[0].toString();
   expect(input).toContain('graph-only');
   expect(input).not.toContain('Automotive System Model');
+});
+
+test('an empty PNG graph identifies the sample substitution even in strict mode', async () => {
+  const files = await new UltraLink().toVisualization({
+    format: 'png', layout: 'grid', throwOnError: true
+  });
+  expect(files.fallback).toBe(true);
+  expect(Object.keys(files)).toEqual(['graph.png', 'graph-grid.png']);
+  expect(sharp.mock.calls.at(-1)[0].toString()).toContain('Sample default visualization');
 });
 
 test('failed rendering returns decodable pixels and propagates errors in strict mode', async () => {
@@ -128,6 +152,8 @@ test('failed rendering returns decodable pixels and propagates errors in strict 
   const options = { format: 'png', layout: 'grid' };
   sharp.mockImplementationOnce(fail);
   const files = await graph.toVisualization(options);
+  expect(files.fallback).toBe(true);
+  expect(Object.keys(files)).toEqual(['graph.png', 'graph-grid.png']);
   for (const png of [files['graph.png'], await createFallbackPNG(), generateFallbackVisualization('png', 'Example')]) {
     expect(png.readBigUInt64BE(0)).toBe(0x89504e470d0a1a0an);
     expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1, 1]);

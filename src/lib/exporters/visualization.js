@@ -70,6 +70,15 @@ async function toVisualization(ultralink, options = {}) {
   const height = options.height || 600;
   const systemName = options.systemName || ''; // Capture system name from options
   const { throwOnError, useSystemTemplate } = options;
+  let usedFallback = false;
+  const onFallback = () => { usedFallback = true; };
+  const fileMap = files => usedFallback
+    ? Object.defineProperty(files, 'fallback', { value: true })
+    : files;
+  const fallbackFiles = () => {
+    onFallback();
+    return fileMap(generateFallbackVisualization(format, ultralink.name || 'UltraLink', width, height));
+  };
   
   try {
     const graphData = getGraphData(ultralink);
@@ -81,32 +90,32 @@ async function toVisualization(ultralink, options = {}) {
           return { 'graph.svg': await generateSVG(graphData, { layout, style, width, height }) };
         case 'png':
           const result = {};
-          const pngOptions = { layout, style, width, height, systemName, useSystemTemplate, throwOnError };
+          const pngOptions = { layout, style, width, height, systemName, useSystemTemplate, throwOnError, onFallback };
           result['graph.png'] = await generatePNG(graphData, pngOptions);
           if (layout === 'radial' || layout === 'grid' || layout === 'cluster') {
             result[`graph-${layout}.png`] = result['graph.png'];
           }
-          return result;
+          return fileMap(result);
         case 'd3':
-          const d3Html = await generateD3(graphData, { layout, style, width, height, throwOnError });
-          return { 'graph-d3.html': d3Html };
+          const d3Html = await generateD3(graphData, { layout, style, width, height, throwOnError, onFallback });
+          return fileMap({ 'graph-d3.html': d3Html });
         case 'cytoscape':
-          const cytoHtml = generateCytoscape(graphData, { layout, style, width, height, throwOnError });
-          return { 'graph-cytoscape.html': cytoHtml };
+          const cytoHtml = generateCytoscape(graphData, { layout, style, width, height, throwOnError, onFallback });
+          return fileMap({ 'graph-cytoscape.html': cytoHtml });
         default:
           if (throwOnError) throw new RangeError(`Unsupported visualization format: ${format}`);
           console.warn(`Unsupported visualization format: ${format}, using fallback`);
-          return generateFallbackVisualization(format, ultralink.name || 'UltraLink', width, height);
+          return fallbackFiles();
       }
     } catch (error) {
       if (throwOnError) throw error;
       console.error(`Error generating ${format} visualization:`, error);
-      return generateFallbackVisualization(format, ultralink.name || 'UltraLink', width, height);
+      return fallbackFiles();
     }
   } catch (error) {
     if (throwOnError) throw error;
     console.error('Error preparing graph data:', error);
-    return generateFallbackVisualization(format, ultralink.name || 'UltraLink', width, height);
+    return fallbackFiles();
   }
 }
 
@@ -183,10 +192,13 @@ async function generatePNG(graphData, options) {
       style: options.style || 'default',  // Pass the style parameter
       layout: options.layout || 'force',  // Pass the layout parameter
       systemName: options.systemName || '', // Pass the system name
-      throwOnError: options.throwOnError
+      // Handle rendering errors here and track sample substitutions from the converter.
+      throwOnError: true,
+      onFallback: options.onFallback
     });
   } catch (error) {
     if (options.throwOnError) throw error;
+    options.onFallback();
     console.error('Error generating PNG:', error);
     return createFallbackPNG();
   }
@@ -229,7 +241,7 @@ function positionNodes(nodes, links, layout, width, height, d3) {
  * @returns {string} D3.js code as string
  */
 async function generateD3(graphData, options) {
-  const { width = 800, height = 600, throwOnError } = options;
+  const { width = 800, height = 600, throwOnError, onFallback } = options;
   
   try {
     // Create a JSON representation of the graph data
@@ -350,6 +362,7 @@ async function generateD3(graphData, options) {
     return html;
   } catch (error) {
     if (throwOnError) throw error;
+    onFallback();
     console.error('Error generating D3 visualization:', error);
     return `<!DOCTYPE html>
 <html>
@@ -376,7 +389,7 @@ async function generateD3(graphData, options) {
  * @returns {string} HTML content with Cytoscape.js visualization
  */
 function generateCytoscape(graphData, options) {
-  const { width = 800, height = 600, throwOnError } = options;
+  const { width = 800, height = 600, throwOnError, onFallback } = options;
   
   try {
     // Ensure graphData has nodes and links
@@ -449,6 +462,7 @@ function generateCytoscape(graphData, options) {
 </html>`;
   } catch (error) {
     if (throwOnError) throw error;
+    onFallback();
     console.error('Error generating Cytoscape visualization:', error);
     return `<!DOCTYPE html>
 <html>
