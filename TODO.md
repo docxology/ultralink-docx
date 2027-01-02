@@ -60,13 +60,14 @@ Reviewed against base `85af3994`. Bounded packet (18 source excerpts of 105 cand
 
   - Live export status addressed 2027-01-02. A fallback file map exposes a non-enumerable `fallback` flag. The report still reads pre-existing fixture files, so its historical artifact classification is a separate follow-up.
 
-### P1 — `generateDot` does not escape GraphViz-special characters in entity ids, types, or link types
+### P1 — Quoting labels in research-team DOT and HTML exports
 
-- [ ] **WL-2026-11-10-02** (P1) `src/research-team/pipeline.js:81-88` — ids and types are interpolated raw into a DOT string: `` `"${e.id}" [label="${e.id}\\n(${e.type})"];` `` and `` `"${sourceId}" -> "${link.target}" [label="${link.type}"];` ``. An entity id or relationship type containing `"`, `\`, or a newline produces malformed DOT, and `runPipeline` writes it unconditionally to `output/research-team/graph/research-team.dot` (lines 130-134). The sibling HTML template at lines 55-72 likewise interpolates `entity.id` / `entity.type` into HTML unescaped, so `<` in an id breaks the generated page.
-  - Files: `src/research-team/pipeline.js`
-  - Outcome: a small `escapeDot(s)` (handles `\\`, `"`, newlines) is applied to every interpolated value in `generateDot`, and an `escapeHtml(s)` is applied to `entity.id` / `entity.type` in `generateHtml`.
-  - Acceptance probe (from repo root): `node -e "const {UltraLink}=require('./src'); const ul=new UltraLink(); ul.addEntity('a\"b','t<1>',{}); ul.addEntity('c','t',{}); ul.addLink('a\"b','c','r\"s',{}); const {runPipeline}=require('./src/research-team/pipeline');" ` then a focused unit check that `generateDot`/`generateHtml` output round-trips: the emitted `.dot` parses under `dot -Tcanon` (if graphviz installed) and the emitted HTML does not contain a raw `<1>` element. Minimal check: `node -e "const p=require('./src/research-team/pipeline'); /* re-export generateDot for the probe */"` and assert no unescaped `"` appears inside a quoted label.
-  - Constraint: `generateDot` / `generateHtml` are currently module-private; export them (or extract into a small module) so the probe can call them directly instead of running the whole pipeline.
+- [x] **WL-2026-11-10-02** (P1) The export previously inserted raw entity and
+  relationship text into DOT labels and HTML. Commit `7e5ef58` added quoting
+  and escaping and exported the two generators.
+  - Verified 2027-01-02. The regression checks emitted DOT for quoted labels
+    and backslashes, and reads the HTML text back to check the label and type.
+  - Run `npx jest --runTestsByPath tests/integration/research-team-pipeline.test.js -t "preserve quoted labels"`.
 
 ### P2 — Legacy Bayesian JSON omitted the source of uniform tables
 
