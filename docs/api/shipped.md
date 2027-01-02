@@ -30,6 +30,7 @@ exports these names:
   Set `outputFormat: 'bif'` for BIF XML. `toRxInfer()` returns Julia source and
   `toManim()` returns Python source. See the [format guides](../formats/README.md).
 - Await `toVisualization(options)` for a map of visualization assets.
+  Set `throwOnError: true` to reject unsupported formats and rendering errors.
   Use the complete graphics setup for native rendering.
 - `toFullBlob()` packages several exports. `{ compressed: true }` returns
   JSON text. `fromFullBlob(blob)` loads the archive into the receiver and
