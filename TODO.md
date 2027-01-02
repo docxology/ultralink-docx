@@ -76,10 +76,10 @@ Reviewed against base `85af3994`. Bounded packet (18 source excerpts of 105 cand
 
 ### P2 — `tests/system/placeholder.test.js` is an always-green suite that masks an empty system-test directory
 
-- [ ] **WL-2026-11-10-04** (P2) `tests/system/placeholder.test.js:1-13` — the file's own header says it "exists to ensure the system tests suite doesn't fail due to missing tests", and the only assertion is `expect(true).toBe(true)`. With `jest.config.js` matching `**/tests/**/*.test.js`, this suite is picked up by the gate and increments the pass count while testing nothing, diluting the signal that TODO.md's Major section (lines 35-46, "11 suites failed, 17 passed") is tracking.
+- [x] **WL-2026-11-10-04** (P2) `tests/system/placeholder.test.js:1-13` — the file's own header says it "exists to ensure the system tests suite doesn't fail due to missing tests", and the only assertion is `expect(true).toBe(true)`. With `jest.config.js` matching `**/tests/**/*.test.js`, this suite is picked up by the gate and increments the pass count while testing nothing, diluting the signal that TODO.md's Major section (lines 35-46, "11 suites failed, 17 passed") is tracking.
   - Files: `tests/system/placeholder.test.js`, `jest.config.js`, `TODO.md`
   - Outcome: either delete the placeholder (and let Jest's own "no tests found" handling apply only if the directory is genuinely empty), or replace the body with a skipped-todo (`test.todo`) so it is reported as pending rather than passing.
-  - Acceptance probe (from repo root): `npx jest tests/system --ci` — the run summary must report `0 passed, 1 todo` (or the suite no longer appears); it must not report a passed `should pass as a placeholder` test.
+  - Resolved 2027-01-02. The legacy placeholder uses `test.todo`. Run `npx jest --runTestsByPath tests/system/placeholder.test.js --ci` to observe one pending case. The rendering and stats-tracking system suites provide the behavioral checks.
   - Constraint: this is a harness-honesty fix, not a "write real system tests" task; writing new system tests is explicitly out of scope here.
 
 ### P3 — `tests/format-tests/system-specific-rendering.test.js` re-implements `generatePlaceholderBIF` / `generatePlaceholderCompressedBlob` by copy instead of importing them
