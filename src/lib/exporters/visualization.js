@@ -94,6 +94,7 @@ async function toVisualization(ultralink, options = {}) {
           const cytoHtml = generateCytoscape(graphData, { layout, style, width, height, throwOnError });
           return { 'graph-cytoscape.html': cytoHtml };
         default:
+          if (throwOnError) throw new RangeError(`Unsupported visualization format: ${format}`);
           console.warn(`Unsupported visualization format: ${format}, using fallback`);
           return generateFallbackVisualization(format, ultralink.name || 'UltraLink', width, height);
       }

@@ -19,6 +19,12 @@ const data = {
   relationships: [{ source: 'a', target: label, type: 'reads <draft>', directed: true }]
 };
 
+test('strict visualization rejects an unsupported format', async () => {
+  const graph = new UltraLink();
+  await expect(graph.toVisualization({ format: 'unsupported', throwOnError: true }))
+    .rejects.toThrow('Unsupported visualization format: unsupported');
+});
+
 test('SVG escapes labels, types, attributes and both edge directions exactly once', async () => {
   const svg = Visualizers.toVisualization({
     ...data, relationships: [...data.relationships, { source: label, target: 'a', type: 'see <draft>' }]
