@@ -70,11 +70,13 @@ Reviewed against base `85af3994`. Bounded packet (18 source excerpts of 105 cand
 
 ### P2 — `toBayesianNetwork` / network builder emits a hard-coded placeholder CPT of `{true: 0.5, false: 0.5}` presented as real parameters
 
-- [ ] **WL-2026-11-10-03** (P2) `src/lib/visualizers.js:1338-1343` — under `if (includeParameters) { network.nodes[nodeId].cpt = { 'true': 0.5, 'false': 0.5 }; }` with the comment `// Generate placeholder CPT if parameters requested`. The consumer asked for parameters and receives a fabricated uniform prior with no marker that it is synthetic; downstream Bayesian exporters (`src/lib/exporters/bayesian-network.js`, `rxinfer.js`) will serialize this as if it were a learned CPT. The same file at lines 325-329 silently substitutes `Math.random()` positions when an entity has no layout position, and lines 334-338 silently degrade force layout to grid — these are acceptable render fallbacks but the CPT case is data, not layout.
+- [x] **WL-2026-11-10-03** (P2) `src/lib/visualizers.js:1338-1343` — under `if (includeParameters) { network.nodes[nodeId].cpt = { 'true': 0.5, 'false': 0.5 }; }` with the comment `// Generate placeholder CPT if parameters requested`. The consumer asked for parameters and receives a fabricated uniform prior with no marker that it is synthetic; downstream Bayesian exporters (`src/lib/exporters/bayesian-network.js`, `rxinfer.js`) will serialize this as if it were a learned CPT. The same file at lines 325-329 silently substitutes `Math.random()` positions when an entity has no layout position, and lines 334-338 silently degrade force layout to grid — these are acceptable render fallbacks but the CPT case is data, not layout.
   - Files: `src/lib/visualizers.js`, `src/lib/exporters/bayesian-network.js`
   - Outcome: when `includeParameters` is requested and no real CPT is known, the node carries `cpt: null` plus `cptSynthetic: true` (or the field is omitted entirely) so exporters can refuse or annotate, rather than emitting `0.5/0.5` as if observed.
   - Acceptance probe (from repo root): `node -e "const v=require('./src/lib/visualizers'); /* build the network for a 2-node graph with includeParameters:true and assert node.cpt is null or node.cptSynthetic===true, and that JSON.stringify(node) no longer contains '\\\"true\\\":0.5' unless source data supplied it */"` — must not emit a bare `{true:0.5,false:0.5}` CPT for an entity whose attributes carry no probability data.
   - Depends on: none. Constraint: layout-only fallbacks at lines 325-338 are fine and must be left as-is; this item is scoped strictly to the placeholder CPT.
+
+  - Resolved 2027-01-02 for the legacy JSON helper. Uniform placeholders carry `cptSynthetic: true`; relationship-derived tables carry `cptSynthetic: false`. The shipped Bayesian and RxInfer methods use separate exporters.
 
 ### P2 — `tests/system/placeholder.test.js` is an always-green suite that masks an empty system-test directory
 

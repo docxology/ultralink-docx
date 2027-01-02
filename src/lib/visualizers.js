@@ -1349,6 +1349,7 @@ function toBayesianNetwork(options = {}) {
     
     // Generate placeholder CPT if parameters requested
     if (includeParameters) {
+      network.nodes[nodeId].cptSynthetic = true;
       network.nodes[nodeId].cpt = {
         'true': 0.5,
         'false': 0.5
@@ -1374,6 +1375,7 @@ function toBayesianNetwork(options = {}) {
       if (sourceNode && targetNode) {
         // Update target CPT based on relationship
         if (rel.attributes.strength) {
+          targetNode.cptSynthetic = false;
           targetNode.cpt = {
             'true': rel.attributes.strength,
             'false': 1 - rel.attributes.strength

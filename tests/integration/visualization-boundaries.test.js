@@ -19,6 +19,23 @@ const data = {
   relationships: [{ source: 'a', target: label, type: 'reads <draft>', directed: true }]
 };
 
+test('legacy Bayesian JSON labels uniform placeholder probabilities', () => {
+  const graph = new UltraLink();
+  graph.addEntity('source', 'item');
+  graph.addEntity('target', 'item');
+  graph.addLink('source', 'target', 'influences', { strength: 0.5 });
+
+  const { nodes } = Visualizers.toBayesianNetwork.call(graph);
+  expect(nodes.source.cpt).toEqual({ true: 0.5, false: 0.5 });
+  expect(nodes.target.cpt).toEqual(nodes.source.cpt);
+  expect(nodes.source.cptSynthetic).toBe(true);
+  expect(nodes.target.cptSynthetic).toBe(false);
+
+  const withoutParameters = Visualizers.toBayesianNetwork.call(graph, { includeParameters: false });
+  expect(withoutParameters.nodes.source.cpt).toEqual({});
+  expect(withoutParameters.nodes.target.cptSynthetic).toBeUndefined();
+});
+
 test('strict visualization rejects an unsupported format', async () => {
   const graph = new UltraLink();
   await expect(graph.toVisualization({ format: 'unsupported', throwOnError: true }))
