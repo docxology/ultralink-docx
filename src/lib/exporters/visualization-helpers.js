@@ -20,6 +20,7 @@ const { fallbackPNG } = require('./utils/fallback-png');
  * @param {number} options.density - Pixel density for conversion (higher values = sharper images)
  * @param {string} options.style - Visual style to apply ('default', 'colorful', 'grayscale', 'minimal')
  * @param {boolean} options.throwOnError - Reject instead of returning fallback content (default: false)
+ * @param {Function} [options.onFallback] - Called when the conversion uses a sample graphic
  * @returns {Promise<Buffer>} Promise resolving to PNG buffer
  */
 async function enhancedSVGtoPNG(svgString, options = {}) {
@@ -47,6 +48,7 @@ async function enhancedSVGtoPNG(svgString, options = {}) {
     const hasEmptyLinks = styledSvg.includes("<g class=\"links\"></g>");
     
     if (!svgHasVisibleContent || (hasEmptyNodes && hasEmptyLinks)) {
+      const originalSvg = styledSvg;
       // Get system name from options if available
       const systemName = options.systemName || '';
       
@@ -57,6 +59,7 @@ async function enhancedSVGtoPNG(svgString, options = {}) {
         // For non-POMDP systems, create a sample visualization using system name
         styledSvg = addSampleVisualizationContent(styledSvg, width, height, systemName);
       }
+      if (styledSvg !== originalSvg) options.onFallback?.();
     }
     
     // Clean up SVG - ensure it has proper XML declaration and namespace

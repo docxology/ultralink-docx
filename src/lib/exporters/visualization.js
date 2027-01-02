@@ -192,8 +192,9 @@ async function generatePNG(graphData, options) {
       style: options.style || 'default',  // Pass the style parameter
       layout: options.layout || 'force',  // Pass the layout parameter
       systemName: options.systemName || '', // Pass the system name
-      // Handle fallback here so the returned file map can identify it.
-      throwOnError: true
+      // Handle rendering errors here and track sample substitutions from the converter.
+      throwOnError: true,
+      onFallback: options.onFallback
     });
   } catch (error) {
     if (options.throwOnError) throw error;

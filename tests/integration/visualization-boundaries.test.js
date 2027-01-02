@@ -137,6 +137,15 @@ test('PNG passes a selected system template to the renderer and honors an explic
   expect(input).not.toContain('Automotive System Model');
 });
 
+test('an empty PNG graph identifies the sample substitution even in strict mode', async () => {
+  const files = await new UltraLink().toVisualization({
+    format: 'png', layout: 'grid', throwOnError: true
+  });
+  expect(files.fallback).toBe(true);
+  expect(Object.keys(files)).toEqual(['graph.png', 'graph-grid.png']);
+  expect(sharp.mock.calls.at(-1)[0].toString()).toContain('Sample default visualization');
+});
+
 test('failed rendering returns decodable pixels and propagates errors in strict mode', async () => {
   const graph = new UltraLink();
   const fail = () => { throw new Error('renderer unavailable'); };
