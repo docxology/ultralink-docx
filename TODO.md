@@ -58,6 +58,8 @@ Reviewed against base `85af3994`. Bounded packet (18 source excerpts of 105 cand
   - Acceptance probe (from repo root): `node -e "const {UltraLink}=require('./src'); const ul=new UltraLink(); ul.toVisualization({format:'no-such-format'}).then(r=>{ console.log(JSON.stringify(Object.keys(r)), r.fallback); }).catch(e=>{ console.log('threw:', e.message); })"` — must either print `threw: …` or print `… true`; must not silently return a normal-looking `{ 'graph-no-such-format.html': … }` with `fallback === undefined`.
   - Depends on: WL-2026-11-10-03 (shared helper signature). Constraint: `src/lib/exporters/visualization-helpers.js:714-729` documents the fallback as a deliberate "safety net"; preserve the helper, change only how the exporter signals fallback to its caller.
 
+  - Live export status addressed 2027-01-02. A fallback file map exposes a non-enumerable `fallback` flag. The report still reads pre-existing fixture files, so its historical artifact classification is a separate follow-up.
+
 ### P1 — `generateDot` does not escape GraphViz-special characters in entity ids, types, or link types
 
 - [ ] **WL-2026-11-10-02** (P1) `src/research-team/pipeline.js:81-88` — ids and types are interpolated raw into a DOT string: `` `"${e.id}" [label="${e.id}\\n(${e.type})"];` `` and `` `"${sourceId}" -> "${link.target}" [label="${link.type}"];` ``. An entity id or relationship type containing `"`, `\`, or a newline produces malformed DOT, and `runPipeline` writes it unconditionally to `output/research-team/graph/research-team.dot` (lines 130-134). The sibling HTML template at lines 55-72 likewise interpolates `entity.id` / `entity.type` into HTML unescaped, so `<` in an id breaks the generated page.

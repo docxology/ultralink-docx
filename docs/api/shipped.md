@@ -31,6 +31,8 @@ exports these names:
   `toManim()` returns Python source. See the [format guides](../formats/README.md).
 - Await `toVisualization(options)` for a map of visualization assets.
   Set `throwOnError: true` to reject unsupported formats and rendering errors.
+  In default mode, `files.fallback === true` identifies a fallback result.
+  The flag is non-enumerable, so file iteration yields only assets.
   Use the complete graphics setup for native rendering.
 - `toFullBlob()` packages several exports. `{ compressed: true }` returns
   JSON text. `fromFullBlob(blob)` loads the archive into the receiver and
